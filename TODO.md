@@ -15,6 +15,7 @@
 - [x] **Lektion als Weg, Etappe 1 bauen lassen:** Erledigt am 16.11.2026.
 - [x] **Verbesserungen nach deinem Test ansehen:** Erledigt am 29.11.2026 – Springen weg (einmal Zoom-Problem, nach Neustart weg); 3 alte Wörter passen. Wortpaare waren beim Wiederholen sehr ähnlich → jetzt 3 neue + 2 ältere Wörter.
 - [ ] **Neue Wörter länger üben – ansehen:** Ein neues Wort braucht jetzt 6 statt 4 gelöste Übungen (Wortpaare, Wählen, Sätze), bevor es in den Vokabelkasten kommt. Im ersten Fach legst du es noch mit Kacheln ins Deutsche, schreiben musst du es erst ab Fach 2. Wörter, die schon im Kasten sind, bleiben, wo sie sind. Fragen: Ist es jetzt genug Übung vor dem Schreiben? Oder zu viel?
+- [ ] **Silben bauen ausprobieren:** Neue Wörter, die du schon ein paar Mal geübt hast, kommen jetzt auch als „Bau das Wort aus Silben“: Das deutsche Wort steht da, du legst das italienische aus Silben-Kacheln (z. B. il · cioc · co · la · to), dazu 2–3 falsche Silben. Fragen: Hilft dir das vor dem Schreiben? Zu leicht, zu schwer? Ist eine Silben-Trennung komisch? Dann Wort aufschreiben und Claude sagen.
 - [ ] **Wortpaare ansehen** (App zweimal öffnen): Jetzt 3 neue Wörter der Lektion + 2 ältere, die lange nicht dran waren. Wiederholst du den Schritt, kommen andere. Passt die Mischung?
 - [ ] **Zoom im Auge behalten:** Wenn die Seite wieder ungewollt vergrößert ist – kurz merken, wo du gerade warst, und Claude sagen.
 - [x] **Übungen planen:** Erledigt am 16.11.2026 – „Neue Wörter in Sätzen“ ist geplant (erst Lektion 4–6 zum Testen).

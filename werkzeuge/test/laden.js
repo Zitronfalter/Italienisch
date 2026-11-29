@@ -10,12 +10,12 @@ const WURZEL = path.join(__dirname, '..', '..');
 // Reihenfolge wie in index.html (ohne app.js, das die Oberfläche braucht)
 const STANDARD = [
   'speicher.js', 'hintergrund.js', 'wortschatz.js', 'tippfehler.js', 'vokabeln.js', 'texte.js', 'texte-b.js', 'texte-a1.js', 'texte-a2.js', 'texte-b1.js', 'texte-b2.js', 'lesen.js', 'grammatik.js', 'grammatik-b.js', 'zusatz.js', 'erzeuger.js', 'woerterbuch.js',
-  'lektionen-inhalt.js', 'lektionen-a1.js', 'lektionen-a2.js', 'lektionen-b1.js', 'lektionen-b2.js', 'saetze-a1.js', 'saetze.js', 'schon-bekannt.js', 'lektionen.js', 'skizzen-zuordnung.js', 'skizzen.js', 'woerterliste.js', 'kacheln.js', 'uebungen.js', 'wiederholung.js',
+  'lektionen-inhalt.js', 'lektionen-a1.js', 'lektionen-a2.js', 'lektionen-b1.js', 'lektionen-b2.js', 'saetze-a1.js', 'saetze.js', 'schon-bekannt.js', 'lektionen.js', 'skizzen-zuordnung.js', 'skizzen.js', 'woerterliste.js', 'kacheln.js', 'silben.js', 'uebungen.js', 'wiederholung.js',
 ];
 
 const NAMEN = [
   'Speicher', 'Hintergrund', 'Vokabeln', 'Lesen', 'Grammatik', 'Uebungen', 'Lektionen',
-  'Tippfehler', 'LEKTIONEN', 'WORTSCHATZ', 'WORTSCHATZ_THEMEN', 'KAPITEL', 'LESETEXTE', 'GRUNDWOERTER', 'wortId', 'ZUSATZ', 'Erzeuger', 'Wiederholung', 'SAETZE', 'Woerterbuch', 'Saetze', 'SchonBekannt', 'Kacheln', 'Skizzen', 'SKIZZEN_ZUORDNUNG',
+  'Tippfehler', 'LEKTIONEN', 'WORTSCHATZ', 'WORTSCHATZ_THEMEN', 'KAPITEL', 'LESETEXTE', 'GRUNDWOERTER', 'wortId', 'ZUSATZ', 'Erzeuger', 'Wiederholung', 'SAETZE', 'Woerterbuch', 'Saetze', 'SchonBekannt', 'Kacheln', 'Silben', 'Skizzen', 'SKIZZEN_ZUORDNUNG',
 ];
 
 function platzhalter(gespeichert, mitWoerterbuch) {

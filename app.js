@@ -723,7 +723,23 @@ function zeigeStart() {
 //   { art: 'paare', ids }         → Wortpaare zuordnen
 //   { art: 'waehlen', id, modus } → richtiges Wort antippen: zum deutschen Wort ('de') oder nach Gehör ('hoeren')
 //   { art: 'satz', id, stufe, modus, satz, kacheln } → Satz-Aufgabe für Wörter mit Sätzen (siehe saetze.js)
+//   { art: 'silben', id }         → deutsches Wort sehen, italienisches aus Silben legen (siehe silben.js)
 // Neue Wörter werden erst geschrieben, wenn du sie ein paar Mal so geübt hast (siehe vokabeln.js).
+
+// Silben bauen kommt für junge Wörter, die schon halb kennengelernt sind (kennen ab SILBEN_AB):
+// Wörter ohne Sätze bekommen Silben statt Wählen (zählt fürs Kennenlernen),
+// Wörter mit Sätzen zusätzlich (zählt nicht – sie steigen nur über die Satz-Treppe).
+const SILBEN_AB = 3;
+function silbenDran(id) {
+  const k = Speicher.daten.karten[id];
+  return Boolean(k && Vokabeln.istJung(k) && k.kennen >= SILBEN_AB && Silben.geeignet(Vokabeln.wort(id)));
+}
+function waehlenOderSilben(id, modus) {
+  return silbenDran(id) ? { art: 'silben', id } : { art: 'waehlen', id, modus };
+}
+function silbenFuerSatzWoerter(ids) {
+  return ids.filter((id) => Saetze.hat(id) && silbenDran(id)).map((id) => ({ art: 'silben', id }));
+}
 
 const abfrage = {
   schritte: [],
@@ -761,7 +777,8 @@ function wegRundenSchritte(s) {
       ...satz.vorne,
       ...(ueben.length ? [{ art: 'paare', ids: Vokabeln.paarJunge(ueben) }] : []),
       ...mischen([
-        ...ueben.filter(ohneSatz).map((id) => ({ art: 'waehlen', id, modus: modus(id) })),
+        ...ueben.filter(ohneSatz).map((id) => waehlenOderSilben(id, modus(id))),
+        ...silbenFuerSatzWoerter(ueben),
         ...satz.hinten,
       ]),
     ];
@@ -774,7 +791,8 @@ function wegRundenSchritte(s) {
   const schritte = [
     ...(jungeIds.length ? [{ art: 'paare', ids: Vokabeln.paarJunge(jungeIds) }] : []),
     ...mischen([
-      ...jungeIds.filter(ohneSatz).map((id) => ({ art: 'waehlen', id, modus: modus(id) })),
+      ...jungeIds.filter(ohneSatz).map((id) => waehlenOderSilben(id, modus(id))),
+      ...silbenFuerSatzWoerter(jungeIds),
       ...satz.hinten,
     ]),
   ];
@@ -878,7 +896,8 @@ function starteRunde(optionen = {}) {
     ...satz.vorne,
     ...(ueben.length ? [{ art: 'paare', ids: Vokabeln.paarJunge(ueben) }] : []),
     ...mischen([
-      ...ueben.filter(ohneSatz).map((id) => ({ art: 'waehlen', id, modus: modus(id) })),
+      ...ueben.filter(ohneSatz).map((id) => waehlenOderSilben(id, modus(id))),
+      ...silbenFuerSatzWoerter(ueben),
       ...satz.hinten,
     ]),
   ];
@@ -977,6 +996,15 @@ function zeigeSchritt() {
     el('frage-wort').lang = 'it';
     el('runde-hoer').hidden = !Lesen.kannSprechen;
     Kacheln.fuellen(el('runde-vorrat'), el('runde-ablage'), Vokabeln.deutschKacheln(w).kacheln, () => abfrage.geprueft);
+    el('runde-kacheln').hidden = false;
+    el('knopf-weiss-nicht').hidden = false;
+  } else if (schritt.art === 'silben') {
+    const w = Vokabeln.wort(schritt.id);
+    el('frage-art').textContent = 'Bau das Wort aus Silben';
+    el('frage-wort').textContent = w.de;
+    el('runde-ablage').lang = 'it';
+    el('runde-vorrat').lang = 'it';
+    Kacheln.fuellen(el('runde-vorrat'), el('runde-ablage'), Silben.kacheln(w).kacheln, () => abfrage.geprueft);
     el('runde-kacheln').hidden = false;
     el('knopf-weiss-nicht').hidden = false;
   } else if (schritt.art === 'waehlen') {
@@ -1212,6 +1240,48 @@ function pruefenDeutsch(weissNicht) {
   if (gewusst) autoWeiter(el('rueck-text').hidden ? 1200 : 2200);
 }
 
+// Silben bauen: richtig → zählt fürs Kennenlernen (nur Wörter ohne Sätze), falsch → später noch einmal
+function pruefenSilben(weissNicht) {
+  const schritt = abfrage.schritte[abfrage.pos];
+  const w = Vokabeln.wort(schritt.id);
+  const gelegt = [...el('runde-ablage').querySelectorAll('.kachel')].map((k) => k.textContent);
+  if (!weissNicht && !gelegt.length) return;
+  const gewusst = !weissNicht && Silben.pruefe(gelegt, w);
+
+  Vokabeln.ergebnisZaehlen(gewusst);
+  if (gewusst && !abfrage.ohneWertung && !schritt.ohneWertung && !Saetze.hat(w.id)) {
+    Vokabeln.kennenGelernt(w.id);
+    abfrage.kennen.add(w.id);
+  }
+  const merker = `silben:${w.id}`;
+  const nochmal = !gewusst && !abfrage.zweiterVersuch.has(merker);
+  if (nochmal) {
+    abfrage.zweiterVersuch.add(merker);
+    abfrage.schritte.push({ art: 'silben', id: w.id, ohneWertung: schritt.ohneWertung });
+  }
+
+  el('rueckmeldung').classList.toggle('falsch', !gewusst);
+  el('rueck-titel').textContent = gewusst ? 'Richtig.' : weissNicht ? 'So heißt es:' : 'Noch nicht.';
+  const text = el('rueck-text');
+  text.innerHTML = '';
+  if (!gewusst) {
+    const antwort = document.createElement('strong');
+    antwort.lang = 'it';
+    antwort.textContent = Silben.teilen(w.it).join(' · ');
+    text.append(antwort);
+    if (nochmal) text.append(document.createElement('br'), 'Kommt gleich noch einmal.');
+  }
+  text.hidden = !text.textContent;
+  el('rueckmeldung').hidden = false;
+  el('runde-ablage').classList.add('fertig');
+  el('knopf-weiss-nicht').hidden = true;
+  el('knopf-pruefen').textContent = 'Weiter';
+  el('knopf-pruefen').focus();
+  abfrage.geprueft = true;
+  sprichWort(w.it);
+  if (gewusst) autoWeiter(1500);
+}
+
 function waehlen(knopf, richtig, w) {
   if (abfrage.geprueft) return;
   abfrage.geprueft = true;
@@ -1326,6 +1396,7 @@ el('runde-langsam').addEventListener('click', () => {
 function pruefen(weissNicht = false) {
   const schritt = abfrage.schritte[abfrage.pos];
   if (schritt.art === 'deutsch') return pruefenDeutsch(weissNicht);
+  if (schritt.art === 'silben') return pruefenSilben(weissNicht);
   if (schritt.art === 'satz') return pruefenSatz(weissNicht);
   const w = Vokabeln.wort(schritt.id);
   const eingabe = el('abfrage-eingabe');

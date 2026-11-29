@@ -309,49 +309,6 @@ const Lesen = (() => {
     return liste;
   }
 
-  // iPhone: Ohne Angabe gilt die Stimme als „anderer Ton“ und ist im Stumm-Modus still.
-  // Als „Medien“ (wie Videos) angemeldet, soll sie trotz Stummschalter zu hören sein.
-  // (Safari ab iOS 17; ältere Geräte kennen navigator.audioSession nicht – dann bleibt alles wie bisher.)
-  function alsMedienTon() {
-    try {
-      if (typeof navigator !== 'undefined' && navigator.audioSession
-        && navigator.audioSession.type !== 'playback') {
-        navigator.audioSession.type = 'playback';
-      }
-    } catch (e) { /* nicht unterstützt – egal */ }
-    stillerTonAn();
-  }
-
-  // Zweiter Trick: Ein stiller Ton läuft, solange vorgelesen wird. Dann behandelt das iPhone
-  // die Seite als Medien-App, und der Stummschalter soll die Stimme nicht mehr abschalten.
-  // Muss beim Antippen starten (sonst blockt Safari play()), daher ganz am Anfang von sprich().
-  let stillerTon = null;
-  function stillerTonAn() {
-    try {
-      if (typeof Audio === 'undefined' || typeof Blob === 'undefined') return;
-      if (!stillerTon) {
-        // 0,5 s Stille als WAV (8000 Hz, 8 Bit, mono; Wert 128 = Stille)
-        const n = 4000;
-        const b = new Uint8Array(44 + n);
-        const v = new DataView(b.buffer);
-        const txt = (o, s) => [...s].forEach((c, i) => { b[o + i] = c.charCodeAt(0); });
-        txt(0, 'RIFF'); v.setUint32(4, 36 + n, true); txt(8, 'WAVE'); txt(12, 'fmt ');
-        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-        v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true);
-        v.setUint16(34, 8, true); txt(36, 'data'); v.setUint32(40, n, true);
-        b.fill(128, 44);
-        stillerTon = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' })));
-        stillerTon.loop = true;
-        stillerTon.setAttribute('playsinline', '');
-      }
-      const p = stillerTon.play();
-      if (p && p.catch) p.catch(() => {});
-    } catch (e) { /* egal – dann eben ohne */ }
-  }
-  function stillerTonAus() {
-    try { if (stillerTon) stillerTon.pause(); } catch (e) { /* egal */ }
-  }
-
   let lauf = 0;            // jede neue Ausgabe bekommt eine Nummer; alte laufen nicht weiter
   let pausenUhr = null;
 
@@ -366,13 +323,12 @@ const Lesen = (() => {
     const diesesTempo = optionen.langsam ? Math.max(0.4, tempo() * 0.7) : tempo();
     const liste = teile(text);
     if (!liste.length) return;
-    alsMedienTon();
 
     const meinLauf = ++lauf;
     clearTimeout(pausenUhr);
     let gestartet = false;
     let erledigt = false;
-    const ende = () => { if (!erledigt) { erledigt = true; stillerTonAus(); if (fertig) fertig(); } };
+    const ende = () => { if (!erledigt) { erledigt = true; if (fertig) fertig(); } };
 
     const sprichTeil = (i) => {
       if (meinLauf !== lauf) return;               // inzwischen angehalten oder neu gestartet
@@ -417,7 +373,6 @@ const Lesen = (() => {
   function stopp() {
     lauf += 1;
     clearTimeout(pausenUhr);
-    stillerTonAus();
     if (geraetKann) speechSynthesis.cancel();
   }
 

@@ -8,7 +8,7 @@
 
 ## 🟢 Jetzt
 
-- [ ] **Vorlesen im Stumm-Modus testen** (nach dem Hochladen, App zweimal öffnen): iPhone auf lautlos stellen, ein Wort antippen. Hörst du die Stimme jetzt? Bitte Claude sagen, ob ja oder nein. (Läuft gerade Musik, kann sie beim Vorlesen kurz anhalten.)
+- [x] **Vorlesen im Stumm-Modus testen:** Erledigt am 29.11.2026 – geht nicht. Safari schaltet die Vorlese-Stimme im Stumm-Modus immer ab, beide Tricks halfen nicht und sind wieder raus. Zum Üben mit Ton den Stummschalter ausmachen; leise üben geht mit dem Knopf „Leise“.
 
 - [ ] **Neues vom 19.11. auf dem iPhone ansehen** (App zweimal öffnen): (1) **Leise**-Knopf oben rechts auf Heute – Hörübungen kommen dann als Text. (2) Einstellungen → **Knopf-Farbe** ausprobieren, auch dunkel. (3) **Tippfehler:** Vertipper wie *mangaimo* oder *perche* zählen jetzt, *grazia* für *grazie* oder *e* statt *è* nicht. Passt die Strenge? Fällt dir ein Wort auf, das zu streng oder zu locker bewertet wird? Dann Claude sagen.
 

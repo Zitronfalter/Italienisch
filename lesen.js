@@ -309,6 +309,18 @@ const Lesen = (() => {
     return liste;
   }
 
+  // iPhone: Ohne Angabe gilt die Stimme als „anderer Ton“ und ist im Stumm-Modus still.
+  // Als „Medien“ (wie Videos) angemeldet, soll sie trotz Stummschalter zu hören sein.
+  // (Safari ab iOS 17; ältere Geräte kennen navigator.audioSession nicht – dann bleibt alles wie bisher.)
+  function alsMedienTon() {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.audioSession
+        && navigator.audioSession.type !== 'playback') {
+        navigator.audioSession.type = 'playback';
+      }
+    } catch (e) { /* nicht unterstützt – egal */ }
+  }
+
   let lauf = 0;            // jede neue Ausgabe bekommt eine Nummer; alte laufen nicht weiter
   let pausenUhr = null;
 
@@ -318,6 +330,7 @@ const Lesen = (() => {
   // optionen.wort: einzelnes Wort – Stimme nach Geschlecht (falls eingestellt)
   function sprich(text, fertig, optionen = {}) {
     if (!geraetKann || leise()) return;
+    alsMedienTon();
     if (!stimme) stimmeSuchen();
     const dieseStimme = optionen.wort ? stimmeFuerWort(text) : stimme;
     const diesesTempo = optionen.langsam ? Math.max(0.4, tempo() * 0.7) : tempo();

@@ -8,6 +8,8 @@
 
 ## 🟢 Jetzt
 
+- [ ] **Vorlesen im Stumm-Modus testen** (nach dem Hochladen, App zweimal öffnen): iPhone auf lautlos stellen, ein Wort antippen. Hörst du die Stimme jetzt? Bitte Claude sagen, ob ja oder nein. (Läuft gerade Musik, kann sie beim Vorlesen kurz anhalten.)
+
 - [ ] **Neues vom 19.11. auf dem iPhone ansehen** (App zweimal öffnen): (1) **Leise**-Knopf oben rechts auf Heute – Hörübungen kommen dann als Text. (2) Einstellungen → **Knopf-Farbe** ausprobieren, auch dunkel. (3) **Tippfehler:** Vertipper wie *mangaimo* oder *perche* zählen jetzt, *grazia* für *grazie* oder *e* statt *è* nicht. Passt die Strenge? Fällt dir ein Wort auf, das zu streng oder zu locker bewertet wird? Dann Claude sagen.
 
 - [x] **Lektion als Weg, Etappe 1 bauen lassen:** Erledigt am 16.11.2026.

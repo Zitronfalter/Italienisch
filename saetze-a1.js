@@ -843,3 +843,704 @@ SAETZE.l03c = [
     { it: 'La tartaruga dorme tutto l’inverno.', de: 'Die Schildkröte schläft den ganzen Winter.' },
   ] },
 ];
+
+// Lektion 13 „Tempo libero“ – Tageszeiten und Wochentage auf verschiedene Päckchen verteilt
+// (oggi / domani, sabato / domenica, il pomeriggio / la sera); guardare nach la sera
+SAETZE.l04 = [
+  // Päckchen 1
+  { wort: 'il tempo libero', saetze: [
+    { it: 'Nel tempo libero leggo un libro.', de: 'In der Freizeit lese ich ein Buch.' },
+    { it: 'Cosa fai nel tempo libero?', de: 'Was machst du in der Freizeit?' },
+    { it: 'Mia sorella ha poco tempo libero.', de: 'Meine Schwester hat wenig Freizeit.' },
+  ] },
+  { wort: 'oggi', saetze: [
+    { it: 'Oggi è il compleanno di Marco.', de: 'Heute hat Marco Geburtstag.' },
+    { it: 'Oggi non lavoro.', de: 'Heute arbeite ich nicht.' },
+    { it: 'Che cosa mangiamo oggi?', de: 'Was essen wir heute?' },
+  ] },
+  { wort: 'sabato', saetze: [
+    { it: 'Sabato non lavoro, vado al mercato.', de: 'Am Samstag arbeite ich nicht, ich gehe auf den Markt.' },
+    { it: 'Il sabato mangiamo la pizza con i nonni.', de: 'Samstags essen wir Pizza mit den Großeltern.' },
+    { it: 'Sabato c’è una festa a casa di Giulia.', de: 'Am Samstag ist ein Fest bei Giulia.' },
+  ] },
+  { wort: 'giocare', saetze: [
+    { it: 'I ragazzi giocano nel parco.', de: 'Die Jungen spielen im Park.', form: 'giocano' },
+    { it: 'Giochi a tennis?', de: 'Spielst du Tennis?', form: 'giochi' },
+    { it: 'Il sabato gioco a calcio con mio fratello.', de: 'Samstags spiele ich mit meinem Bruder Fußball.', form: 'gioco' },
+  ] },
+  { wort: 'il cane', saetze: [
+    { it: 'Il cane di Luca si chiama Rex.', de: 'Lucas Hund heißt Rex.' },
+    { it: 'Il nostro cane gioca con il gatto.', de: 'Unser Hund spielt mit der Katze.' },
+    { it: 'Hai un cane?', de: 'Hast du einen Hund?' },
+  ] },
+
+  // Päckchen 2
+  { wort: 'il pomeriggio', saetze: [
+    { it: 'Il pomeriggio faccio i compiti.', de: 'Nachmittags mache ich die Hausaufgaben.' },
+    { it: 'Oggi pomeriggio vado in piscina.', de: 'Heute Nachmittag gehe ich ins Schwimmbad.' },
+    { it: 'Ci vediamo sabato pomeriggio?', de: 'Sehen wir uns am Samstagnachmittag?' },
+  ] },
+  { wort: 'domani', saetze: [
+    { it: 'Oggi lavoro, ma domani sono libera.', de: 'Heute arbeite ich, aber morgen habe ich frei.' },
+    { it: 'Domani andiamo al lago.', de: 'Morgen fahren wir an den See.' },
+    { it: 'A che ora parti domani?', de: 'Um wie viel Uhr fährst du morgen los?' },
+  ] },
+  { wort: 'domenica', saetze: [
+    { it: 'La domenica mangiamo dai nonni.', de: 'Sonntags essen wir bei den Großeltern.' },
+    { it: 'Domenica andiamo in montagna.', de: 'Am Sonntag fahren wir in die Berge.' },
+    { it: 'Il museo è chiuso la domenica.', de: 'Das Museum ist sonntags geschlossen.' },
+  ] },
+  { wort: 'nuotare', saetze: [
+    { it: 'In estate nuoto nel lago.', de: 'Im Sommer schwimme ich im See.', form: 'nuoto' },
+    { it: 'Mio figlio nuota molto bene.', de: 'Mein Sohn schwimmt sehr gut.', form: 'nuota' },
+    { it: 'Ti piace nuotare?', de: 'Schwimmst du gern?' },
+  ] },
+  { wort: 'ascoltare', saetze: [
+    { it: 'In macchina ascolto la musica.', de: 'Im Auto höre ich Musik.', form: 'ascolto' },
+    { it: 'Ascolta, ho una domanda.', de: 'Hör mal, ich habe eine Frage.', form: 'ascolta' },
+    { it: 'I ragazzi non ascoltano il professore.', de: 'Die Jungen hören dem Lehrer nicht zu.', form: 'ascoltano' },
+  ] },
+
+  // Päckchen 3
+  { wort: 'la sera', saetze: [
+    { it: 'La sera ceno con la mia famiglia.', de: 'Abends esse ich mit meiner Familie.' },
+    { it: 'Domani sera c’è un concerto in piazza.', de: 'Morgen Abend gibt es ein Konzert auf der Piazza.' },
+    { it: 'Di sera la città è molto bella.', de: 'Abends ist die Stadt sehr schön.' },
+  ] },
+  { wort: 'il fine settimana', saetze: [
+    { it: 'Il fine settimana non lavoro.', de: 'Am Wochenende arbeite ich nicht.' },
+    { it: 'Cosa fate il fine settimana?', de: 'Was macht ihr am Wochenende?' },
+    { it: 'Questo fine settimana andiamo in montagna.', de: 'Dieses Wochenende fahren wir in die Berge.' },
+  ] },
+  { wort: 'piacere', saetze: [
+    { it: 'Mi piace molto nuotare.', de: 'Ich schwimme sehr gern.', form: 'piace' },
+    { it: 'Ti piacciono i gatti?', de: 'Magst du Katzen?', form: 'piacciono' },
+    { it: 'A Marco non piace il caffè.', de: 'Marco mag keinen Kaffee.', form: 'piace' },
+  ] },
+  { wort: 'guardare', saetze: [
+    { it: 'La sera guardo un film.', de: 'Abends schaue ich einen Film.', form: 'guardo' },
+    { it: 'Guarda, c’è un cane!', de: 'Schau, da ist ein Hund!', form: 'guarda' },
+    { it: 'I nonni guardano la televisione.', de: 'Die Großeltern sehen fern.', form: 'guardano' },
+  ] },
+
+  // Päckchen 4
+  { wort: "l'ora", saetze: [
+    { it: 'Studio italiano un’ora al giorno.', de: 'Ich lerne eine Stunde am Tag Italienisch.' },
+    { it: 'Scusi, che ora è?', de: 'Entschuldigung, wie spät ist es?' },
+    { it: 'A che ora apre il museo?', de: 'Um wie viel Uhr öffnet das Museum?' },
+  ] },
+  { wort: 'la passeggiata', saetze: [
+    { it: 'Dopo cena facciamo una passeggiata.', de: 'Nach dem Abendessen machen wir einen Spaziergang.' },
+    { it: 'La domenica faccio una passeggiata con il cane.', de: 'Sonntags gehe ich mit dem Hund spazieren.' },
+    { it: 'Andiamo a fare una passeggiata nel parco?', de: 'Gehen wir im Park spazieren?' },
+  ] },
+  { wort: 'parlare', saetze: [
+    { it: 'Parlo italiano e tedesco.', de: 'Ich spreche Italienisch und Deutsch.', form: 'parlo' },
+    { it: 'Mia nonna parla molto.', de: 'Meine Oma redet viel.', form: 'parla' },
+    { it: 'Con chi parli al telefono?', de: 'Mit wem sprichst du am Telefon?', form: 'parli' },
+  ] },
+  { wort: 'voi', saetze: [
+    { it: 'Noi andiamo al parco. E voi?', de: 'Wir gehen in den Park. Und ihr?' },
+    { it: 'Voi giocate a tennis?', de: 'Spielt ihr Tennis?' },
+    { it: 'Di dove siete voi?', de: 'Woher kommt ihr?' },
+  ] },
+];
+
+// Lektion 14 „Che ore sono?“ – Wochentage auf alle Päckchen verteilt;
+// in punto / il quarto / il mezzogiorno / la mezzanotte nacheinander, damit die Uhrzeiten wachsen
+SAETZE.l04a = [
+  // Päckchen 1
+  { wort: 'lunedì', saetze: [
+    { it: 'Lunedì inizio un nuovo lavoro.', de: 'Am Montag fange ich eine neue Arbeit an.' },
+    { it: 'Il lunedì la pizzeria è chiusa.', de: 'Montags ist die Pizzeria geschlossen.' },
+    { it: 'Ci vediamo lunedì!', de: 'Wir sehen uns am Montag!' },
+  ] },
+  { wort: 'che ore sono?', saetze: [
+    { it: 'Che ore sono? Sono le cinque.', de: 'Wie spät ist es? Es ist fünf Uhr.' },
+    { it: 'Mamma, che ore sono?', de: 'Mama, wie spät ist es?' },
+    { it: 'Che ore sono adesso in Germania?', de: 'Wie spät ist es jetzt in Deutschland?' },
+  ] },
+  { wort: 'in punto', saetze: [
+    { it: 'Il treno parte alle otto in punto.', de: 'Der Zug fährt um Punkt acht ab.' },
+    { it: 'Sono le dieci in punto.', de: 'Es ist genau zehn Uhr.' },
+    { it: 'Arrivo alle sette in punto.', de: 'Ich komme um Punkt sieben an.' },
+  ] },
+  { wort: 'di solito', saetze: [
+    { it: 'Di solito faccio colazione al bar.', de: 'Normalerweise frühstücke ich in der Bar.' },
+    { it: 'Di solito il lunedì lavoro a casa.', de: 'Montags arbeite ich normalerweise zu Hause.' },
+    { it: 'Cosa mangi di solito a pranzo?', de: 'Was isst du normalerweise zu Mittag?', formen: { mangi: 'mangiare' } },
+  ] },
+  { wort: "l'orologio", saetze: [
+    { it: 'Guardo l’orologio: sono già le nove!', de: 'Ich schaue auf die Uhr: Es ist schon neun!' },
+    { it: 'Il mio orologio non funziona.', de: 'Meine Uhr geht nicht.' },
+    { it: 'Che bello il tuo orologio!', de: 'Wie schön deine Uhr ist!' },
+  ] },
+
+  // Päckchen 2
+  { wort: 'martedì', saetze: [
+    { it: 'Martedì ho un appuntamento dal dottore.', de: 'Am Dienstag habe ich einen Termin beim Arzt.' },
+    { it: 'Il martedì vado in palestra.', de: 'Dienstags gehe ich ins Fitnessstudio.' },
+    { it: 'Oggi è martedì.', de: 'Heute ist Dienstag.' },
+  ] },
+  { wort: 'il quarto', saetze: [
+    { it: 'Sono le due e un quarto.', de: 'Es ist Viertel nach zwei.' },
+    { it: 'Il treno parte alle sei meno un quarto.', de: 'Der Zug fährt um Viertel vor sechs ab.' },
+    { it: 'La lezione inizia alle nove e un quarto.', de: 'Der Unterricht beginnt um Viertel nach neun.' },
+  ] },
+  { wort: 'a volte', saetze: [
+    { it: 'A volte vado al lavoro in bicicletta.', de: 'Manchmal fahre ich mit dem Fahrrad zur Arbeit.' },
+    { it: 'A volte mio fratello è antipatico.', de: 'Manchmal ist mein Bruder unsympathisch.' },
+    { it: 'A volte il sabato lavoro.', de: 'Manchmal arbeite ich samstags.' },
+  ] },
+  { wort: 'il mezzogiorno', saetze: [
+    { it: 'È mezzogiorno: andiamo a pranzo?', de: 'Es ist zwölf Uhr mittags: Gehen wir essen?' },
+    { it: 'A mezzogiorno mangio un panino.', de: 'Mittags esse ich ein Brötchen.' },
+    { it: 'Il negozio è chiuso da mezzogiorno alle tre.', de: 'Das Geschäft ist von zwölf bis drei geschlossen.' },
+  ] },
+  { wort: 'giovedì', saetze: [
+    { it: 'Giovedì c’è la partita.', de: 'Am Donnerstag ist das Spiel.' },
+    { it: 'Il giovedì sera ceno dai miei genitori.', de: 'Donnerstagabends esse ich bei meinen Eltern.' },
+    { it: 'Il museo è aperto anche il giovedì.', de: 'Das Museum hat auch donnerstags geöffnet.' },
+  ] },
+
+  // Päckchen 3
+  { wort: 'mercoledì', saetze: [
+    { it: 'Mercoledì è il compleanno della nonna.', de: 'Am Mittwoch hat Oma Geburtstag.' },
+    { it: 'Il mercoledì pomeriggio studio con Anna.', de: 'Mittwochnachmittags lerne ich mit Anna.' },
+    { it: 'Ci vediamo mercoledì al bar?', de: 'Sehen wir uns am Mittwoch in der Bar?' },
+  ] },
+  { wort: 'venerdì', saetze: [
+    { it: 'Finalmente è venerdì!', de: 'Endlich ist Freitag!' },
+    { it: 'Il venerdì sera andiamo in pizzeria.', de: 'Freitagabends gehen wir in die Pizzeria.' },
+    { it: 'Venerdì non lavoro.', de: 'Am Freitag arbeite ich nicht.' },
+  ] },
+  { wort: 'la mezzanotte', saetze: [
+    { it: 'La festa finisce a mezzanotte.', de: 'Das Fest endet um Mitternacht.' },
+    { it: 'A mezzanotte tutti dormono.', de: 'Um Mitternacht schlafen alle.' },
+    { it: 'È mezzanotte: buonanotte!', de: 'Es ist Mitternacht: Gute Nacht!' },
+  ] },
+  { wort: 'ogni tanto', saetze: [
+    { it: 'Ogni tanto mangio un gelato.', de: 'Ab und zu esse ich ein Eis.' },
+    { it: 'Ogni tanto telefono a mia zia.', de: 'Ab und zu rufe ich meine Tante an.' },
+    { it: 'Vieni ogni tanto al bar?', de: 'Kommst du ab und zu in die Bar?', formen: { vieni: 'venire' } },
+  ] },
+];
+
+// Lektion 15 „Gli hobby“ – Musik zuerst (la musica vor suonare, la chitarra, cantare),
+// dann Film und Zeichnen, zuletzt Ausgehen und Spaß (il concerto vor divertirsi)
+SAETZE.l04b = [
+  // Päckchen 1
+  { wort: "l'hobby", saetze: [
+    { it: 'Il mio hobby è leggere.', de: 'Mein Hobby ist Lesen.' },
+    { it: 'Hai un hobby?', de: 'Hast du ein Hobby?' },
+    { it: 'Mio padre ha tanti hobby.', de: 'Mein Vater hat viele Hobbys.' },
+  ] },
+  { wort: 'la musica', saetze: [
+    { it: 'Ascolto musica tutto il giorno.', de: 'Ich höre den ganzen Tag Musik.' },
+    { it: 'Ti piace la musica italiana?', de: 'Magst du italienische Musik?' },
+    { it: 'La musica è troppo forte!', de: 'Die Musik ist zu laut!' },
+  ] },
+  { wort: 'suonare', saetze: [
+    { it: 'Mio fratello suona in un gruppo.', de: 'Mein Bruder spielt in einer Band.', form: 'suona' },
+    { it: 'Chi suona alla porta?', de: 'Wer klingelt an der Tür?', form: 'suona' },
+    { it: 'Mi piace suonare la sera.', de: 'Ich spiele gern abends Musik.' },
+  ] },
+  { wort: 'la chitarra', saetze: [
+    { it: 'Mio cugino suona la chitarra.', de: 'Mein Cousin spielt Gitarre.' },
+    { it: 'Ho una chitarra nuova.', de: 'Ich habe eine neue Gitarre.' },
+    { it: 'Suoni la chitarra?', de: 'Spielst du Gitarre?' },
+  ] },
+  { wort: 'cantare', saetze: [
+    { it: 'Mia figlia canta tutto il giorno.', de: 'Meine Tochter singt den ganzen Tag.', form: 'canta' },
+    { it: 'Cantiamo insieme?', de: 'Singen wir zusammen?', form: 'cantiamo' },
+    { it: 'Mi piace cantare in macchina.', de: 'Ich singe gern im Auto.' },
+  ] },
+
+  // Päckchen 2
+  { wort: 'il film', saetze: [
+    { it: 'Stasera guardiamo un film.', de: 'Heute Abend schauen wir einen Film.' },
+    { it: 'Questo film è molto divertente.', de: 'Dieser Film ist sehr lustig.' },
+    { it: 'Ti piacciono i film italiani?', de: 'Magst du italienische Filme?' },
+  ] },
+  { wort: 'il cinema', saetze: [
+    { it: 'Sabato sera andiamo al cinema.', de: 'Am Samstagabend gehen wir ins Kino.' },
+    { it: 'Il cinema è vicino alla piazza.', de: 'Das Kino ist in der Nähe der Piazza.' },
+    { it: 'Vieni al cinema con noi?', de: 'Kommst du mit uns ins Kino?', formen: { vieni: 'venire' } },
+  ] },
+  { wort: 'disegnare', saetze: [
+    { it: 'Mia figlia disegna un cavallo.', de: 'Meine Tochter zeichnet ein Pferd.', form: 'disegna' },
+    { it: 'Ti piace disegnare?', de: 'Zeichnest du gern?' },
+    { it: 'Disegno sempre nel mio quaderno.', de: 'Ich zeichne immer in mein Heft.', form: 'disegno' },
+  ] },
+  { wort: 'il pianoforte', saetze: [
+    { it: 'Nel salotto c’è un vecchio pianoforte.', de: 'Im Wohnzimmer steht ein altes Klavier.' },
+    { it: 'Mia nonna suona il pianoforte.', de: 'Meine Oma spielt Klavier.' },
+    { it: 'Studio pianoforte da due anni.', de: 'Ich lerne seit zwei Jahren Klavier.' },
+  ] },
+  { wort: 'ballare', saetze: [
+    { it: 'Alla festa tutti ballano.', de: 'Auf dem Fest tanzen alle.', form: 'ballano' },
+    { it: 'Ti piace ballare?', de: 'Tanzt du gern?' },
+    { it: 'Mia moglie balla molto bene.', de: 'Meine Frau tanzt sehr gut.', form: 'balla' },
+  ] },
+
+  // Päckchen 3
+  { wort: 'la canzone', saetze: [
+    { it: 'Questa canzone mi piace molto.', de: 'Dieses Lied gefällt mir sehr.' },
+    { it: 'Cantiamo una canzone insieme!', de: 'Singen wir zusammen ein Lied!' },
+    { it: 'Conosci questa canzone?', de: 'Kennst du dieses Lied?' },
+  ] },
+  { wort: 'il fumetto', saetze: [
+    { it: 'Mio figlio legge un fumetto.', de: 'Mein Sohn liest einen Comic.' },
+    { it: 'Ho tanti fumetti a casa.', de: 'Ich habe viele Comics zu Hause.', form: 'fumetti' },
+    { it: 'Questo fumetto è molto divertente.', de: 'Dieser Comic ist sehr lustig.' },
+  ] },
+  { wort: 'la serie', saetze: [
+    { it: 'Stasera guardo una serie in televisione.', de: 'Heute Abend schaue ich eine Serie im Fernsehen.' },
+    { it: 'Questa serie è un po’ noiosa.', de: 'Diese Serie ist ein bisschen langweilig.' },
+    { it: 'Ti piacciono le serie italiane?', de: 'Magst du italienische Serien?', formen: { italiane: 'italiano' } },
+  ] },
+  { wort: 'il concerto', saetze: [
+    { it: 'Venerdì andiamo a un concerto.', de: 'Am Freitag gehen wir auf ein Konzert.' },
+    { it: 'Il concerto inizia alle nove.', de: 'Das Konzert beginnt um neun.' },
+    { it: 'Il concerto è in piazza ed è gratis.', de: 'Das Konzert ist auf der Piazza und kostenlos.' },
+  ] },
+  { wort: 'divertirsi', saetze: [
+    { it: 'Al concerto ci divertiamo molto.', de: 'Auf dem Konzert haben wir viel Spaß.', form: 'divertiamo', formen: { divertiamo: 'divertirsi' } },
+    { it: 'Ti diverti alla festa?', de: 'Hast du Spaß auf dem Fest?', form: 'diverti', formen: { diverti: 'divertirsi' } },
+    { it: 'Ciao, divertiti!', de: 'Tschüss, viel Spaß!', form: 'divertiti', formen: { divertiti: 'divertirsi' } },
+  ] },
+];
+
+// Lektion 16 „Lo sport“ – erst Sportarten und Orte (il calcio, la squadra, la palestra),
+// dann das Spiel selbst (la partita, il pallone, il giocatore), zuletzt Training und Laufen
+SAETZE.l04c = [
+  // Päckchen 1
+  { wort: 'lo sport', saetze: [
+    { it: 'Mio fratello fa molto sport.', de: 'Mein Bruder treibt viel Sport.' },
+    { it: 'Che sport fai?', de: 'Welchen Sport machst du?' },
+    { it: 'Lo sport mi piace, ma non tutti i giorni.', de: 'Ich mag Sport, aber nicht jeden Tag.' },
+  ] },
+  { wort: 'il calcio', saetze: [
+    { it: 'In Italia il calcio è molto importante.', de: 'In Italien ist Fußball sehr wichtig.' },
+    { it: 'Il sabato gioco a calcio con gli amici.', de: 'Samstags spiele ich mit Freunden Fußball.' },
+    { it: 'Ti piace il calcio?', de: 'Magst du Fußball?' },
+  ] },
+  { wort: 'la squadra', saetze: [
+    { it: 'La mia squadra preferita è la Roma.', de: 'Meine Lieblingsmannschaft ist AS Rom.' },
+    { it: 'Mio figlio gioca in una squadra di calcio.', de: 'Mein Sohn spielt in einer Fußballmannschaft.' },
+    { it: 'Oggi la nostra squadra è molto forte.', de: 'Heute ist unsere Mannschaft sehr stark.' },
+  ] },
+  { wort: 'la palestra', saetze: [
+    { it: 'Dopo il lavoro vado in palestra.', de: 'Nach der Arbeit gehe ich ins Fitnessstudio.' },
+    { it: 'La palestra è vicino a casa mia.', de: 'Das Fitnessstudio ist in der Nähe meiner Wohnung.' },
+    { it: 'Vai in palestra stasera?', de: 'Gehst du heute Abend ins Fitnessstudio?' },
+  ] },
+  { wort: 'il tennis', saetze: [
+    { it: 'Il martedì gioco a tennis con Anna.', de: 'Dienstags spiele ich mit Anna Tennis.' },
+    { it: 'Mio padre guarda il tennis in televisione.', de: 'Mein Vater schaut Tennis im Fernsehen.' },
+    { it: 'Il tennis è uno sport difficile.', de: 'Tennis ist ein schwieriger Sport.' },
+  ] },
+
+  // Päckchen 2
+  { wort: 'la partita', saetze: [
+    { it: 'Stasera guardiamo la partita al bar.', de: 'Heute Abend schauen wir das Spiel in der Bar.' },
+    { it: 'A che ora inizia la partita?', de: 'Um wie viel Uhr beginnt das Spiel?' },
+    { it: 'La partita di domenica è molto importante.', de: 'Das Spiel am Sonntag ist sehr wichtig.' },
+  ] },
+  { wort: 'il pallone', saetze: [
+    { it: 'I ragazzi giocano con il pallone in piazza.', de: 'Die Jungen spielen auf der Piazza mit dem Ball.' },
+    { it: 'Il pallone è sotto la macchina.', de: 'Der Ball ist unter dem Auto.' },
+    { it: 'Mio figlio vuole un pallone nuovo.', de: 'Mein Sohn möchte einen neuen Ball.' },
+  ] },
+  { wort: 'il giocatore', saetze: [
+    { it: 'Questo giocatore è molto bravo.', de: 'Dieser Spieler ist sehr gut.' },
+    { it: 'In una squadra di calcio ci sono tanti giocatori.', de: 'In einer Fußballmannschaft gibt es viele Spieler.', form: 'giocatori' },
+    { it: 'Il giocatore corre con il pallone.', de: 'Der Spieler läuft mit dem Ball.' },
+  ] },
+  { wort: 'la piscina', saetze: [
+    { it: 'In estate andiamo in piscina.', de: 'Im Sommer gehen wir ins Schwimmbad.' },
+    { it: 'La piscina è aperta anche la domenica.', de: 'Das Schwimmbad hat auch sonntags geöffnet.' },
+    { it: 'Nuoto in piscina due volte alla settimana.', de: 'Ich schwimme zweimal pro Woche im Schwimmbad.' },
+  ] },
+  { wort: 'sciare', saetze: [
+    { it: 'In inverno andiamo in montagna a sciare.', de: 'Im Winter fahren wir zum Skifahren in die Berge.' },
+    { it: 'Mia figlia scia molto bene.', de: 'Meine Tochter fährt sehr gut Ski.', form: 'scia' },
+    { it: 'Ti piace sciare?', de: 'Fährst du gern Ski?' },
+  ] },
+
+  // Päckchen 3
+  { wort: 'lo stadio', saetze: [
+    { it: 'Domenica andiamo allo stadio a vedere la partita.', de: 'Am Sonntag gehen wir ins Stadion und schauen das Spiel.' },
+    { it: 'Oggi lo stadio è pieno.', de: 'Heute ist das Stadion voll.' },
+    { it: 'Lo stadio è lontano dal centro.', de: 'Das Stadion ist weit vom Zentrum entfernt.' },
+  ] },
+  { wort: 'la corsa', saetze: [
+    { it: 'La mattina faccio una corsa nel parco.', de: 'Morgens laufe ich eine Runde im Park.' },
+    { it: 'Dopo la corsa sono molto stanca.', de: 'Nach dem Laufen bin ich sehr müde.' },
+    { it: 'La corsa è il mio sport preferito.', de: 'Laufen ist mein Lieblingssport.' },
+  ] },
+  { wort: 'allenarsi', saetze: [
+    { it: 'La squadra si allena il martedì e il giovedì.', de: 'Die Mannschaft trainiert dienstags und donnerstags.', form: 'allena', formen: { allena: 'allenarsi' } },
+    { it: 'Mi alleno in palestra tutti i giorni.', de: 'Ich trainiere jeden Tag im Fitnessstudio.', form: 'alleno', formen: { alleno: 'allenarsi' } },
+    { it: 'Ti alleni per la partita?', de: 'Trainierst du für das Spiel?', form: 'alleni', formen: { alleni: 'allenarsi' } },
+  ] },
+  { wort: 'lo yoga', saetze: [
+    { it: 'Il lunedì sera faccio yoga.', de: 'Montagabends mache ich Yoga.' },
+    { it: 'Dopo lo yoga sono molto tranquilla.', de: 'Nach dem Yoga bin ich ganz ruhig.' },
+    { it: 'Mia madre fa yoga in giardino.', de: 'Meine Mutter macht Yoga im Garten.' },
+  ] },
+  { wort: 'il campo', saetze: [
+    { it: 'I giocatori sono già in campo.', de: 'Die Spieler sind schon auf dem Platz.' },
+    { it: 'Il campo da tennis è libero?', de: 'Ist der Tennisplatz frei?' },
+    { it: 'Vicino alla scuola c’è un campo da calcio.', de: 'Neben der Schule gibt es einen Fußballplatz.' },
+  ] },
+];
+
+// Lektion 17 „Alla stazione“ – erst Bahnhof und Zug, dann Abfahrt/Ankunft/Verspätung,
+// danach die Bewegungsverben (andare, venire, tornare, prendere), zuletzt kleine Wörter
+SAETZE.l05 = [
+  // Päckchen 1
+  { wort: 'la stazione', saetze: [
+    { it: 'Scusi, dov’è la stazione?', de: 'Entschuldigung, wo ist der Bahnhof?' },
+    { it: 'La stazione è vicino al centro.', de: 'Der Bahnhof ist in der Nähe des Zentrums.' },
+    { it: 'Ci vediamo alla stazione alle otto.', de: 'Wir sehen uns um acht am Bahnhof.' },
+  ] },
+  { wort: 'il treno', saetze: [
+    { it: 'Vado a Roma in treno.', de: 'Ich fahre mit dem Zug nach Rom.' },
+    { it: 'Il treno per Milano è pieno.', de: 'Der Zug nach Mailand ist voll.' },
+    { it: 'Mi piace viaggiare in treno.', de: 'Ich reise gern mit dem Zug.' },
+  ] },
+  { wort: 'il biglietto', saetze: [
+    { it: 'Un biglietto per Firenze, per favore.', de: 'Eine Fahrkarte nach Florenz, bitte.' },
+    { it: 'Quanto costa il biglietto?', de: 'Wie viel kostet die Fahrkarte?' },
+    { it: 'Hai già il biglietto per il concerto?', de: 'Hast du schon die Karte für das Konzert?' },
+  ] },
+  { wort: 'partire', saetze: [
+    { it: 'Il treno parte alle nove.', de: 'Der Zug fährt um neun ab.', form: 'parte' },
+    { it: 'Domani parto per Roma.', de: 'Morgen fahre ich nach Rom.', form: 'parto' },
+    { it: 'Quando partite?', de: 'Wann fahrt ihr los?', form: 'partite' },
+  ] },
+  { wort: 'arrivare', saetze: [
+    { it: 'Il treno arriva a Roma alle dieci.', de: 'Der Zug kommt um zehn in Rom an.', form: 'arriva' },
+    { it: 'Arrivo a casa alle sei.', de: 'Ich komme um sechs nach Hause.', form: 'arrivo' },
+    { it: 'A che ora arrivate?', de: 'Um wie viel Uhr kommt ihr an?', form: 'arrivate' },
+  ] },
+
+  // Päckchen 2
+  { wort: 'il binario', saetze: [
+    { it: 'Il treno per Napoli parte dal binario tre.', de: 'Der Zug nach Neapel fährt von Gleis drei ab.' },
+    { it: 'Scusi, il treno per Venezia parte da questo binario?', de: 'Entschuldigung, fährt der Zug nach Venedig von diesem Gleis ab?' },
+    { it: 'Ci vediamo al binario cinque.', de: 'Wir treffen uns an Gleis fünf.' },
+  ] },
+  { wort: 'la partenza', saetze: [
+    { it: 'La partenza è alle sette e un quarto.', de: 'Die Abfahrt ist um Viertel nach sieben.' },
+    { it: 'Prima della partenza mangio un panino.', de: 'Vor der Abfahrt esse ich ein Brötchen.' },
+    { it: 'Il giorno della partenza sono sempre stressata.', de: 'Am Abreisetag bin ich immer gestresst.' },
+  ] },
+  { wort: "l'arrivo", saetze: [
+    { it: 'L’arrivo a Milano è alle dieci.', de: 'Die Ankunft in Mailand ist um zehn.' },
+    { it: 'All’arrivo ti telefono.', de: 'Bei der Ankunft rufe ich dich an.' },
+    { it: 'Dopo l’arrivo andiamo in hotel.', de: 'Nach der Ankunft gehen wir ins Hotel.' },
+  ] },
+  { wort: 'il ritardo', saetze: [
+    { it: 'Il treno ha venti minuti di ritardo.', de: 'Der Zug hat zwanzig Minuten Verspätung.' },
+    { it: 'Scusa il ritardo!', de: 'Entschuldige die Verspätung!' },
+    { it: 'Oggi tutti i treni sono in ritardo.', de: 'Heute haben alle Züge Verspätung.' },
+  ] },
+  { wort: 'il minuto', saetze: [
+    { it: 'Arrivo in cinque minuti!', de: 'Ich bin in fünf Minuten da!', form: 'minuti' },
+    { it: 'Un minuto, per favore!', de: 'Einen Moment, bitte!' },
+    { it: 'La stazione è a dieci minuti da qui.', de: 'Der Bahnhof ist zehn Minuten von hier.', form: 'minuti' },
+  ] },
+
+  // Päckchen 3
+  { wort: 'andare', saetze: [
+    { it: 'Oggi vado a Bologna in treno.', de: 'Heute fahre ich mit dem Zug nach Bologna.', form: 'vado' },
+    { it: 'Dove vai stasera?', de: 'Wohin gehst du heute Abend?', form: 'vai' },
+    { it: 'Andiamo alla stazione insieme?', de: 'Gehen wir zusammen zum Bahnhof?', form: 'andiamo' },
+  ] },
+  { wort: 'venire', saetze: [
+    { it: 'Vieni anche tu alla stazione?', de: 'Kommst du auch mit zum Bahnhof?', form: 'vieni', formen: { vieni: 'venire' } },
+    { it: 'Mia madre viene a Roma domani.', de: 'Meine Mutter kommt morgen nach Rom.', form: 'viene', formen: { viene: 'venire' } },
+    { it: 'Venite a cena da noi sabato?', de: 'Kommt ihr am Samstag zu uns zum Abendessen?', form: 'venite', formen: { venite: 'venire' } },
+  ] },
+  { wort: 'tornare', saetze: [
+    { it: 'Torno a casa alle sette.', de: 'Ich komme um sieben nach Hause.', form: 'torno' },
+    { it: 'Quando torni da Roma?', de: 'Wann kommst du aus Rom zurück?', form: 'torni' },
+    { it: 'Il treno torna a Milano stasera.', de: 'Der Zug fährt heute Abend nach Mailand zurück.', form: 'torna' },
+  ] },
+  { wort: 'prendere', saetze: [
+    { it: 'Prendo il treno delle otto.', de: 'Ich nehme den Zug um acht.', form: 'prendo' },
+    { it: 'Cosa prendi? Un caffè?', de: 'Was nimmst du? Einen Kaffee?', form: 'prendi' },
+    { it: 'Prendiamo un taxi alla stazione.', de: 'Wir nehmen am Bahnhof ein Taxi.', form: 'prendiamo' },
+  ] },
+
+  // Päckchen 4
+  { wort: "l'autobus", saetze: [
+    { it: 'Prendo l’autobus per andare al lavoro.', de: 'Ich nehme den Bus, um zur Arbeit zu fahren.' },
+    { it: 'L’autobus è sempre in ritardo.', de: 'Der Bus hat immer Verspätung.' },
+    { it: 'Questo autobus va in centro?', de: 'Fährt dieser Bus ins Zentrum?' },
+  ] },
+  { wort: 'la città', saetze: [
+    { it: 'Per me Firenze è una città molto bella.', de: 'Für mich ist Florenz eine sehr schöne Stadt.' },
+    { it: 'Abito in centro città.', de: 'Ich wohne im Stadtzentrum.' },
+    { it: 'Mi piace visitare le città italiane.', de: 'Ich besuche gern italienische Städte.', formen: { italiane: 'italiano' } },
+  ] },
+  { wort: 'prossimo', saetze: [
+    { it: 'Il prossimo treno parte alle dieci.', de: 'Der nächste Zug fährt um zehn ab.' },
+    { it: 'La prossima settimana vado a Napoli.', de: 'Nächste Woche fahre ich nach Neapel.', form: 'prossima' },
+    { it: 'Il prossimo autobus arriva alle sei.', de: 'Der nächste Bus kommt um sechs.' },
+  ] },
+  { wort: 'solo', saetze: [
+    { it: 'Ho solo venti euro.', de: 'Ich habe nur zwanzig Euro.' },
+    { it: 'Il viaggio è solo di un’ora.', de: 'Die Fahrt dauert nur eine Stunde.' },
+    { it: 'Prendo solo un caffè, grazie.', de: 'Ich nehme nur einen Kaffee, danke.' },
+  ] },
+
+  // Päckchen 5
+  { wort: 'undici', saetze: [
+    { it: 'Il treno arriva alle undici.', de: 'Der Zug kommt um elf an.' },
+    { it: 'Mio figlio ha undici anni.', de: 'Mein Sohn ist elf Jahre alt.' },
+    { it: 'Il biglietto costa undici euro.', de: 'Die Fahrkarte kostet elf Euro.' },
+  ] },
+  { wort: 'quindici', saetze: [
+    { it: 'Il treno ha quindici minuti di ritardo.', de: 'Der Zug hat fünfzehn Minuten Verspätung.' },
+    { it: 'Mia nipote ha quindici anni.', de: 'Meine Nichte ist fünfzehn Jahre alt.' },
+    { it: 'Sono le otto e quindici.', de: 'Es ist acht Uhr fünfzehn.' },
+  ] },
+  { wort: 'o', saetze: [
+    { it: 'Vuoi un tè o un caffè?', de: 'Möchtest du einen Tee oder einen Kaffee?' },
+    { it: 'Andiamo in treno o in autobus?', de: 'Fahren wir mit dem Zug oder mit dem Bus?' },
+    { it: 'Ci vediamo oggi o domani?', de: 'Sehen wir uns heute oder morgen?' },
+  ] },
+  { wort: 'con', saetze: [
+    { it: 'Vado a Roma con mia sorella.', de: 'Ich fahre mit meiner Schwester nach Rom.' },
+    { it: 'Un caffè con latte, per favore.', de: 'Einen Kaffee mit Milch, bitte.' },
+    { it: 'Vieni con me alla stazione?', de: 'Kommst du mit mir zum Bahnhof?', formen: { vieni: 'venire' } },
+  ] },
+];
+
+// Lektion 18 „In metro o in motorino?“ – erst Stadtverkehr (a piedi, la metro, il taxi …),
+// dann Fahren (guidare, la patente), zuletzt Roller und Fähre (il motorino, il traghetto, il porto)
+SAETZE.l05a = [
+  // Päckchen 1
+  { wort: 'a piedi', saetze: [
+    { it: 'La scuola è vicina: vado a piedi.', de: 'Die Schule ist nah: Ich gehe zu Fuß.' },
+    { it: 'Andiamo in centro a piedi?', de: 'Gehen wir zu Fuß ins Zentrum?' },
+    { it: 'Mia nonna va sempre a piedi al mercato.', de: 'Meine Oma geht immer zu Fuß auf den Markt.' },
+  ] },
+  { wort: 'la metro', saetze: [
+    { it: 'A Milano prendo sempre la metro.', de: 'In Mailand nehme ich immer die U-Bahn.' },
+    { it: 'Il biglietto della metro costa poco.', de: 'Die U-Bahn-Fahrkarte kostet wenig.' },
+    { it: 'Dov’è la metro, per favore?', de: 'Wo ist die U-Bahn, bitte?' },
+  ] },
+  { wort: 'il taxi', saetze: [
+    { it: 'È tardi: prendiamo un taxi.', de: 'Es ist spät: Nehmen wir ein Taxi.' },
+    { it: 'Prendo un taxi per tornare in hotel.', de: 'Ich nehme ein Taxi zurück ins Hotel.' },
+    { it: 'Quanto costa il taxi per l’aeroporto?', de: 'Wie viel kostet das Taxi zum Flughafen?' },
+  ] },
+  { wort: 'il tram', saetze: [
+    { it: 'Il tram va dalla stazione al centro.', de: 'Die Straßenbahn fährt vom Bahnhof ins Zentrum.' },
+    { it: 'Prendo il tram per andare in centro.', de: 'Ich nehme die Straßenbahn ins Zentrum.' },
+    { it: 'Il tram è pieno la mattina.', de: 'Morgens ist die Straßenbahn voll.' },
+  ] },
+  { wort: 'la moto', saetze: [
+    { it: 'Mio marito va al lavoro in moto.', de: 'Mein Mann fährt mit dem Motorrad zur Arbeit.' },
+    { it: 'Che bella moto!', de: 'Was für ein schönes Motorrad!' },
+    { it: 'La moto è nel garage.', de: 'Das Motorrad steht in der Garage.' },
+  ] },
+
+  // Päckchen 2
+  { wort: 'guidare', saetze: [
+    { it: 'Mio padre guida la macchina molto bene.', de: 'Mein Vater fährt sehr gut Auto.', form: 'guida' },
+    { it: 'Non mi piace guidare in città.', de: 'Ich fahre nicht gern in der Stadt Auto.' },
+    { it: 'Guidi tu o guido io?', de: 'Fährst du oder fahre ich?', form: 'guidi' },
+  ] },
+  { wort: 'la patente', saetze: [
+    { it: 'Mia figlia ha la patente da un mese.', de: 'Meine Tochter hat seit einem Monat den Führerschein.' },
+    { it: 'Non ho la patente: non posso guidare.', de: 'Ich habe keinen Führerschein: Ich darf nicht fahren.' },
+    { it: 'Hai la patente?', de: 'Hast du einen Führerschein?' },
+  ] },
+  { wort: 'il pullman', saetze: [
+    { it: 'Andiamo all’aeroporto in pullman.', de: 'Wir fahren mit dem Reisebus zum Flughafen.' },
+    { it: 'Il pullman per Siena parte dalla stazione.', de: 'Der Bus nach Siena fährt am Bahnhof ab.' },
+    { it: 'Il pullman costa meno del treno.', de: 'Der Reisebus kostet weniger als der Zug.' },
+  ] },
+  { wort: 'la nave', saetze: [
+    { it: 'Andiamo in Sicilia con la nave.', de: 'Wir fahren mit dem Schiff nach Sizilien.' },
+    { it: 'La nave parte alle otto di sera.', de: 'Das Schiff fährt um acht Uhr abends ab.' },
+    { it: 'Sulla nave c’è un ristorante.', de: 'Auf dem Schiff gibt es ein Restaurant.' },
+  ] },
+  { wort: 'il casco', saetze: [
+    { it: 'In moto metto sempre il casco.', de: 'Auf dem Motorrad setze ich immer den Helm auf.' },
+    { it: 'Dov’è il mio casco?', de: 'Wo ist mein Helm?' },
+    { it: 'Questo casco è troppo grande.', de: 'Dieser Helm ist zu groß.' },
+  ] },
+
+  // Päckchen 3
+  { wort: 'il motorino', saetze: [
+    { it: 'Mio figlio va a scuola in motorino.', de: 'Mein Sohn fährt mit dem Roller zur Schule.' },
+    { it: 'In città il motorino è comodo.', de: 'In der Stadt ist der Roller praktisch.' },
+    { it: 'Hai un casco per il motorino?', de: 'Hast du einen Helm für den Roller?' },
+  ] },
+  { wort: 'il traghetto', saetze: [
+    { it: 'Prendiamo il traghetto per l’isola.', de: 'Wir nehmen die Fähre zur Insel.' },
+    { it: 'Il traghetto parte ogni ora.', de: 'Die Fähre fährt jede Stunde.' },
+    { it: 'Sul traghetto beviamo un caffè.', de: 'Auf der Fähre trinken wir einen Kaffee.', formen: { beviamo: 'bere' } },
+  ] },
+  { wort: 'il porto', saetze: [
+    { it: 'Il traghetto parte dal porto.', de: 'Die Fähre legt im Hafen ab.' },
+    { it: 'Vicino al porto ci sono tanti ristoranti.', de: 'In der Nähe des Hafens gibt es viele Restaurants.' },
+    { it: 'Facciamo una passeggiata al porto?', de: 'Machen wir einen Spaziergang am Hafen?' },
+  ] },
+  { wort: 'la benzina', saetze: [
+    { it: 'La macchina non ha più benzina.', de: 'Das Auto hat kein Benzin mehr.' },
+    { it: 'In Italia la benzina costa molto.', de: 'In Italien ist Benzin teuer.' },
+    { it: 'Prima del viaggio faccio benzina.', de: 'Vor der Fahrt tanke ich.' },
+  ] },
+];
+
+// Lektion 19 „Dov’è la banca?“ – erst Orte in der Stadt (la banca, la posta, il parco …),
+// dann Straße und Kreuzung (l’incrocio, il semaforo, attraversare), zuletzt Sehenswürdigkeiten
+SAETZE.l05b = [
+  // Päckchen 1
+  { wort: 'la banca', saetze: [
+    { it: 'Scusi, dov’è la banca?', de: 'Entschuldigung, wo ist die Bank?' },
+    { it: 'Mia sorella lavora in banca.', de: 'Meine Schwester arbeitet bei der Bank.' },
+    { it: 'La banca è chiusa il sabato.', de: 'Die Bank hat samstags geschlossen.' },
+  ] },
+  { wort: 'la posta', saetze: [
+    { it: 'Vado alla posta a comprare un francobollo.', de: 'Ich gehe zur Post, um eine Briefmarke zu kaufen.' },
+    { it: 'La posta è vicino alla banca.', de: 'Die Post ist in der Nähe der Bank.' },
+    { it: 'A che ora apre la posta?', de: 'Um wie viel Uhr öffnet die Post?' },
+  ] },
+  { wort: 'il parco', saetze: [
+    { it: 'La domenica facciamo una passeggiata nel parco.', de: 'Sonntags gehen wir im Park spazieren.' },
+    { it: 'Il parco è vicino alla posta.', de: 'Der Park ist in der Nähe der Post.' },
+    { it: 'Il cane gioca nel parco.', de: 'Der Hund spielt im Park.' },
+  ] },
+  { wort: 'il palazzo', saetze: [
+    { it: 'Abito in un palazzo vecchio.', de: 'Ich wohne in einem alten Gebäude.' },
+    { it: 'Il palazzo della banca è molto alto.', de: 'Das Gebäude der Bank ist sehr hoch.' },
+    { it: 'In questo palazzo c’è un museo.', de: 'In diesem Palast ist ein Museum.' },
+  ] },
+  { wort: 'di fronte', saetze: [
+    { it: 'La posta è di fronte alla banca.', de: 'Die Post ist gegenüber der Bank.' },
+    { it: 'Di fronte a casa mia c’è un parco.', de: 'Gegenüber von meinem Haus gibt es einen Park.' },
+    { it: 'Il bar è di fronte al parco.', de: 'Die Bar ist gegenüber vom Park.' },
+  ] },
+
+  // Päckchen 2
+  { wort: "l'incrocio", saetze: [
+    { it: 'All’incrocio vai a destra.', de: 'An der Kreuzung gehst du nach rechts.' },
+    { it: 'La banca è dopo l’incrocio.', de: 'Die Bank ist nach der Kreuzung.' },
+    { it: 'Questo incrocio è pericoloso.', de: 'Diese Kreuzung ist gefährlich.' },
+  ] },
+  { wort: 'il semaforo', saetze: [
+    { it: 'Al semaforo vai a sinistra.', de: 'An der Ampel gehst du links.' },
+    { it: 'Il semaforo è rosso.', de: 'Die Ampel ist rot.' },
+    { it: 'La posta è dopo il semaforo.', de: 'Die Post ist nach der Ampel.' },
+  ] },
+  { wort: 'attraversare', saetze: [
+    { it: 'Attraversiamo la strada al semaforo.', de: 'Wir gehen an der Ampel über die Straße.', form: 'attraversiamo' },
+    { it: 'Attraversa la piazza e vai dritto.', de: 'Geh über den Platz und dann geradeaus.', form: 'attraversa' },
+    { it: 'Quando attraversi, guarda a destra e a sinistra!', de: 'Wenn du über die Straße gehst, schau nach rechts und links!', form: 'attraversi' },
+  ] },
+  { wort: "l'angolo", saetze: [
+    { it: 'Il bar è all’angolo.', de: 'Die Bar ist an der Ecke.' },
+    { it: 'All’angolo della strada c’è una farmacia.', de: 'An der Straßenecke ist eine Apotheke.' },
+    { it: 'Ci vediamo all’angolo, vicino al semaforo.', de: 'Wir treffen uns an der Ecke, bei der Ampel.' },
+  ] },
+  { wort: 'il marciapiede', saetze: [
+    { it: 'I ragazzi giocano sul marciapiede.', de: 'Die Jungen spielen auf dem Bürgersteig.' },
+    { it: 'La moto è sul marciapiede!', de: 'Das Motorrad steht auf dem Bürgersteig!' },
+    { it: 'Cammina sul marciapiede, per favore.', de: 'Geh bitte auf dem Bürgersteig.', formen: { cammina: 'camminare' } },
+  ] },
+
+  // Päckchen 3
+  { wort: 'il viale', saetze: [
+    { it: 'Abito in un viale molto tranquillo.', de: 'Ich wohne in einer sehr ruhigen Allee.' },
+    { it: 'Il museo è sul viale, vicino al parco.', de: 'Das Museum ist an der Allee, in der Nähe des Parks.' },
+    { it: 'Facciamo una passeggiata sul viale?', de: 'Machen wir einen Spaziergang auf der Allee?' },
+  ] },
+  { wort: 'in fondo', saetze: [
+    { it: 'Il bagno è in fondo a destra.', de: 'Die Toilette ist hinten rechts.' },
+    { it: 'La stazione è in fondo alla strada.', de: 'Der Bahnhof ist am Ende der Straße.' },
+    { it: 'La farmacia è in fondo alla piazza.', de: 'Die Apotheke ist am anderen Ende der Piazza.' },
+  ] },
+  { wort: 'la torre', saetze: [
+    { it: 'Dalla torre vediamo tutta la città.', de: 'Vom Turm aus sehen wir die ganze Stadt.' },
+    { it: 'La torre di Pisa è famosa.', de: 'Der Turm von Pisa ist berühmt.' },
+    { it: 'La torre è vicino alla piazza.', de: 'Der Turm ist in der Nähe der Piazza.' },
+  ] },
+  { wort: 'la fontana', saetze: [
+    { it: 'In piazza c’è una bella fontana.', de: 'Auf der Piazza steht ein schöner Brunnen.' },
+    { it: 'Ci vediamo alla fontana alle sei.', de: 'Wir treffen uns um sechs am Brunnen.' },
+    { it: 'L’acqua della fontana è buona.', de: 'Das Wasser aus dem Brunnen ist gut.' },
+  ] },
+];
+
+// Lektion 20 „In treno“ – erst Fahrkarte kaufen (la biglietteria, andata e ritorno, solo andata,
+// timbrare), dann Fahrplan und Warten, zuletzt im Zug (la carrozza, il finestrino)
+SAETZE.l05c = [
+  // Päckchen 1
+  { wort: 'la biglietteria', saetze: [
+    { it: 'Compro il biglietto alla biglietteria.', de: 'Ich kaufe die Fahrkarte am Schalter.' },
+    { it: 'Scusi, dov’è la biglietteria?', de: 'Entschuldigung, wo ist der Fahrkartenschalter?' },
+    { it: 'La biglietteria è chiusa: c’è una macchinetta.', de: 'Der Schalter ist zu: Es gibt einen Automaten.', formen: { macchinetta: 'macchina' } },
+  ] },
+  { wort: 'andata e ritorno', saetze: [
+    { it: 'Un biglietto per Roma, andata e ritorno.', de: 'Eine Fahrkarte nach Rom, hin und zurück.' },
+    { it: 'Quanto costa andata e ritorno?', de: 'Wie viel kostet hin und zurück?' },
+    { it: 'Prendo sempre andata e ritorno.', de: 'Ich nehme immer hin und zurück.' },
+  ] },
+  { wort: 'solo andata', saetze: [
+    { it: 'Solo andata, per favore.', de: 'Nur hin, bitte.' },
+    { it: 'Un biglietto solo andata per Napoli.', de: 'Eine einfache Fahrkarte nach Neapel.' },
+    { it: 'Andata e ritorno o solo andata?', de: 'Hin und zurück oder nur hin?' },
+  ] },
+  { wort: 'timbrare', saetze: [
+    { it: 'Prima di partire devi timbrare il biglietto.', de: 'Vor der Abfahrt musst du die Fahrkarte entwerten.' },
+    { it: 'Hai timbrato il biglietto?', de: 'Hast du die Fahrkarte entwertet?', form: 'timbrato' },
+    { it: 'Timbro il biglietto sul binario.', de: 'Ich entwerte die Fahrkarte am Gleis.', form: 'timbro' },
+  ] },
+
+  // Päckchen 2
+  { wort: "l'orario", saetze: [
+    { it: 'Guardo l’orario dei treni.', de: 'Ich schaue auf den Fahrplan der Züge.' },
+    { it: 'L’orario è sul binario.', de: 'Der Fahrplan hängt am Gleis.' },
+    { it: 'Sul sito c’è l’orario del museo.', de: 'Auf der Website stehen die Öffnungszeiten des Museums.' },
+  ] },
+  { wort: 'in orario', saetze: [
+    { it: 'Oggi il treno è in orario.', de: 'Heute ist der Zug pünktlich.' },
+    { it: 'Il treno per Milano parte in orario.', de: 'Der Zug nach Mailand fährt pünktlich ab.' },
+    { it: 'Arrivi sempre in orario!', de: 'Du kommst immer pünktlich!' },
+  ] },
+  { wort: "la sala d'attesa", saetze: [
+    { it: 'Il treno è in ritardo: andiamo nella sala d’attesa.', de: 'Der Zug hat Verspätung: Gehen wir in den Wartesaal.' },
+    { it: 'Nella sala d’attesa fa caldo.', de: 'Im Wartesaal ist es warm.' },
+    { it: 'Ci vediamo nella sala d’attesa.', de: 'Wir treffen uns im Wartesaal.' },
+  ] },
+  { wort: 'il controllore', saetze: [
+    { it: 'Il controllore guarda i biglietti.', de: 'Der Schaffner kontrolliert die Fahrkarten.' },
+    { it: 'Il controllore arriva: hai il biglietto?', de: 'Der Schaffner kommt: Hast du die Fahrkarte?' },
+    { it: 'Il controllore è molto gentile.', de: 'Der Schaffner ist sehr freundlich.' },
+  ] },
+
+  // Päckchen 3
+  { wort: 'la carrozza', saetze: [
+    { it: 'Il mio posto è nella carrozza sei.', de: 'Mein Platz ist in Wagen sechs.' },
+    { it: 'La carrozza del bar è in fondo al treno.', de: 'Der Speisewagen ist am Ende des Zuges.' },
+    { it: 'Questa carrozza è piena.', de: 'Dieser Wagen ist voll.' },
+  ] },
+  { wort: 'il finestrino', saetze: [
+    { it: 'Mi piace il posto vicino al finestrino.', de: 'Ich mag den Platz am Fenster.' },
+    { it: 'Fa caldo: apri il finestrino?', de: 'Es ist warm: Machst du das Fenster auf?' },
+    { it: 'Dal finestrino vediamo il lago.', de: 'Vom Fenster aus sehen wir den See.' },
+  ] },
+  { wort: 'il viaggiatore', saetze: [
+    { it: 'Sul treno ci sono tanti viaggiatori.', de: 'Im Zug sind viele Reisende.', form: 'viaggiatori' },
+    { it: 'Il controllore parla con un viaggiatore.', de: 'Der Schaffner spricht mit einem Reisenden.' },
+    { it: 'I viaggiatori sono nella sala d’attesa.', de: 'Die Reisenden sind im Wartesaal.', form: 'viaggiatori' },
+  ] },
+];

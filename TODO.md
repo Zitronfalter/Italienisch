@@ -20,9 +20,10 @@
 - [ ] **Zoom im Auge behalten:** Wenn die Seite wieder ungewollt vergrößert ist – kurz merken, wo du gerade warst, und Claude sagen.
 - [x] **Übungen planen:** Erledigt am 16.11.2026 – „Neue Wörter in Sätzen“ ist geplant (erst Lektion 4–6 zum Testen).
 - [x] **Bauplan „Neue Wörter in Sätzen“ freigeben:** Erledigt am 16.11.2026 – gebaut für Lektion 4–6.
-- [ ] **Vokabelkasten ausprobieren:** Üben → „Vokabelkasten“. Ab morgen sind jeden Tag 20 deiner Duolingo-Wörter fällig („Fällige üben“ oder einfach „Los“). Fach antippen = Wörter vorziehen. Fragen: Sind 20 am Tag zu viel oder zu wenig? Ist „Fach antippen“ verständlich? Sitzen die Duolingo-Wörter wirklich so gut?
-- [ ] **Duolingo-Wörter vorgemerkt:** Bei „Kennst du die schon?“ stehen Wörter aus deiner Duolingo-Liste jetzt schon auf „kenne ich“. Passt das, oder sind Wörter dabei, die du doch nicht kannst? Dann einfach auf „neu“ tippen.
+- [x] **Vokabelkasten ausprobieren:** Erledigt am 29.11.2026 – 20 am Tag, „Fach antippen“ und Duolingo-Wörter in Fach 3 passen so.
+- [x] **Duolingo-Wörter vorgemerkt:** Erledigt am 29.11.2026 – passt so, „neu“ antippen ist klar.
 - [x] **Neue Sätze ansehen (Lektion 4–6):** Erledigt am 16.11.2026 – die Sätze sind deutlich besser.
+- [ ] **Neue Sätze in Lektion 13–20 ansehen** (Tempo libero, Che ore sono?, Gli hobby, Lo sport, Alla stazione, In metro o in motorino?, Dov’è la banca?, In treno – stehen in `saetze-a1.js`): Du bekommst sie, wenn du die Lektionen machst. Klingt ein Satz komisch? Dann aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 10–12 ansehen** (I parenti, Com’è?, Gli animali – stehen in `saetze-a1.js`): Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 7–9 ansehen** (La merenda, Alla cassa, La mia famiglia): Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen. Gefällt es dir, kommen die nächsten Lektionen dran.
 - [ ] **Neue Wörter in Sätzen ausprobieren** (auf dem iPhone, Lektion 4–9; du kommst dahin, wenn Lektion 3 fertig ist). Neue Wörter kommen jetzt zuerst in einem Satz. Fragen an dich:

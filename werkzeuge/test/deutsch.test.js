@@ -68,12 +68,12 @@ test('pruefeDeutsch: Reihenfolge zählt, Groß/klein egal', () => {
   assert.strictEqual(k.Vokabeln.pruefeDeutsch(['der'], w('il caffè')), false);
 });
 
-test('richtungFuer: Fach 1, junge und fehlende Karten immer Italienisch', () => {
+test('richtungFuer: junge und fehlende Karten Italienisch, Fach 1 erst Kacheln (Deutsch)', () => {
   const kk = laden();
   const id = kk.wortId('ciao');
   assert.strictEqual(kk.Vokabeln.richtungFuer(id), 'it');
   kk.Speicher.daten.karten[id] = { fach: 1, faellig: '2026-01-01', richtig: 0, falsch: 0, richtung: 'it' };
-  assert.strictEqual(kk.Vokabeln.richtungFuer(id), 'it');
+  assert.strictEqual(kk.Vokabeln.richtungFuer(id), 'de');
   kk.Speicher.daten.karten[id] = { fach: 3, faellig: '2026-01-01', richtig: 0, falsch: 0, kennen: 1 };
   assert.strictEqual(kk.Vokabeln.richtungFuer(id), 'it');
 });

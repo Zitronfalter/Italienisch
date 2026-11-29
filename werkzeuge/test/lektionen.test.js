@@ -43,7 +43,7 @@ test('teile: Wörter angefangen bei junger Karte, fertig wenn keine jung ist', (
   const k = frisch();
   k.Speicher.daten.karten[id(k, 'ciao')] = { fach: 1, faellig: '2026-01-01', richtig: 0, falsch: 0, kennen: 2 };
   assert.strictEqual(k.Lektionen.teile(lek(k, 'l01')).woerter, 'angefangen');
-  k.Speicher.daten.karten[id(k, 'ciao')].kennen = 4;
+  k.Speicher.daten.karten[id(k, 'ciao')].kennen = 6;
   k.Speicher.daten.karten[id(k, 'grazie')] = { fach: 1, faellig: '2026-01-01', richtig: 0, falsch: 0 };
   assert.strictEqual(k.Lektionen.teile(lek(k, 'l01')).woerter, 'fertig');
 });

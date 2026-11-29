@@ -60,7 +60,7 @@ test('Stufe 2 ohne Sprachausgabe: wieder ins Deutsche legen', () => {
 
 test('fertige oder alte Karten: keine Stufe, keine Aufgaben', () => {
   const k = laden();
-  const a = karte(k, ERSTES, 4);
+  const a = karte(k, ERSTES, 6);
   const b = karte(k, 'scusi');
   assert.strictEqual(k.Saetze.stufe(a), null);
   assert.strictEqual(k.Saetze.stufe(b), null);
@@ -145,10 +145,10 @@ test('kennenGelernt mit Obergrenze', () => {
   const a = karte(k, ERSTES, 1);
   k.Vokabeln.kennenGelernt(a, 1);
   assert.strictEqual(k.Speicher.daten.karten[a].kennen, 1);
-  const b = karte(k, 'scusi', 3);
+  const b = karte(k, 'scusi', 5);
   k.Vokabeln.kennenGelernt(b);
   const kb = k.Speicher.daten.karten[b];
-  assert.strictEqual(kb.kennen, 4);
+  assert.strictEqual(kb.kennen, 6);
   assert.strictEqual(kb.fach, 1);
   const morgen = new Date(k.Vokabeln.heute() + 'T12:00');
   morgen.setDate(morgen.getDate() + 1);
@@ -169,7 +169,7 @@ test('rundenAufgaben: Stufe 0 vorne, Rest hinten, Wörter ohne Sätze und alte f
   const k = laden();
   const neu = k.wortId(ERSTES);                 // ohne Karte → Stufe 0 und 1
   const jung = karte(k, 'come va?', 2);         // junge Karte → nur Stufe 2
-  const alt = karte(k, 'il cognome', 4);        // fertig → nichts
+  const alt = karte(k, 'il cognome', 6);        // fertig → nichts
   const ohne = k.wortId('ciao');                // keine Sätze → nichts
   const r = k.Saetze.rundenAufgaben([{ ids: [neu, ohne], maxStufen: 2 }, { ids: [jung, alt], maxStufen: 1 }]);
   assert.deepStrictEqual([...r.vorne.map((a) => [a.id, a.stufe])], [[neu, 0]]);
@@ -196,7 +196,7 @@ test('aktualisieren: veraltete Stufe wird ersetzt, fertige Wörter übersprungen
   assert.strictEqual(ersatz.modus, 'kennen');
   k.Speicher.daten.karten[id].kennen = 1;
   assert.strictEqual(k.Saetze.aktualisieren(eins), eins);
-  k.Speicher.daten.karten[id].kennen = 4;
+  k.Speicher.daten.karten[id].kennen = 6;
   assert.strictEqual(k.Saetze.aktualisieren(eins), null);
   const frei = k.Saetze.aufgabe(id, 2, { ohneWertung: true });
   assert.strictEqual(k.Saetze.aktualisieren(frei), frei);

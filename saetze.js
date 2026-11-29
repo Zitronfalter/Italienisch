@@ -1,12 +1,12 @@
 // Sätze zu neuen Wörtern: die „Treppe“.
 //
 // Neue Wörter einer Satz-Lektion (Daten in saetze-a1.js, global SAETZE) lernt man in Sätzen.
-// Die Stufe ist der vorhandene Zähler karte.kennen (0 … Vokabeln.KENNEN_FERTIG = 4):
+// Die Stufe ist der vorhandene Zähler karte.kennen (0 … 3; kennen 4 und 5 üben weiter auf Stufe 3):
 //   0 Kennenlernen: italienischer Satz, Wort hervorgehoben, danach mit Kacheln ins Deutsche legen
 //   1 Lesen: ein anderer Satz mit dem Wort, mit Kacheln ins Deutsche legen
 //   2 Hören: Satz hören und aus italienischen Kacheln legen (ohne Sprachausgabe wie Stufe 1)
 //   3 Selbst bilden: abwechselnd Lückensatz (mit Hinweis) und Deutsch → Italienisch mit Kacheln
-// Bei kennen 4 kommt das Wort wie bisher in den Karteikasten (Fach 1, geschrieben ab morgen).
+// Bei kennen = Vokabeln.KENNEN_FERTIG (6) kommt das Wort in den Karteikasten (Fach 1, ab morgen).
 //
 // Aufgabe = { art: 'satz', id, stufe, modus, satz: { it, de, form }, kacheln, ohneWertung? }
 // modus: 'kennen' | 'de' | 'hoeren' | 'luecke' | 'it'
@@ -44,11 +44,19 @@ const Saetze = (() => {
 
   function hat(id) { return eintraege().has(id); }
 
-  // 0 ohne Karte, sonst karte.kennen solange das Wort jung ist; null wenn fertig oder alt
-  function stufe(id) {
+  const HOECHSTE_STUFE = 3;
+
+  // Kennen-Zähler: 0 ohne Karte, sonst karte.kennen solange das Wort jung ist; null wenn fertig oder alt
+  function zaehlerVon(id) {
     const k = Speicher.daten.karten[id];
     if (!k) return 0;
     return Vokabeln.istJung(k) ? k.kennen : null;
+  }
+
+  // Stufe 0–3 (kennen 4 und 5 üben weiter auf Stufe 3); null wenn fertig oder alt
+  function stufe(id) {
+    const n = zaehlerVon(id);
+    return n === null ? null : Math.min(n, HOECHSTE_STUFE);
   }
 
   // ---------- Wort im Satz finden ----------
@@ -159,11 +167,11 @@ const Saetze = (() => {
   // Aufgaben für junge Wörter mit Sätzen: ab der eigenen Stufe, höchstens maxStufen Stufen.
   // Abwechselnd nach Wörtern geordnet (erst alle Wörter eine Stufe, dann die nächste).
   function aufgabenFuerJunge(ids, { maxStufen = 1 } = {}) {
-    const start = ids.filter(hat).map((id) => ({ id, st: stufe(id) })).filter((x) => x.st !== null);
+    const start = ids.filter(hat).map((id) => ({ id, n: zaehlerVon(id) })).filter((x) => x.n !== null);
     const liste = [];
     for (let schritt = 0; schritt < maxStufen; schritt++) {
-      for (const { id, st } of start) {
-        if (st + schritt < Vokabeln.KENNEN_FERTIG) liste.push(aufgabe(id, st + schritt));
+      for (const { id, n } of start) {
+        if (n + schritt < Vokabeln.KENNEN_FERTIG) liste.push(aufgabe(id, Math.min(n + schritt, HOECHSTE_STUFE)));
       }
     }
     return liste;
@@ -191,7 +199,7 @@ const Saetze = (() => {
       const k = Speicher.daten.karten[id];
       if (Vokabeln.istJung(k)) {
         return hat(id)
-          ? aufgabe(id, Math.max(1, k.kennen), { ohneWertung: true })
+          ? aufgabe(id, Math.max(1, Math.min(k.kennen, HOECHSTE_STUFE)), { ohneWertung: true })
           : { art: 'waehlen', id, modus: 'de', ohneWertung: true };
       }
       const i = n++;
@@ -216,7 +224,7 @@ const Saetze = (() => {
   function stufeGeschafft(a, gut, ohneWertung = false) {
     if (!gut || ohneWertung || a.ohneWertung) return false;
     const k = Speicher.daten.karten[a.id];
-    if (!k || !Vokabeln.istJung(k) || k.kennen !== a.stufe) return false;
+    if (!k || !Vokabeln.istJung(k) || stufe(a.id) !== a.stufe) return false;
     Vokabeln.kennenGelernt(a.id);
     return true;
   }

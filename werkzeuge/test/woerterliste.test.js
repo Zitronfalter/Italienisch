@@ -27,7 +27,7 @@ test('stand: keine Karte, jung, Fach 1, Fach 4', () => {
   assert.strictEqual(k.Woerterliste.stand(id(k, 'ciao')), 'nichtDran');
   karten[id(k, 'ciao')] = karte(1, { kennen: 2 });
   assert.strictEqual(k.Woerterliste.stand(id(k, 'ciao')), 'kennenlernen');
-  karten[id(k, 'ciao')] = karte(1, { kennen: 4 });
+  karten[id(k, 'ciao')] = karte(1, { kennen: 6 });
   assert.strictEqual(k.Woerterliste.stand(id(k, 'ciao')), 'uebt');
   karten[id(k, 'ciao')] = karte(1);           // „kenne ich“ ohne kennen
   assert.strictEqual(k.Woerterliste.stand(id(k, 'ciao')), 'uebt');

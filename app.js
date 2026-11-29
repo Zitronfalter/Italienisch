@@ -175,6 +175,7 @@ dateiFeld.addEventListener('change', async () => {
     await Speicher.ausDateiLaden(datei);
     Hintergrund.anwenden();          // Hintergrund aus der Sicherung übernehmen
     zeigeZuletztGesichert();
+    Vokabeln.kennenUebergang();      // fertige Wörter nach alter Regel bleiben fertig
     Lektionen.uebergang();
     Vokabeln.duolingoUebernehmen();   // ältere Sicherung ohne Merker: Duolingo-Wörter noch einmal übernehmen
     meldung('Geladen. Dein Lernstand ist wiederhergestellt.');
@@ -3379,6 +3380,7 @@ if (typeof MutationObserver !== 'undefined') {
 }
 
 setzeGruss();
+Vokabeln.kennenUebergang();        // einmalig: Wörter, die nach alter Regel (4) fertig waren, bleiben fertig
 Lektionen.uebergang();
 Vokabeln.duolingoUebernehmen();     // einmalig: Duolingo-Wörter als bekannt in den Karteikasten
 zeigeStart();

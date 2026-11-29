@@ -60,8 +60,9 @@ const Vokabeln = (() => {
   // Neue Wörter werden nicht gleich zum Schreiben abgefragt. Erst lernst du sie
   // kennen: lesen und hören, Wortpaare zuordnen, aus Kacheln wählen, nach Gehör wählen.
   // Jede gelöste Aufgabe zählt 1 Punkt („kennen“). Ab KENNEN_FERTIG kommt das Wort
-  // ins Schreiben (Karteikasten Fach 1, ab dem nächsten Tag).
-  const KENNEN_FERTIG = 4;
+  // in den Karteikasten (Fach 1, ab dem nächsten Tag) – dort erst mit Kacheln, geschrieben ab Fach 2.
+  // (Bis 29.11.2026 war KENNEN_FERTIG 4; Nicole wollte neue Wörter länger üben.)
+  const KENNEN_FERTIG = 6;
 
   // Karten ohne „kennen“ stammen aus der Zeit vor dieser Regel und gelten als bekannt.
   function istJung(k) { return k && typeof k.kennen === 'number' && k.kennen < KENNEN_FERTIG; }
@@ -85,6 +86,19 @@ const Vokabeln = (() => {
   }
 
   function anzahlJung() { return jungeWoerter().length; }
+
+  // Übergang, wenn KENNEN_FERTIG steigt: Wörter, die nach der alten Zahl schon fertig waren,
+  // bleiben fertig. Merker daten.kennenFertig (fehlt = alte Zahl 4). Beim Start und nach „Laden“.
+  function kennenUebergang() {
+    const d = Speicher.daten;
+    const alt = d.kennenFertig || 4;
+    if (alt === KENNEN_FERTIG) return;
+    for (const k of Object.values(karten())) {
+      if (typeof k.kennen === 'number' && k.kennen >= alt) k.kennen = KENNEN_FERTIG;
+    }
+    d.kennenFertig = KENNEN_FERTIG;
+    Speicher.speichern();
+  }
 
   // ---------- Wie gut läuft es gerade? ----------
   //
@@ -168,9 +182,10 @@ const Vokabeln = (() => {
 
   function richtungFuer(id) {
     const k = karten()[id];
-    if (!k || istJung(k) || k.fach <= 1) return 'it';
+    if (!k || istJung(k)) return 'it';
     const w = wort(id);
     if (!w || !deutschZiel(w.de).length) return 'it';     // z. B. Bedeutung „(Ausruf)“ – nicht legbar
+    if (k.fach <= 1) return 'de';                          // Fach 1: erst Kacheln, geschrieben ab Fach 2
     return k.richtung === 'de' ? 'it' : 'de';
   }
 
@@ -456,6 +471,7 @@ const Vokabeln = (() => {
     istJung,
     kennenGelernt,
     KENNEN_FERTIG,
+    kennenUebergang,
     rundeZusammenstellen,
     ergebnisZaehlen,
     trefferQuote,

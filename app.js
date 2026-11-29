@@ -758,7 +758,7 @@ function wegRundenSchritte(s) {
     return [
       ...neu.filter(ohneSatz).map((id) => ({ art: 'neu', id })),
       ...satz.vorne,
-      ...(ueben.length ? [{ art: 'paare', ids: mischen(ueben).slice(0, 5) }] : []),
+      ...(ueben.length ? [{ art: 'paare', ids: Vokabeln.paarJunge(ueben) }] : []),
       ...mischen([
         ...ueben.filter(ohneSatz).map((id) => ({ art: 'waehlen', id, modus: modus(id) })),
         ...satz.hinten,
@@ -771,7 +771,7 @@ function wegRundenSchritte(s) {
   // Junge Wörter mit Sätzen: je ihre nächste Stufe (Stufe 0 kommt vor die Wortpaare)
   const satz = Saetze.rundenAufgaben([{ ids: jungeIds, maxStufen: 1 }]);
   const schritte = [
-    ...(jungeIds.length ? [{ art: 'paare', ids: mischen(jungeIds).slice(0, 5) }] : []),
+    ...(jungeIds.length ? [{ art: 'paare', ids: Vokabeln.paarJunge(jungeIds) }] : []),
     ...mischen([
       ...jungeIds.filter(ohneSatz).map((id) => ({ art: 'waehlen', id, modus: modus(id) })),
       ...satz.hinten,
@@ -875,7 +875,7 @@ function starteRunde(optionen = {}) {
     ...wiederholen.map((id) => ({ art: Vokabeln.richtungFuer(id) === 'de' ? 'deutsch' : 'frage', id })),
     ...neu.filter(ohneSatz).map((id) => ({ art: 'neu', id })),
     ...satz.vorne,
-    ...(ueben.length ? [{ art: 'paare', ids: mischen(ueben).slice(0, 5) }] : []),
+    ...(ueben.length ? [{ art: 'paare', ids: Vokabeln.paarJunge(ueben) }] : []),
     ...mischen([
       ...ueben.filter(ohneSatz).map((id) => ({ art: 'waehlen', id, modus: modus(id) })),
       ...satz.hinten,

@@ -94,15 +94,23 @@ const Uebungen = (() => {
 
   // 5 Paare aus deinem Karteikasten – am liebsten Wörter, die lange nicht dran waren.
   // Sind noch zu wenige Wörter drin, kommen die ersten Wörter des Grundwortschatzes dazu.
-  // ids: nur diese Wörter verwenden (z. B. die Wörter einer Lektion)
+  // ids: Wörter einer Lektion – davon 3 (die am längsten nicht dran waren), dazu ältere gelernte
+  // Wörter; gibt es keine, wird mit weiteren Wörtern der Lektion aufgefüllt
   function paare(anzahl = 5, ids = null) {
     const kurzDe = (de) => de.replace(/\s*\([^)]*\)/g, '').split(';')[0].trim();
     const gelernt = Object.entries(Speicher.daten.karten)
       .filter(([id, k]) => !Vokabeln.istJung(k) && Vokabeln.wort(id))
       .map(([id]) => id);
-    const karten = ids ? mischen(ids.map((id) => Vokabeln.wort(id)).filter(Boolean))
-      : Vokabeln.langeNichtGesehen(gelernt, 12).map((id) => Vokabeln.wort(id));
-    const kandidaten = ids ? karten : [...karten, ...WORTSCHATZ];
+    const alsWort = (liste) => liste.map((id) => Vokabeln.wort(id)).filter(Boolean);
+    let kandidaten;
+    if (ids) {
+      const lektion = Vokabeln.langeNichtGesehen(ids, ids.length);
+      const vorne = lektion.slice(0, Vokabeln.PAARE_JUNG);
+      const aeltere = Vokabeln.langeNichtGesehen(gelernt.filter((id) => !ids.includes(id)), 12);
+      kandidaten = alsWort([...vorne, ...aeltere, ...lektion.slice(Vokabeln.PAARE_JUNG)]);
+    } else {
+      kandidaten = [...alsWort(Vokabeln.langeNichtGesehen(gelernt, 12)), ...WORTSCHATZ];
+    }
     const liste = [];
     const deSchon = new Set();
     for (const w of kandidaten) {

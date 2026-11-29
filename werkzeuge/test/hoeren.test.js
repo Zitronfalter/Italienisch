@@ -52,6 +52,26 @@ test('runde mit Lektion: Wortpaare aus den Lektionswörtern', () => {
   assert.ok(paare.every((p) => l1.wortIds.includes(p.id)), JSON.stringify(paare));
 });
 
+test('Wortpaare der Lektion: 3 Lektionswörter + 2 alte, beim Wiederholen andere', () => {
+  const k = laden();
+  const l = k.Lektionen.alle().find((x) => x.wortIds.length >= 8);
+  const heute = k.Vokabeln.heute();
+  // gelernte alte Wörter außerhalb der Lektion, lange nicht gesehen
+  const alt = [...new Set(k.WORTSCHATZ.filter((w) => w.stufe === 'A1' && !l.wortIds.includes(w.id)).map((w) => w.id))].slice(0, 10);
+  for (const id of alt) k.Speicher.daten.karten[id] = { fach: 3, faellig: '2099-01-01', richtig: 1, falsch: 0, zuletzt: '2020-01-01' };
+  const erste = k.Uebungen.paare(5, l.wortIds);
+  assert.strictEqual(erste.length, 5);
+  assert.strictEqual(erste.filter((p) => l.wortIds.includes(p.id)).length, 3, JSON.stringify(erste));
+  assert.strictEqual(erste.filter((p) => alt.includes(p.id)).length, 2, JSON.stringify(erste));
+  // Wortpaare gelöst → zuletzt heute; beim Wiederholen kommen andere Lektionswörter
+  for (const p of erste) {
+    k.Speicher.daten.karten[p.id] = { ...(k.Speicher.daten.karten[p.id] || { fach: 1, faellig: heute }), zuletzt: heute };
+  }
+  const zweite = k.Uebungen.paare(5, l.wortIds);
+  const ersteIds = new Set(erste.map((p) => p.id));
+  assert.ok(zweite.filter((p) => l.wortIds.includes(p.id)).every((p) => !ersteIds.has(p.id)), JSON.stringify(zweite));
+});
+
 test('gelöste Sätze kommen nicht wieder, solange es ungelöste gibt', () => {
   const k = mitLektionen();
   const l2 = k.Lektionen.finde('l02');

@@ -24,6 +24,7 @@ Ersetzt Duolingo (kostenlos), dort Stufe 3, Abschnitt 13, Duolingo-Score 24 ≈ 
 - Grundstock fest eingebaut: Grundwortschatz, Lesetexte, Rezepte, Grammatik ab spätem A1
 - Eigene Texte einfügen (z. B. ein Rezept): Tippen auf ein Wort zeigt die Bedeutung aus dem eingebauten Wörterbuch, Wort kommt in die Karteikarten
 - Eingebautes freies Wörterbuch Italienisch–Deutsch, offline (Lizenz beachten, Quelle nennen); fehlt ein Wort, trägt Nicole die Bedeutung selbst ein
+- Wunsch (29.11.2026): Ähnliche Wörter und Wendungen im Vergleich – als Erklärung oder Übung, damit der Unterschied deutlich wird (z. B. *come va?* / *come stai?*, *cioccolato* / *cioccolata*). Noch nicht geplant.
 
 ## Lerneinheit
 - Feste Runde: ein Knopf „Los“, ca. 10 Minuten – erst fällige Vokabeln, dann ein kurzer Text oder ein Grammatik-Thema; danach freiwillig weiter

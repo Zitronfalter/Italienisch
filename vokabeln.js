@@ -417,6 +417,13 @@ const Vokabeln = (() => {
       .slice(0, n);
   }
 
+  // Wortpaare: so viele junge Wörter kommen hinein (die am längsten nicht dran waren),
+  // der Rest der 5 Paare sind ältere Wörter – so sieht jede Runde etwas anders aus.
+  const PAARE_JUNG = 3;
+  function paarJunge(ids) {
+    return langeNichtGesehen(ids, PAARE_JUNG);
+  }
+
   // Karten eines Fachs (ohne Wörter, die noch kennengelernt werden)
   function fachIds(fach) {
     return Object.entries(karten())
@@ -437,6 +444,8 @@ const Vokabeln = (() => {
     duolingoUebernehmen,
     gesehen,
     langeNichtGesehen,
+    paarJunge,
+    PAARE_JUNG,
     fachIds,
     fachUebersicht,
     wort,

@@ -119,6 +119,16 @@ test('Wortpaare nehmen lange nicht gesehene Wörter', () => {
   }
 });
 
+test('paarJunge: 3 junge Wörter, heute gesehene zuletzt', () => {
+  const k = laden();
+  const heute = k.Vokabeln.heute();
+  const ids = [...new Set(k.WORTSCHATZ.map((w) => w.id))].slice(0, 6);
+  ids.forEach((id, i) => { k.Speicher.daten.karten[id] = { fach: 1, faellig: heute, kennen: 1, ...(i < 3 ? { zuletzt: heute } : {}) }; });
+  const p = k.Vokabeln.paarJunge(ids);
+  assert.strictEqual(p.length, 3);
+  assert.deepStrictEqual([...p].sort(), ids.slice(3).sort());
+});
+
 test('wortBekannt: einzelne Wörter aus der Duolingo-Liste', () => {
   const { SchonBekannt } = laden();
   for (const w of ['caffè', 'grazie', 'mille', 'stazione']) assert.strictEqual(SchonBekannt.wortBekannt(w), true, w);

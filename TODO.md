@@ -10,10 +10,12 @@
 
 - [x] **Vorlesen im Stumm-Modus testen:** Erledigt am 29.11.2026 – geht nicht. Safari schaltet die Vorlese-Stimme im Stumm-Modus immer ab, beide Tricks halfen nicht und sind wieder raus. Zum Üben mit Ton den Stummschalter ausmachen; leise üben geht mit dem Knopf „Leise“.
 
-- [ ] **Neues vom 19.11. auf dem iPhone ansehen** (App zweimal öffnen): (1) **Leise**-Knopf oben rechts auf Heute – Hörübungen kommen dann als Text. (2) Einstellungen → **Knopf-Farbe** ausprobieren, auch dunkel. (3) **Tippfehler:** Vertipper wie *mangaimo* oder *perche* zählen jetzt, *grazia* für *grazie* oder *e* statt *è* nicht. Passt die Strenge? Fällt dir ein Wort auf, das zu streng oder zu locker bewertet wird? Dann Claude sagen.
+- [x] **Neues vom 19.11. auf dem iPhone ansehen:** Erledigt am 29.11.2026 – Leise passt, Knopf-Farben gut (meist Ocker), Tippfehler-Strenge passt.
 
 - [x] **Lektion als Weg, Etappe 1 bauen lassen:** Erledigt am 16.11.2026.
-- [ ] **Verbesserungen nach deinem Test ansehen:** (1) Springt die Seite noch, wenn du „Weiter“ tippst? (2) Wortpaare: Kommen jetzt 5 Paare mit Wörtern, die du schon kennst – jedes Mal andere? (3) Bei „Wörter üben“ kommen jedes Mal 3 alte Wörter mit. Reicht dir das?
+- [x] **Verbesserungen nach deinem Test ansehen:** Erledigt am 29.11.2026 – Springen weg (einmal Zoom-Problem, nach Neustart weg); 3 alte Wörter passen. Wortpaare waren beim Wiederholen sehr ähnlich → jetzt 3 neue + 2 ältere Wörter.
+- [ ] **Wortpaare ansehen** (App zweimal öffnen): Jetzt 3 neue Wörter der Lektion + 2 ältere, die lange nicht dran waren. Wiederholst du den Schritt, kommen andere. Passt die Mischung?
+- [ ] **Zoom im Auge behalten:** Wenn die Seite wieder ungewollt vergrößert ist – kurz merken, wo du gerade warst, und Claude sagen.
 - [x] **Übungen planen:** Erledigt am 16.11.2026 – „Neue Wörter in Sätzen“ ist geplant (erst Lektion 4–6 zum Testen).
 - [x] **Bauplan „Neue Wörter in Sätzen“ freigeben:** Erledigt am 16.11.2026 – gebaut für Lektion 4–6.
 - [ ] **Vokabelkasten ausprobieren:** Üben → „Vokabelkasten“. Ab morgen sind jeden Tag 20 deiner Duolingo-Wörter fällig („Fällige üben“ oder einfach „Los“). Fach antippen = Wörter vorziehen. Fragen: Sind 20 am Tag zu viel oder zu wenig? Ist „Fach antippen“ verständlich? Sitzen die Duolingo-Wörter wirklich so gut?

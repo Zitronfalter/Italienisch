@@ -26,12 +26,7 @@
 - [ ] **Neue Sätze in Lektion 13–20 ansehen** (Tempo libero, Che ore sono?, Gli hobby, Lo sport, Alla stazione, In metro o in motorino?, Dov’è la banca?, In treno – stehen in `saetze-a1.js`): Du bekommst sie, wenn du die Lektionen machst. Klingt ein Satz komisch? Dann aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 10–12 ansehen** (I parenti, Com’è?, Gli animali – stehen in `saetze-a1.js`): Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 7–9 ansehen** (La merenda, Alla cassa, La mia famiglia): Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen. Gefällt es dir, kommen die nächsten Lektionen dran.
-- [ ] **Neue Wörter in Sätzen ausprobieren** (auf dem iPhone, Lektion 4–9; du kommst dahin, wenn Lektion 3 fertig ist). Neue Wörter kommen jetzt zuerst in einem Satz. Fragen an dich:
-      1. Reichen die Sätze pro Wort, oder sind es zu viele?
-      2. Ist die Treppe (Satz kennenlernen → ins Deutsche legen → hören → Lücke oder Italienisch legen) zu schnell oder zu langsam?
-      3. Passt der Abstand, in dem neue Wörter kommen?
-      4. Geht es nach einer richtigen Antwort (nach 3 Sekunden) zu schnell oder zu langsam weiter?
-      5. Sind Sätze dabei, die komisch klingen? Dann schreib sie dir auf und sag sie Claude.
+- [x] **Neue Wörter in Sätzen ausprobieren:** Erledigt am 30.11.2026 – Treppe, Abstand und Weiter-Tempo passen; Sätze pro Wort eher zu wenige → ab Lektion 12 jetzt 5 Sätze pro Wort.
 - [ ] **„Prüfen“ erst mit Antwort ansehen:** Der Knopf „Prüfen“ ist blass, solange nichts eingetippt oder keine Kachel gelegt ist. Fühlt sich das richtig an?
 - [ ] **Grammatik in der Lektion ansehen:** Lektionen → Lektion antippen. Oben steht jetzt die Grammatik der Lektion, antippen zeigt Regel und Tabelle. Passt das so? Und: Sind die Wortpaare jetzt gleich hoch? Springt beim Kacheln-Legen noch etwas (die Ablage hat jetzt zwei Zeilen mit Linien)?
 - [x] **Glas-Design entscheiden:** Erledigt am 16.11.2026 – ohne Glas.

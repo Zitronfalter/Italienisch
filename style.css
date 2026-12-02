@@ -101,7 +101,8 @@ html, body {
   margin-top: 10px;
   background: var(--akzent);
 }
-.kopf-zeile h1::after { display: none; }
+.kopf-zeile h1::after,
+#gruss::after { display: none; }
 /* Einstellungen: Farbfelder für die Knopf-Farbe (7 pro Zeile) */
 .farb-felder { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 4px; }
 .farb-feld { aspect-ratio: 1; min-height: 36px; padding: 0; border: 1.5px solid; color: var(--text); font-size: 20px; line-height: 1; }
@@ -926,6 +927,17 @@ button {
   border-radius: 2px 5px 3px 6px / 4px 2px 5px 3px;
   transform: rotate(-0.5deg);
 }
+/* kleine Skala: ein Strich zwischen je zwei Schritten */
+.weg-balken { position: relative; }
+.weg-skala { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: block; pointer-events: none; }
+.weg-skala > i {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+  width: 1px;
+  background: var(--text);
+  opacity: 0.45;
+}
 
 .weg-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .weg-schritt-knopf {
@@ -1227,7 +1239,9 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .weiter-teil { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rand); display: flex; flex-direction: column; }
 .weiter-teil .knopf-leise { margin-top: 2px; align-self: flex-start; padding-left: 0; }
 .knopf-los.knopf-los-unten { margin-top: auto; }
-.weiter-teil[hidden] { display: none; }
+.weiter-teil[hidden],
+.heute-karte[hidden],
+.heute-karte .karte-text[hidden] { display: none; }
 
 /* ---------- Frei üben: farbige Symbole wie in den iPhone-Einstellungen ---------- */
 .ueben-karte { padding-left: 80px; padding-right: 44px; min-height: 84px; justify-content: center; }

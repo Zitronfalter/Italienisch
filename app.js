@@ -284,8 +284,9 @@ function geschafftZeigen(element) {
   return true;
 }
 
-// Fortschrittsbalken (Anteil gemachter Schritte) und darunter „Schritt 3 von 10 · Grammatik“
-function wegZeile(l) {
+// Fortschrittsbalken (Anteil gemachter Schritte, kleine Skala je Schritt) und darunter
+// „Schritt 3 von 10 · Grammatik“ (kurz: nur „Grammatik“)
+function wegZeile(l, kurz = false) {
   const w = Lektionen.weg(l);
   const nr = Math.min(Lektionen.schrittNr(l), w.length - 1);
   const zeile = document.createElement('span');
@@ -296,14 +297,23 @@ function wegZeile(l) {
   const fuellung = document.createElement('span');
   fuellung.style.width = Math.round((nr / w.length) * 100) + '%';
   balken.appendChild(fuellung);
+  const skala = document.createElement('span');
+  skala.className = 'weg-skala';
+  for (let i = 1; i < w.length; i++) {
+    const strich = document.createElement('i');
+    strich.style.left = (i / w.length) * 100 + '%';
+    skala.appendChild(strich);
+  }
+  balken.appendChild(skala);
   const text = document.createElement('span');
   text.className = 'weg-text';
-  text.textContent = `Schritt ${nr + 1} von ${w.length} · ${w[nr].name}`;
+  text.textContent = kurz ? w[nr].name : `Schritt ${nr + 1} von ${w.length} · ${w[nr].name}`;
   zeile.append(balken, text);
   return zeile;
 }
 
-function lektionKnopf(l, art, mitSkizze = false) {
+// heute: kurze Form für die Startseite (ohne „jetzt dran“, ohne deutschen Untertitel)
+function lektionKnopf(l, art, mitSkizze = false, heute = false) {
   const knopf = document.createElement('button');
   knopf.type = 'button';
   knopf.className = 'karte karte-knopf lektion-eintrag ' + art;
@@ -313,10 +323,11 @@ function lektionKnopf(l, art, mitSkizze = false) {
     <span class="karte-text"></span>
     <span class="pfeil" aria-hidden="true">›</span>`;
   knopf.querySelector('.lektion-nr').textContent =
-    `${lektionName(l)} · ${l.stufe}` + (art === 'jetzt' ? ' · jetzt dran' : '');
+    `${lektionName(l)} · ${l.stufe}` + (art === 'jetzt' && !heute ? ' · jetzt dran' : '');
   knopf.querySelector('.karte-titel').textContent = l.titel;
-  knopf.querySelector('.karte-text').textContent = l.situation;
-  if (art === 'jetzt') knopf.appendChild(wegZeile(l));
+  if (heute) knopf.querySelector('.karte-text').remove();
+  else knopf.querySelector('.karte-text').textContent = l.situation;
+  if (art === 'jetzt') knopf.appendChild(wegZeile(l, heute));
   if (mitSkizze) {
     const bild = document.createElement('span');
     bild.className = 'lektion-skizze';
@@ -691,15 +702,19 @@ function zeigeStart() {
   if (jung.length) teile.push(`${jung.length} zum Kennenlernen`);
   if (neu.length) teile.push(`${neu.length} neue ${neu.length === 1 ? 'Wort' : 'Wörter'}`);
   const n = naechsterSchritt();
-  document.getElementById('heute-text').textContent = (teile.length
+  // Der nächste Weg-Schritt steht schon in der Lektionskarte – hier nicht noch einmal
+  const nZeigen = n && n.art !== 'weg';
+  const heuteText = ((teile.length
     ? teile.join(', ') + '.'
     : mitWeg ? '' : 'Keine Vokabeln fällig.')
-    + (n ? ` ${teile.length ? 'Danach' : 'Als Nächstes'}: ${n.name}` : '');
+    + (nZeigen ? ` ${teile.length ? 'Danach' : 'Als Nächstes'}: ${n.name}` : '')).trim();
+  el('heute-text').textContent = heuteText;
+  el('heute-text').hidden = !heuteText;
   // „Jetzt dran“: nur die aktuelle Lektion (alle anderen im Reiter „Lektionen“)
   const jetzt = Lektionen.aktuelle();
   const jetztDran = el('jetzt-dran');
   jetztDran.innerHTML = '';
-  if (jetzt) jetztDran.appendChild(lektionKnopf(jetzt, 'jetzt'));
+  if (jetzt) jetztDran.appendChild(lektionKnopf(jetzt, 'jetzt', false, true));
   // Reiseskizze zur aktuellen Lektion
   const skizze = jetzt ? Skizzen.einhaengen(el('skizze-heute-bild'), jetzt, { sofort: true }) : null;
   el('skizze-heute').hidden = !skizze;
@@ -710,6 +725,8 @@ function zeigeStart() {
   const stelle = gemerkteStelle();
   el('weiter-karte').hidden = !stelle;
   if (stelle) el('weiter-text').textContent = stelleBeschreibung(stelle);
+  // Kasten „Heute“ nur, wenn er etwas Eigenes zu sagen hat
+  el('heute-karte').hidden = !heuteText && !stelle;
   el('knopf-los').textContent = stelle ? 'Weitermachen' : 'Los';
   zeige('start');
 }

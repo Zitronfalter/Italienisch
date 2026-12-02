@@ -1764,7 +1764,13 @@ function fragenPruefen() {
       if (i === 0) k.classList.add('richtig');                    // erste Antwort ist die richtige
       else if (i === lesen.antworten[nr]) k.classList.add('falsch');
     });
-    if (lesen.antworten[nr] === 0) richtig += 1;
+    if (lesen.antworten[nr] === 0) { richtig += 1; return; }
+    // Falsch: deutlich an der Frage sagen (grün ist nur „die richtige Antwort“, nicht „deine war richtig“)
+    box.parentElement.classList.add('daneben');
+    const rueck = document.createElement('p');
+    rueck.className = 'frage-rueck';
+    rueck.textContent = `Noch nicht – richtig ist: „${t.fragen[nr].antworten[0]}“`;
+    box.parentElement.appendChild(rueck);
   });
   const von = t.fragen.length;
   Lesen.ergebnisSpeichern(t.id, richtig, von);

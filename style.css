@@ -441,7 +441,8 @@ button {
 .antwort-leise { color: var(--text-leise); border-style: dashed; }
 .knopf-haupt:disabled { opacity: 0.45; }
 .antwort.richtig { border-color: var(--richtig); background: var(--richtig); color: var(--richtig-text); }
-.antwort.falsch { border-color: var(--fehler); }
+.antwort.falsch { border-color: var(--fehler); color: var(--fehler); text-decoration: line-through; }
+.frage-rueck { margin: 10px 0 0; color: var(--fehler); font-weight: 600; }
 
 /* Wort-Blatt unten */
 .wort-blatt {
@@ -1398,7 +1399,7 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 /* Langes Drücken soll keinen Text markieren, sondern nur antippen */
 .antwort, .paar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .antwort.richtig, .paar.passt, .wortcheck-wahl button.gewaehlt { --rahmen: var(--richtig); }
-.antwort.falsch, .paar.daneben { --rahmen: var(--fehler); }
+.antwort.falsch, .paar.daneben, .karte.frage.daneben { --rahmen: var(--fehler); }
 .knopf-plus:disabled { --rahmen: var(--rand); }
 .kachel.benutzt { --rahmen: transparent; }
 .antwort-leise::after { opacity: 0.5; }

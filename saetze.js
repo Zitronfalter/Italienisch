@@ -255,13 +255,78 @@ const Saetze = (() => {
     return Vokabeln.pruefe(text, { it: a.satz.form });
   }
 
+  // ---------- Deutsche Wortfolge ----------
+  // Im Deutschen darf eine Zeit- oder Ortsangabe vorne stehen oder hinter dem Verb:
+  //   „Morgens trinke ich einen Kaffee.“ = „Ich trinke morgens einen Kaffee.“
+  // deVarianten baut aus einem einfachen Aussagesatz (kein Komma, keine Frage) die andere Wortfolge.
+  // Alles andere (z. B. „zusammen eine Runde“ / „eine Runde zusammen“) steht als `auch` in den Daten.
+
+  const ZEIT = /^(heute|morgen|gestern|jetzt|dann|danach|später|bald|manchmal|morgens|vormittags|mittags|nachmittags|abends|nachts|(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\w*)$/;
+  const ZEIT_ZUSATZ = new Set(['abend', 'früh', 'morgen', 'mittag', 'nachmittag', 'vormittag']);
+  const VORNE = new Set(['am', 'im', 'an', 'in', 'auf', 'zu', 'zum', 'zur', 'nach', 'um', 'mit', 'bei', 'vor', 'jeden']);
+  // kleine Wörter, die kein Verb sind (zwischen Satzanfang und Verb)
+  // Artikel und Begleiter in allen Formen (der, dem, meiner, diesem, einer, allen …)
+  const ARTIKEL = /^(d(er|ie|as|em|en|es)|(m|d|s)ein\w*|ihr\w*|unser\w*|euer|eur\w*|dies\w*|ein\w*|kein\w*|all\w*|viel\w*|jed\w*)$/;
+  const KEIN_VERB = new Set([...VORNE, 'früh', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn',
+    'elf', 'zwölf', 'fünfzehn', 'zwanzig', 'dreißig']);
+  const keinVerb = (w) => KEIN_VERB.has(w) || ARTIKEL.test(w) || ZEIT.test(w);
+  const PRONOMEN = new Set(['ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'man']);
+  const OBJEKT = new Set(['mich', 'dich', 'ihn', 'uns', 'euch', 'sich', 'mir', 'dir', 'ihm', 'ihnen']);
+  const GENITIV = new Set(['des', 'der', 'meiner', 'deiner', 'seiner', 'unserer']);
+  // Begleiter vor dem Subjekt („die Bar“, „meine Oma“) – ohne ein/eine: „Ein Fest ist am Samstag“ klingt schief
+  const BEGLEITER = /^(der|die|das|(m|d|s)ein(e)?|ihre?|unser(e)?|eure?|alle|viele|diese[rs]?)$/;
+  // Namen und Familienwörter, die ohne Artikel Subjekt sind
+  const NAMEN = new Set(['oma', 'opa', 'mama', 'papa', 'marco', 'anna', 'paolo', 'giulia', 'sara', 'luca', 'chiara',
+    'davide', 'elena', 'francesca', 'giorgio', 'laura', 'matteo']);
+
+  // Subjekt ab Stelle i: Länge (1 oder 2) oder 0, wenn dort keins steht
+  function subjektLaenge(roh, i) {
+    const w = roh[i];
+    if (!w) return 0;
+    const k = w.toLowerCase();
+    if (PRONOMEN.has(k)) return 1;
+    if (BEGLEITER.test(k)) return roh[i + 1] && /^\p{Lu}/u.test(roh[i + 1]) ? 2 : 0;
+    if ((k === 'herr' || k === 'frau') && roh[i + 1]) return 2;        // „Herr Rossi“
+    if (NAMEN.has(k)) return 1;
+    return 0;
+  }
+
+  function deVarianten(de) {
+    if (/[?,:;–]/.test(de)) return [];
+    const roh = satzKacheln(de);
+    const k = roh.map((w) => w.toLowerCase());
+    const ist = (i) => i >= 0 && i < roh.length;
+    const varianten = [];
+    // 1) Angabe vorne → Subjekt vorne: „Heute Abend esse ich …“ → „Ich esse heute Abend …“
+    if (ZEIT.test(k[0]) || VORNE.has(k[0])) {
+      let v = 1;
+      while (ist(v) && (/^\p{Lu}/u.test(roh[v]) || keinVerb(k[v]))) v++;
+      const s = subjektLaenge(roh, v + 1);
+      const nach = v + 1 + s;
+      // „Öffnungszeiten des Museums“: Subjekt geht weiter → lieber nichts umstellen
+      if (v <= 4 && ist(v) && s && !GENITIV.has(k[nach])) {
+        // „rufe ich dich an“ → „ich rufe dich … an“: kleines Objekt-Wort bleibt beim Verb
+        const o = OBJEKT.has(k[nach]) ? 1 : 0;
+        varianten.push([...k.slice(v + 1, nach), k[v], ...k.slice(nach, nach + o), ...k.slice(0, v), ...k.slice(nach + o)]);
+      }
+    }
+    // 2) Subjekt vorne, Zeit direkt hinter dem Verb → Zeit vorne: „Ich arbeite heute nicht“ → „Heute arbeite ich nicht“
+    const s = subjektLaenge(roh, 0);
+    if (s && ist(s) && /^\p{Ll}/u.test(roh[s]) && !keinVerb(k[s]) && ZEIT.test(k[s + 1] || '')) {
+      const n = ZEIT_ZUSATZ.has(k[s + 2]) ? 2 : 1;
+      if (['und', 'oder'].includes(k[s + 1 + n])) return varianten;   // „dienstags und donnerstags“ bleibt zusammen
+      varianten.push([...k.slice(s + 1, s + 1 + n), k[s], ...k.slice(0, s), ...k.slice(s + 1 + n)]);
+    }
+    return varianten;
+  }
+
   // antwort: gelegte Kacheln (Liste) oder getippter Text (Lücke)
   function pruefe(a, antwort) {
     if (a.modus === 'kennen' || a.modus === 'de') {
-      return [a.satz.de, ...(a.satz.auch || [])].some((de) => {
-        const ziel = satzKacheln(de).map((w) => w.toLowerCase());
-        return antwort.length === ziel.length && antwort.every((w, i) => w.toLowerCase() === ziel[i]);
-      });
+      const gelegt = antwort.map((w) => w.toLowerCase());
+      const gleich = (ziel) => gelegt.length === ziel.length && gelegt.every((w, i) => w === ziel[i]);
+      return [a.satz.de, ...(a.satz.auch || [])].some((de) =>
+        gleich(satzKacheln(de).map((w) => w.toLowerCase())) || deVarianten(de).some(gleich));
     }
     if (a.modus === 'hoeren' || a.modus === 'it') return Uebungen.pruefeKacheln(antwort, a.satz.it);
     if (a.modus === 'luecke') return pruefeLuecke(a, antwort).stufe !== 'falsch';
@@ -270,6 +335,6 @@ const Saetze = (() => {
 
   return {
     reihenfolge, hat, stufe, aufgabe, aufgabenFuerJunge, rundenAufgaben, festigenAufgaben, aktualisieren, stufeGeschafft, hinweis, lueckenSatz, pruefe, pruefeLuecke,
-    fundstelle, satzKacheln,
+    fundstelle, satzKacheln, deVarianten,
   };
 })();

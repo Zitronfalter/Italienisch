@@ -96,6 +96,32 @@ test('pruefe Deutsch: andere richtige Wortfolge aus „auch“ zählt', () => {
   assert.strictEqual(k.Saetze.pruefe(a, ['wir', 'Laufen', 'eine', 'Runde', 'zusammen']), false);
 });
 
+test('deVarianten: Zeit/Ort vorne oder hinter dem Verb', () => {
+  const k = laden();
+  const v = (de) => [...k.Saetze.deVarianten(de)].map((x) => x.join(' '));
+  assert.deepStrictEqual(v('Morgens trinke ich einen Kaffee in der Bar.'), ['ich trinke morgens einen kaffee in der bar']);
+  assert.deepStrictEqual(v('Heute ist mein Bruder zu Hause.'), ['mein bruder ist heute zu hause']);
+  assert.deepStrictEqual(v('In der Bar nimmt Herr Rossi immer einen Macchiato.'), ['herr rossi nimmt in der bar immer einen macchiato']);
+  assert.deepStrictEqual(v('Bei der Ankunft rufe ich dich an.'), ['ich rufe dich bei der ankunft an']);
+  assert.deepStrictEqual(v('Ich arbeite heute nicht.'), ['heute arbeite ich nicht']);
+  assert.deepStrictEqual(v('Mein Mann kommt heute Abend spät zurück.'), ['heute abend kommt mein mann spät zurück']);
+  // nichts umstellen: Fragen, Kommas, Aufzählungen, Genitiv, kein Subjekt
+  assert.deepStrictEqual(v('Gehst du heute Abend ins Fitnessstudio?'), []);
+  assert.deepStrictEqual(v('Heute arbeite ich, aber morgen habe ich frei.'), []);
+  assert.deepStrictEqual(v('Die Mannschaft trainiert dienstags und donnerstags.'), []);
+  assert.deepStrictEqual(v('Auf der Website stehen die Öffnungszeiten des Museums.'), []);
+  assert.deepStrictEqual(v('Endlich ist Freitag!'), []);
+});
+
+test('pruefe Deutsch: umgestellte Wortfolge zählt, Unsinn nicht', () => {
+  const k = laden();
+  const a = { art: 'satz', modus: 'de', satz: { it: 'La mattina faccio una corsa nel parco.', de: 'Morgens laufe ich eine Runde im Park.', auch: ['Morgens laufe ich im Park eine Runde.'] } };
+  for (const de of ['Morgens laufe ich eine Runde im Park', 'Ich laufe morgens eine Runde im Park', 'Morgens laufe ich im Park eine Runde', 'Ich laufe morgens im Park eine Runde']) {
+    assert.strictEqual(k.Saetze.pruefe(a, de.split(' ')), true, de);
+  }
+  assert.strictEqual(k.Saetze.pruefe(a, 'Ich morgens laufe eine Runde im Park'.split(' ')), false);
+});
+
 test('Daten: „auch“ nutzt genau dieselben Wörter wie „de“ (sonst fehlen Kacheln)', () => {
   const k = laden();
   const sortiert = (t) => k.Saetze.satzKacheln(t).map((w) => w.toLowerCase()).sort().join(' ');

@@ -116,13 +116,13 @@ SAETZE.l02 = [
   { wort: 'il caffè', saetze: [
     { it: 'Un caffè, per favore! – Va bene!', de: 'Einen Kaffee, bitte! – In Ordnung!' },
     { it: 'Il caffè italiano è molto forte.', de: 'Der italienische Kaffee ist sehr stark.' },
-    { it: 'Prendiamo un caffè insieme?', de: 'Trinken wir zusammen einen Kaffee?' },
+    { it: 'Prendiamo un caffè insieme?', de: 'Trinken wir zusammen einen Kaffee?', auch: ['Trinken wir einen Kaffee zusammen?'] },
   ] },
   { wort: 'bere', saetze: [
     { it: 'Ho sete, bevo un po’ d’acqua.', de: 'Ich habe Durst, ich trinke ein bisschen Wasser.', form: 'bevo', formen: { bevo: 'bere' } },
     { it: 'Cosa bevi? – Un tè freddo.', de: 'Was trinkst du? – Einen Eistee.', form: 'bevi', formen: { bevi: 'bere' } },
     { it: 'Mio padre beve solo vino rosso.', de: 'Mein Vater trinkt nur Rotwein.', form: 'beve', formen: { beve: 'bere' } },
-    { it: 'Stasera beviamo qualcosa insieme?', de: 'Trinken wir heute Abend zusammen etwas?', form: 'beviamo', formen: { beviamo: 'bere' } },
+    { it: 'Stasera beviamo qualcosa insieme?', de: 'Trinken wir heute Abend zusammen etwas?', auch: ['Trinken wir heute Abend etwas zusammen?'], form: 'beviamo', formen: { beviamo: 'bere' } },
   ] },
   { wort: 'ecco', saetze: [
     { it: 'Ecco il conto, prego.', de: 'Hier ist die Rechnung, bitte sehr.' },
@@ -203,7 +203,7 @@ SAETZE.l02 = [
   ] },
   { wort: 'la birra', saetze: [
     { it: 'Una birra piccola, per favore!', de: 'Ein kleines Bier, bitte!' },
-    { it: 'Stasera beviamo una birra al pub?', de: 'Trinken wir heute Abend ein Bier im Pub?', formen: { beviamo: 'bere' } },
+    { it: 'Stasera beviamo una birra al pub?', de: 'Trinken wir heute Abend ein Bier im Pub?', auch: ['Trinken wir heute Abend im Pub ein Bier?'], formen: { beviamo: 'bere' } },
     { it: 'La birra tedesca è famosa.', de: 'Das deutsche Bier ist berühmt.' },
   ] },
   { wort: 'otto', saetze: [
@@ -783,8 +783,8 @@ SAETZE.l03c = [
   { wort: 'dare da mangiare', saetze: [
     { it: 'La mattina do da mangiare al gatto.', de: 'Morgens füttere ich die Katze.', form: 'do da mangiare', formen: { do: 'dare' } },
     { it: 'Chi dà da mangiare al coniglio?', de: 'Wer füttert das Kaninchen?', form: 'dà da mangiare', formen: { 'dà': 'dare' } },
-    { it: 'Puoi dare da mangiare al cane stasera?', de: 'Kannst du heute Abend den Hund füttern?' },
-    { it: 'Mia nonna dà da mangiare al gatto ogni mattina.', de: 'Meine Oma füttert jeden Morgen die Katze.', form: 'dà da mangiare', formen: { 'dà': 'dare' } },
+    { it: 'Puoi dare da mangiare al cane stasera?', de: 'Kannst du heute Abend den Hund füttern?', auch: ['Kannst du den Hund heute Abend füttern?'] },
+    { it: 'Mia nonna dà da mangiare al gatto ogni mattina.', de: 'Meine Oma füttert jeden Morgen die Katze.', auch: ['Meine Oma füttert die Katze jeden Morgen.'], form: 'dà da mangiare', formen: { 'dà': 'dare' } },
     { it: 'Diamo da mangiare ai gatti del quartiere.', de: 'Wir füttern die Katzen im Viertel.', form: 'diamo da mangiare', formen: { diamo: 'dare' } },
   ] },
   { wort: 'la gabbia', saetze: [
@@ -898,7 +898,7 @@ SAETZE.l04 = [
   { wort: 'giocare', saetze: [
     { it: 'I ragazzi giocano nel parco.', de: 'Die Jungen spielen im Park.', form: 'giocano' },
     { it: 'Giochi a tennis?', de: 'Spielst du Tennis?', form: 'giochi' },
-    { it: 'Il sabato gioco a calcio con mio fratello.', de: 'Samstags spiele ich mit meinem Bruder Fußball.', form: 'gioco' },
+    { it: 'Il sabato gioco a calcio con mio fratello.', de: 'Samstags spiele ich mit meinem Bruder Fußball.', auch: ['Samstags spiele ich Fußball mit meinem Bruder.'], form: 'gioco' },
     { it: 'Giochiamo a carte?', de: 'Spielen wir Karten?', form: 'giochiamo' },
     { it: 'Mio figlio gioca con il computer.', de: 'Mein Sohn spielt am Computer.', form: 'gioca' },
   ] },
@@ -923,7 +923,7 @@ SAETZE.l04 = [
     { it: 'Domani andiamo al lago.', de: 'Morgen fahren wir an den See.' },
     { it: 'A che ora parti domani?', de: 'Um wie viel Uhr fährst du morgen los?' },
     { it: 'Domani è sabato.', de: 'Morgen ist Samstag.' },
-    { it: 'Domani gioco a tennis con Paolo.', de: 'Morgen spiele ich mit Paolo Tennis.' },
+    { it: 'Domani gioco a tennis con Paolo.', de: 'Morgen spiele ich mit Paolo Tennis.', auch: ['Morgen spiele ich Tennis mit Paolo.'] },
   ] },
   { wort: 'domenica', saetze: [
     { it: 'La domenica mangiamo dai nonni.', de: 'Sonntags essen wir bei den Großeltern.' },
@@ -973,13 +973,13 @@ SAETZE.l04 = [
     { it: 'La sera guardo un film.', de: 'Abends schaue ich einen Film.', form: 'guardo' },
     { it: 'Guarda, c’è un cane!', de: 'Schau, da ist ein Hund!', form: 'guarda' },
     { it: 'I nonni guardano la televisione.', de: 'Die Großeltern sehen fern.', form: 'guardano' },
-    { it: 'Guardiamo la partita insieme?', de: 'Schauen wir das Spiel zusammen?', form: 'guardiamo' },
+    { it: 'Guardiamo la partita insieme?', de: 'Schauen wir das Spiel zusammen?', auch: ['Schauen wir zusammen das Spiel?'], form: 'guardiamo' },
     { it: 'Mio padre guarda sempre il calcio.', de: 'Mein Vater schaut immer Fußball.', form: 'guarda' },
   ] },
 
   // Päckchen 4
   { wort: "l'ora", saetze: [
-    { it: 'Studio italiano un’ora al giorno.', de: 'Ich lerne eine Stunde am Tag Italienisch.' },
+    { it: 'Studio italiano un’ora al giorno.', de: 'Ich lerne eine Stunde am Tag Italienisch.', auch: ['Ich lerne am Tag eine Stunde Italienisch.'] },
     { it: 'Scusi, che ora è?', de: 'Entschuldigung, wie spät ist es?' },
     { it: 'A che ora apre il museo?', de: 'Um wie viel Uhr öffnet das Museum?' },
     { it: 'Ho un’ora libera.', de: 'Ich habe eine Stunde frei.' },
@@ -1196,7 +1196,7 @@ SAETZE.l04b = [
   // Päckchen 3
   { wort: 'la canzone', saetze: [
     { it: 'Questa canzone mi piace molto.', de: 'Dieses Lied gefällt mir sehr.' },
-    { it: 'Cantiamo una canzone insieme!', de: 'Singen wir zusammen ein Lied!' },
+    { it: 'Cantiamo una canzone insieme!', de: 'Singen wir zusammen ein Lied!', auch: ['Singen wir ein Lied zusammen!'] },
     { it: 'Conosci questa canzone?', de: 'Kennst du dieses Lied?' },
     { it: 'Questa canzone è molto famosa.', de: 'Dieses Lied ist sehr bekannt.' },
     { it: 'Mia figlia canta una canzone italiana.', de: 'Meine Tochter singt ein italienisches Lied.' },
@@ -1209,7 +1209,7 @@ SAETZE.l04b = [
     { it: 'Il fumetto è sul tavolo.', de: 'Der Comic liegt auf dem Tisch.' },
   ] },
   { wort: 'la serie', saetze: [
-    { it: 'Stasera guardo una serie in televisione.', de: 'Heute Abend schaue ich eine Serie im Fernsehen.' },
+    { it: 'Stasera guardo una serie in televisione.', de: 'Heute Abend schaue ich eine Serie im Fernsehen.', auch: ['Heute Abend schaue ich im Fernsehen eine Serie.'] },
     { it: 'Questa serie è un po’ noiosa.', de: 'Diese Serie ist ein bisschen langweilig.' },
     { it: 'Ti piacciono le serie italiane?', de: 'Magst du italienische Serien?', formen: { italiane: 'italiano' } },
     { it: 'Questa serie è molto divertente.', de: 'Diese Serie ist sehr lustig.' },
@@ -1244,7 +1244,7 @@ SAETZE.l04c = [
   ] },
   { wort: 'il calcio', saetze: [
     { it: 'In Italia il calcio è molto importante.', de: 'In Italien ist Fußball sehr wichtig.' },
-    { it: 'Il sabato gioco a calcio con gli amici.', de: 'Samstags spiele ich mit Freunden Fußball.' },
+    { it: 'Il sabato gioco a calcio con gli amici.', de: 'Samstags spiele ich mit Freunden Fußball.', auch: ['Samstags spiele ich Fußball mit Freunden.'] },
     { it: 'Ti piace il calcio?', de: 'Magst du Fußball?' },
     { it: 'Mio marito guarda il calcio la domenica.', de: 'Mein Mann schaut sonntags Fußball.' },
     { it: 'Giochi a calcio?', de: 'Spielst du Fußball?' },
@@ -1264,7 +1264,7 @@ SAETZE.l04c = [
     { it: 'La palestra apre alle sette.', de: 'Das Fitnessstudio öffnet um sieben.' },
   ] },
   { wort: 'il tennis', saetze: [
-    { it: 'Il martedì gioco a tennis con Anna.', de: 'Dienstags spiele ich mit Anna Tennis.' },
+    { it: 'Il martedì gioco a tennis con Anna.', de: 'Dienstags spiele ich mit Anna Tennis.', auch: ['Dienstags spiele ich Tennis mit Anna.'] },
     { it: 'Mio padre guarda il tennis in televisione.', de: 'Mein Vater schaut Tennis im Fernsehen.' },
     { it: 'Il tennis è uno sport difficile.', de: 'Tennis ist ein schwieriger Sport.' },
     { it: 'Giochiamo a tennis sabato?', de: 'Spielen wir am Samstag Tennis?' },
@@ -1273,14 +1273,14 @@ SAETZE.l04c = [
 
   // Päckchen 2
   { wort: 'la partita', saetze: [
-    { it: 'Stasera guardiamo la partita al bar.', de: 'Heute Abend schauen wir das Spiel in der Bar.' },
+    { it: 'Stasera guardiamo la partita al bar.', de: 'Heute Abend schauen wir das Spiel in der Bar.', auch: ['Heute Abend schauen wir in der Bar das Spiel.'] },
     { it: 'A che ora inizia la partita?', de: 'Um wie viel Uhr beginnt das Spiel?' },
     { it: 'La partita di domenica è molto importante.', de: 'Das Spiel am Sonntag ist sehr wichtig.' },
     { it: 'La partita finisce alle dieci.', de: 'Das Spiel endet um zehn.' },
     { it: 'Andiamo a vedere la partita?', de: 'Gehen wir das Spiel anschauen?' },
   ] },
   { wort: 'il pallone', saetze: [
-    { it: 'I ragazzi giocano con il pallone in piazza.', de: 'Die Jungen spielen auf der Piazza mit dem Ball.' },
+    { it: 'I ragazzi giocano con il pallone in piazza.', de: 'Die Jungen spielen auf der Piazza mit dem Ball.', auch: ['Die Jungen spielen mit dem Ball auf der Piazza.'] },
     { it: 'Il pallone è sotto la macchina.', de: 'Der Ball ist unter dem Auto.' },
     { it: 'Mio figlio vuole un pallone nuovo.', de: 'Mein Sohn möchte einen neuen Ball.' },
     { it: 'Dov’è il pallone?', de: 'Wo ist der Ball?' },
@@ -1317,7 +1317,7 @@ SAETZE.l04c = [
     { it: 'Andiamo allo stadio in autobus.', de: 'Wir fahren mit dem Bus zum Stadion.' },
   ] },
   { wort: 'la corsa', saetze: [
-    { it: 'La mattina faccio una corsa nel parco.', de: 'Morgens laufe ich eine Runde im Park.' },
+    { it: 'La mattina faccio una corsa nel parco.', de: 'Morgens laufe ich eine Runde im Park.', auch: ['Morgens laufe ich im Park eine Runde.'] },
     { it: 'Dopo la corsa sono molto stanca.', de: 'Nach dem Laufen bin ich sehr müde.' },
     { it: 'La corsa è il mio sport preferito.', de: 'Laufen ist mein Lieblingssport.' },
     { it: 'Facciamo una corsa insieme?', de: 'Laufen wir zusammen eine Runde?', auch: ['Laufen wir eine Runde zusammen?'] },
@@ -1353,7 +1353,7 @@ SAETZE.l05 = [
   { wort: 'la stazione', saetze: [
     { it: 'Scusi, dov’è la stazione?', de: 'Entschuldigung, wo ist der Bahnhof?' },
     { it: 'La stazione è vicino al centro.', de: 'Der Bahnhof ist in der Nähe des Zentrums.' },
-    { it: 'Ci vediamo alla stazione alle otto.', de: 'Wir sehen uns um acht am Bahnhof.' },
+    { it: 'Ci vediamo alla stazione alle otto.', de: 'Wir sehen uns um acht am Bahnhof.', auch: ['Wir sehen uns am Bahnhof um acht.'] },
     { it: 'La stazione è lontana da qui?', de: 'Ist der Bahnhof weit von hier?' },
     { it: 'Mio padre lavora alla stazione.', de: 'Mein Vater arbeitet am Bahnhof.' },
   ] },
@@ -1427,7 +1427,7 @@ SAETZE.l05 = [
   { wort: 'andare', saetze: [
     { it: 'Oggi vado a Bologna in treno.', de: 'Heute fahre ich mit dem Zug nach Bologna.', form: 'vado' },
     { it: 'Dove vai stasera?', de: 'Wohin gehst du heute Abend?', form: 'vai' },
-    { it: 'Andiamo alla stazione insieme?', de: 'Gehen wir zusammen zum Bahnhof?', form: 'andiamo' },
+    { it: 'Andiamo alla stazione insieme?', de: 'Gehen wir zusammen zum Bahnhof?', auch: ['Gehen wir zum Bahnhof zusammen?'], form: 'andiamo' },
     { it: 'Vai a casa?', de: 'Gehst du nach Hause?', form: 'vai' },
     { it: 'Andate in centro stasera?', de: 'Geht ihr heute Abend ins Zentrum?', form: 'andate' },
   ] },
@@ -1448,7 +1448,7 @@ SAETZE.l05 = [
   { wort: 'prendere', saetze: [
     { it: 'Prendo il treno delle otto.', de: 'Ich nehme den Zug um acht.', form: 'prendo' },
     { it: 'Cosa prendi? Un caffè?', de: 'Was nimmst du? Einen Kaffee?', form: 'prendi' },
-    { it: 'Prendiamo un taxi alla stazione.', de: 'Wir nehmen am Bahnhof ein Taxi.', form: 'prendiamo' },
+    { it: 'Prendiamo un taxi alla stazione.', de: 'Wir nehmen am Bahnhof ein Taxi.', auch: ['Wir nehmen ein Taxi am Bahnhof.'], form: 'prendiamo' },
     { it: 'Prendete l’autobus o il treno?', de: 'Nehmt ihr den Bus oder den Zug?', form: 'prendete' },
     { it: 'Prendo un cappuccino, grazie.', de: 'Ich nehme einen Cappuccino, danke.', form: 'prendo' },
   ] },
@@ -1557,7 +1557,7 @@ SAETZE.l05a = [
   // Päckchen 2
   { wort: 'guidare', saetze: [
     { it: 'Mio padre guida la macchina molto bene.', de: 'Mein Vater fährt sehr gut Auto.', form: 'guida' },
-    { it: 'Non mi piace guidare in città.', de: 'Ich fahre nicht gern in der Stadt Auto.' },
+    { it: 'Non mi piace guidare in città.', de: 'Ich fahre nicht gern in der Stadt Auto.', auch: ['Ich fahre in der Stadt nicht gern Auto.'] },
     { it: 'Guidi tu o guido io?', de: 'Fährst du oder fahre ich?', form: 'guidi' },
     { it: 'Stasera guido io.', de: 'Heute Abend fahre ich.', form: 'guido' },
     { it: 'Mia madre non guida di notte.', de: 'Meine Mutter fährt nachts nicht Auto.', form: 'guida' },
@@ -1645,7 +1645,7 @@ SAETZE.l05b = [
     { it: 'Il parco è vicino alla posta.', de: 'Der Park ist in der Nähe der Post.' },
     { it: 'Il cane gioca nel parco.', de: 'Der Hund spielt im Park.' },
     { it: 'Il parco è molto grande e bello.', de: 'Der Park ist sehr groß und schön.' },
-    { it: 'Ci vediamo al parco alle quattro.', de: 'Wir sehen uns um vier im Park.' },
+    { it: 'Ci vediamo al parco alle quattro.', de: 'Wir sehen uns um vier im Park.', auch: ['Wir sehen uns im Park um vier.'] },
   ] },
   { wort: 'il palazzo', saetze: [
     { it: 'Abito in un palazzo vecchio.', de: 'Ich wohne in einem alten Gebäude.' },
@@ -1723,7 +1723,7 @@ SAETZE.l05b = [
   ] },
   { wort: 'la fontana', saetze: [
     { it: 'In piazza c’è una bella fontana.', de: 'Auf der Piazza steht ein schöner Brunnen.' },
-    { it: 'Ci vediamo alla fontana alle sei.', de: 'Wir treffen uns um sechs am Brunnen.' },
+    { it: 'Ci vediamo alla fontana alle sei.', de: 'Wir treffen uns um sechs am Brunnen.', auch: ['Wir treffen uns am Brunnen um sechs.'] },
     { it: 'L’acqua della fontana è buona.', de: 'Das Wasser aus dem Brunnen ist gut.' },
     { it: 'La fontana di Trevi è a Roma.', de: 'Der Trevi-Brunnen ist in Rom.' },
     { it: 'I ragazzi giocano vicino alla fontana.', de: 'Die Jungen spielen beim Brunnen.' },
@@ -1735,7 +1735,7 @@ SAETZE.l05b = [
 SAETZE.l05c = [
   // Päckchen 1
   { wort: 'la biglietteria', saetze: [
-    { it: 'Compro il biglietto alla biglietteria.', de: 'Ich kaufe die Fahrkarte am Schalter.' },
+    { it: 'Compro il biglietto alla biglietteria.', de: 'Ich kaufe die Fahrkarte am Schalter.', auch: ['Ich kaufe am Schalter die Fahrkarte.'] },
     { it: 'Scusi, dov’è la biglietteria?', de: 'Entschuldigung, wo ist der Fahrkartenschalter?' },
     { it: 'La biglietteria è chiusa: c’è una macchinetta.', de: 'Der Schalter ist zu: Es gibt einen Automaten.', formen: { macchinetta: 'macchina' } },
     { it: 'La biglietteria apre alle sei.', de: 'Der Fahrkartenschalter öffnet um sechs.' },
@@ -1758,7 +1758,7 @@ SAETZE.l05c = [
   { wort: 'timbrare', saetze: [
     { it: 'Prima di partire devi timbrare il biglietto.', de: 'Vor der Abfahrt musst du die Fahrkarte entwerten.' },
     { it: 'Hai timbrato il biglietto?', de: 'Hast du die Fahrkarte entwertet?', form: 'timbrato' },
-    { it: 'Timbro il biglietto sul binario.', de: 'Ich entwerte die Fahrkarte am Gleis.', form: 'timbro' },
+    { it: 'Timbro il biglietto sul binario.', de: 'Ich entwerte die Fahrkarte am Gleis.', auch: ['Ich entwerte am Gleis die Fahrkarte.'], form: 'timbro' },
     { it: 'Devo timbrare il biglietto?', de: 'Muss ich die Fahrkarte entwerten?' },
     { it: 'In autobus timbri il biglietto.', de: 'Im Bus entwertest du die Fahrkarte.', form: 'timbri' },
   ] },

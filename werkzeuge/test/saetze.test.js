@@ -88,6 +88,26 @@ test('pruefe Deutsch: Groß/klein egal, Reihenfolge zählt', () => {
   assert.strictEqual(k.Saetze.pruefe(a, ['Ich', 'Hallo', 'bin', 'die', 'neue', 'Nachbarin', 'ich', 'heiße', 'Elena']), false);
 });
 
+test('pruefe Deutsch: andere richtige Wortfolge aus „auch“ zählt', () => {
+  const k = laden();
+  const a = { art: 'satz', modus: 'de', satz: { it: 'Facciamo una corsa insieme?', de: 'Laufen wir zusammen eine Runde?', auch: ['Laufen wir eine Runde zusammen?'] } };
+  assert.strictEqual(k.Saetze.pruefe(a, ['Laufen', 'wir', 'zusammen', 'eine', 'Runde']), true);
+  assert.strictEqual(k.Saetze.pruefe(a, ['Laufen', 'wir', 'eine', 'Runde', 'zusammen']), true);
+  assert.strictEqual(k.Saetze.pruefe(a, ['wir', 'Laufen', 'eine', 'Runde', 'zusammen']), false);
+});
+
+test('Daten: „auch“ nutzt genau dieselben Wörter wie „de“ (sonst fehlen Kacheln)', () => {
+  const k = laden();
+  const sortiert = (t) => k.Saetze.satzKacheln(t).map((w) => w.toLowerCase()).sort().join(' ');
+  for (const liste of Object.values(k.SAETZE)) {
+    for (const e of liste) {
+      for (const s of e.saetze) {
+        for (const anders of s.auch || []) assert.strictEqual(sortiert(anders), sortiert(s.de), anders);
+      }
+    }
+  }
+});
+
 test('Hören/Italienisch: Kacheln passen zum Satz, auch mit Apostroph und Gedankenstrich', () => {
   const k = laden();
   const id = karte(k, 'come va?', 2);

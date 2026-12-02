@@ -1131,7 +1131,8 @@ function zeigeSatz(a) {
     rundeKachelnFuellen(a.kacheln, 'it');
     sprichWort(a.satz.it, false, false);
   } else if (a.modus === 'luecke') {
-    el('frage-art').textContent = 'Was fehlt? Schreib es auf Italienisch.';
+    // Deutscher Satz dazu: sonst ist z. B. bei Verben ohne Subjekt nicht klar, welche Person gemeint ist
+    el('frage-art').textContent = `Was fehlt? Schreib es auf Italienisch. „${a.satz.de}“`;
     el('frage-wort').lang = 'it';
     el('frage-wort').classList.add('frage-satz');
     const hinweis = Saetze.hinweis(a);

@@ -1320,7 +1320,7 @@ SAETZE.l04c = [
     { it: 'La mattina faccio una corsa nel parco.', de: 'Morgens laufe ich eine Runde im Park.' },
     { it: 'Dopo la corsa sono molto stanca.', de: 'Nach dem Laufen bin ich sehr müde.' },
     { it: 'La corsa è il mio sport preferito.', de: 'Laufen ist mein Lieblingssport.' },
-    { it: 'Facciamo una corsa insieme?', de: 'Laufen wir zusammen eine Runde?' },
+    { it: 'Facciamo una corsa insieme?', de: 'Laufen wir zusammen eine Runde?', auch: ['Laufen wir eine Runde zusammen?'] },
     { it: 'Dopo la corsa faccio la doccia.', de: 'Nach dem Laufen dusche ich.' },
   ] },
   { wort: 'allenarsi', saetze: [

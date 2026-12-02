@@ -8,7 +8,8 @@
 //   3 Selbst bilden: abwechselnd Lückensatz (mit Hinweis) und Deutsch → Italienisch mit Kacheln
 // Bei kennen = Vokabeln.KENNEN_FERTIG (6) kommt das Wort in den Karteikasten (Fach 1, ab morgen).
 //
-// Aufgabe = { art: 'satz', id, stufe, modus, satz: { it, de, form }, kacheln, ohneWertung? }
+// Aufgabe = { art: 'satz', id, stufe, modus, satz: { it, de, auch?, form }, kacheln, ohneWertung? }
+// auch: weitere richtige deutsche Übersetzungen (gleiche Wörter, andere Reihenfolge)
 // modus: 'kennen' | 'de' | 'hoeren' | 'luecke' | 'it'
 
 const Saetze = (() => {
@@ -156,6 +157,7 @@ const Saetze = (() => {
     const modus = modusFuer(id, st);
     const saetze = vorrat(t.lektion);
     const satz = { it: s.it, de: s.de, form: formIm(s, t.eintrag.wort) };
+    if (s.auch) satz.auch = s.auch;
     let kacheln = [];
     if (modus === 'kennen' || modus === 'de') kacheln = deutschKacheln(s, saetze);
     else if (modus === 'hoeren' || modus === 'it') kacheln = italienischKacheln(s, saetze);
@@ -256,8 +258,10 @@ const Saetze = (() => {
   // antwort: gelegte Kacheln (Liste) oder getippter Text (Lücke)
   function pruefe(a, antwort) {
     if (a.modus === 'kennen' || a.modus === 'de') {
-      const ziel = satzKacheln(a.satz.de).map((w) => w.toLowerCase());
-      return antwort.length === ziel.length && antwort.every((w, i) => w.toLowerCase() === ziel[i]);
+      return [a.satz.de, ...(a.satz.auch || [])].some((de) => {
+        const ziel = satzKacheln(de).map((w) => w.toLowerCase());
+        return antwort.length === ziel.length && antwort.every((w, i) => w.toLowerCase() === ziel[i]);
+      });
     }
     if (a.modus === 'hoeren' || a.modus === 'it') return Uebungen.pruefeKacheln(antwort, a.satz.it);
     if (a.modus === 'luecke') return pruefeLuecke(a, antwort).stufe !== 'falsch';

@@ -5,7 +5,7 @@
 const REITER_VON = {
   start: 'heute',
   lektionen: 'lektionen', lektion: 'lektionen',
-  ueben: 'ueben', kasten: 'ueben', texte: 'ueben', grammatik: 'ueben', kapitel: 'ueben', woerterbuch: 'ueben',
+  ueben: 'ueben', kasten: 'ueben', texte: 'ueben', grammatik: 'ueben', kapitel: 'ueben', woerterbuch: 'ueben', nachschlagen: 'ueben',
   fortschritt: 'stand', woerter: 'stand',
   einstellungen: 'einst', daten: 'einst',
 };
@@ -2283,12 +2283,13 @@ function oeffneKapitel(k, zurueckZu) {
   const zusatz = Grammatik.zusatzAnbieten(k.id);
   el('kapitel-zusatz-hinweis').hidden = !zusatz;
   el('knopf-zusatz').hidden = !zusatz;
-  el('knopf-kapitel-zurueck').textContent = { lesen: 'Zurück zum Text', lektion: 'Zurück zur Lektion' }[zurueckZu] || 'Zurück';
+  el('knopf-kapitel-zurueck').textContent = { lesen: 'Zurück zum Text', lektion: 'Zurück zur Lektion', nachschlagen: 'Zurück zum Nachschlagen' }[zurueckZu] || 'Zurück';
   zeige('kapitel');
 }
 
 el('knopf-kapitel-zurueck').addEventListener('click', () => {
   if (gram.zurueckZu === 'lesen') zeige('lesen');
+  else if (gram.zurueckZu === 'nachschlagen') oeffneNachschlagen();
   else if (gram.zurueckZu === 'lektion') zurueckZurLektion();
   else zeigeKapitelliste();
 });
@@ -2618,6 +2619,206 @@ el('suche-form').addEventListener('submit', (e) => {
   e.preventDefault();
   el('suche-eingabe').blur();               // Tastatur schließen
   suchen();
+});
+
+// ---------- Nachschlagen: Grammatik-Regeln und Verben ----------
+
+function oeffneNachschlagen(teil) {
+  if (teil) nachschlagenTeil(teil);
+  if (!el('regel-liste').children.length) zeigeRegelListe();
+  zeige('nachschlagen');
+}
+
+function nachschlagenTeil(teil) {
+  document.querySelectorAll('[data-nachschlagen]').forEach((k) => {
+    k.setAttribute('aria-pressed', String(k.dataset.nachschlagen === teil));
+  });
+  el('nachschlagen-regeln').hidden = teil !== 'regeln';
+  el('nachschlagen-verben').hidden = teil !== 'verben';
+}
+
+function ohneAkzent(t) {
+  return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/’/g, "'");
+}
+
+// Alle Kapitel als aufklappbare Einträge: Regel und Tabelle, darunter „Üben“
+function zeigeRegelListe() {
+  const liste = el('regel-liste');
+  liste.innerHTML = '';
+  const stufenNamen = { A1: 'Grundlagen (A1)', A2: 'Weiter geht’s (A2)', B1: 'Fortgeschritten (B1)', B2: 'Sicher unterwegs (B2)' };
+  for (const stufe of ['A1', 'A2', 'B1', 'B2']) {
+    const titel = document.createElement('p');
+    titel.className = 'stufe-titel';
+    titel.dataset.stufe = stufe;
+    titel.textContent = stufenNamen[stufe];
+    liste.appendChild(titel);
+    for (const k of KAPITEL.filter((x) => x.stufe === stufe)) {
+      const d = document.createElement('details');
+      d.className = 'woerter-gruppe regel-eintrag';
+      d.dataset.stufe = stufe;
+      d.dataset.text = ohneAkzent([k.titel, ...k.regel, k.kurz || '', ...k.tabelle.kopf, ...k.tabelle.zeilen.flat()].join(' '));
+      d.innerHTML = `
+        <summary><span class="regel-titel"></span></summary>
+        <div class="regel-inhalt">
+          <div class="regel"></div>
+          <div class="tabelle-rahmen"><div class="tabelle-scroll"><table class="tabelle" lang="it"></table></div></div>
+          <button class="knopf-klein" type="button">Kapitel öffnen und üben ›</button>
+        </div>`;
+      d.querySelector('.regel-titel').textContent = k.titel;
+      // Inhalt erst beim Aufklappen füllen (38 Tabellen auf einmal wären unnötig)
+      d.addEventListener('toggle', () => {
+        const regel = d.querySelector('.regel');
+        if (!d.open || regel.children.length) return;
+        for (const absatz of k.regel) {
+          const p = document.createElement('p');
+          p.textContent = absatz;
+          regel.appendChild(p);
+        }
+        tabelleFuellen(d.querySelector('table'), k.tabelle);
+      });
+      d.querySelector('button').addEventListener('click', () => oeffneKapitel(k, 'nachschlagen'));
+      liste.appendChild(d);
+    }
+  }
+}
+
+function regelnFiltern() {
+  const s = ohneAkzent(el('regel-suche').value.trim());
+  const eintraege = [...document.querySelectorAll('.regel-eintrag')];
+  let treffer = 0;
+  for (const d of eintraege) {
+    const passt = !s || s.split(/\s+/).every((teil) => d.dataset.text.includes(teil));
+    d.hidden = !passt;
+    if (passt) treffer += 1;
+  }
+  document.querySelectorAll('#regel-liste .stufe-titel').forEach((t) => {
+    t.hidden = !eintraege.some((d) => d.dataset.stufe === t.dataset.stufe && !d.hidden);
+  });
+  el('regel-hinweis').hidden = treffer > 0;
+}
+
+// Verb konjugieren und anzeigen
+function zeigeKonjugation() {
+  const eingabe = el('verb-eingabe').value;
+  const ziel = el('verb-ergebnis');
+  const hinweis = el('verb-hinweis');
+  ziel.innerHTML = '';
+  const k = Konjugation.suche(eingabe);
+  if (k.fehler) {
+    hinweis.textContent = {
+      leer: 'Gib ein Verb ein – die Grundform (mangiare, alzarsi) oder eine Form davon (mangio, ho mangiato).',
+      keinVerb: `„${eingabe.trim()}“ ist kein Verb${k.bedeutung ? ` (${k.bedeutung.split('; ').slice(0, 2).join(', ')})` : ''}. Verben enden auf -are, -ere oder -ire.`,
+      unbekannt: `„${eingabe.trim()}“ kenne ich nicht als Verb. Tipp: Gib die Grundform ein, z. B. mangiare, prendere, dormire.`,
+    }[k.fehler];
+    return;
+  }
+  hinweis.textContent = '';
+
+  // Kopf: Verb, Bedeutung, Hinweise
+  const kopf = document.createElement('div');
+  kopf.className = 'karte verb-kopf';
+  const titel = document.createElement('p');
+  titel.className = 'verb-name';
+  titel.lang = 'it';
+  titel.textContent = k.anzeige;
+  kopf.appendChild(titel);
+  const zeile = (text, klasse = 'karte-text') => {
+    const p = document.createElement('p');
+    p.className = klasse;
+    p.textContent = text;
+    kopf.appendChild(p);
+  };
+  if (k.bedeutung) zeile(k.bedeutung.split('; ').slice(0, 3).join('; '), 'verb-bedeutung');
+  if (k.gefunden) {
+    const stellen = k.gefunden.stellen.slice(0, 3)
+      .map((s) => (s.person ? `${s.person} · ${s.zeit}` : s.zeit)).join(', ');
+    zeile(`„${k.gefunden.form}“ ist eine Form davon: ${stellen}.`);
+  }
+  const p0 = k.zeiten.find((z) => z.id === 'passato').zeilen[0][1];
+  zeile(`Vergangenheit mit ${k.hilfsverb}: ${p0}${k.reflexiv ? ' (Verben mit „sich“ immer mit essere)' : ''}`);
+  if (k.beide) zeile('Geht auch mit dem anderen Hilfsverb – je nachdem, ob etwas dazukommt: Ho finito il lavoro. / Il film è finito.');
+  zeile(`Gerundio: ${k.gerundio} · Partizip: ${k.partizip}`);
+  if (!k.sicher) zeile('Achtung: Dieses Verb kenne ich nicht genau. Die Formen sind nach der Regel gebildet – es kann Ausnahmen geben.', 'verb-achtung');
+  else if (k.iscVermutet) zeile('Achtung: Verben auf -ire gehen wie dormo oder wie capisco. Hier ist „capisco“ angenommen – das stimmt meistens, aber nicht immer.', 'verb-achtung');
+  if (!k.bekannt) zeile('Dieses Verb steht nicht im Wörterbuch – stimmt die Schreibweise?', 'verb-achtung');
+  ziel.appendChild(kopf);
+
+  // Zeiten: die häufigen offen, die anderen eingeklappt
+  const markiert = (z, person) => k.gefunden && k.gefunden.stellen.some((s) => s.zeit === z.name && s.person === person);
+  const zeitKarte = (z) => {
+    const d = document.createElement('details');
+    d.className = 'woerter-gruppe verb-zeit';
+    d.open = z.oft || k.zeiten.length && k.gefunden && k.gefunden.stellen.some((s) => s.zeit === z.name);
+    d.innerHTML = `
+      <summary><span><span class="verb-zeit-name" lang="it"></span><span class="verb-zeit-de"></span></span></summary>
+      <div class="verb-zeit-inhalt">
+        <table class="verb-tabelle" lang="it"><tbody></tbody></table>
+        <div class="verb-zeit-knoepfe"></div>
+      </div>`;
+    d.querySelector('.verb-zeit-name').textContent = z.name;
+    d.querySelector('.verb-zeit-de').textContent = z.de;
+    const rumpf = d.querySelector('tbody');
+    for (const [person, form] of z.zeilen) {
+      const tr = rumpf.insertRow();
+      tr.insertCell().textContent = person;
+      tr.insertCell().textContent = form;
+      if (markiert(z, person)) tr.className = 'verb-treffer';
+    }
+    const knoepfe = d.querySelector('.verb-zeit-knoepfe');
+    if (Lesen.kannSprechen) {
+      const hoer = document.createElement('button');
+      hoer.type = 'button';
+      hoer.className = 'knopf-klein';
+      hoer.textContent = '▶ Anhören';
+      hoer.addEventListener('click', () => sprichWort(z.zeilen.map(([p, f]) => `${p.replace(' / lei', '')} ${f.replace(/\/[ae]\b/g, '')}`).join(', '), true, false));
+      knoepfe.appendChild(hoer);
+    }
+    const kap = KAPITEL.find((x) => x.id === z.kapitel);
+    if (kap) {
+      const regel = document.createElement('button');
+      regel.type = 'button';
+      regel.className = 'knopf-klein';
+      regel.textContent = 'Regel ›';
+      regel.addEventListener('click', () => oeffneKapitel(kap, 'nachschlagen'));
+      knoepfe.appendChild(regel);
+    }
+    return d;
+  };
+  for (const z of k.zeiten.filter((x) => x.oft)) ziel.appendChild(zeitKarte(z));
+  if (k.keinBefehl) {
+    const p = document.createElement('p');
+    p.className = 'hinweis';
+    p.textContent = `Eine Befehlsform gibt es bei ${k.anzeige} nicht.`;
+    ziel.appendChild(p);
+  }
+  const weitere = document.createElement('p');
+  weitere.className = 'stufe-titel';
+  weitere.textContent = 'Weitere Zeiten (B1/B2)';
+  ziel.appendChild(weitere);
+  for (const z of k.zeiten.filter((x) => !x.oft)) ziel.appendChild(zeitKarte(z));
+  const tipp = document.createElement('p');
+  tipp.className = 'hinweis';
+  tipp.textContent = 'Verneinen: non vor das Verb (non vado). Befehl verneint bei tu: non + Grundform (non parlare!).';
+  ziel.appendChild(tipp);
+}
+
+el('knopf-nachschlagen').addEventListener('click', () => oeffneNachschlagen());
+document.querySelectorAll('[data-nachschlagen]').forEach((k) => {
+  k.addEventListener('click', () => {
+    nachschlagenTeil(k.dataset.nachschlagen);
+    if (k.dataset.nachschlagen === 'verben' && !el('verb-ergebnis').children.length) el('verb-eingabe').focus();
+  });
+});
+el('regel-suche').addEventListener('input', regelnFiltern);
+el('regel-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  el('regel-suche').blur();
+  regelnFiltern();
+});
+el('verb-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  el('verb-eingabe').blur();                // Tastatur schließen
+  zeigeKonjugation();
 });
 
 // ---------- Fortschritt ----------

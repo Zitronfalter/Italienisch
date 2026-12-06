@@ -96,12 +96,16 @@
         <span class="pfeil" aria-hidden="true">›</span>
       </button>
 
-      <button class="karte karte-knopf ueben-karte" id="knopf-woerterbuch" type="button">
-        <span class="ueben-symbol symbol-stift" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span>
-        <span class="karte-titel">Wörterbuch</span>
-        <span class="karte-text">Italienisch – Deutsch, offline</span>
-        <span class="pfeil" aria-hidden="true">›</span>
-      </button>
+      <div class="ueben-paar">
+        <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-woerterbuch" type="button">
+          <span class="ueben-symbol symbol-stift" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span>
+          <span class="karte-titel">Wörterbuch</span>
+        </button>
+        <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-nachschlagen" type="button">
+          <span class="ueben-symbol symbol-gruen" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h7.5l4 4v13H6.5zM14 3.5v4h4M9 11h6.5M9 14h6.5M9 17h4"/></svg></span>
+          <span class="karte-titel">Nach&shy;schlagen</span>
+        </button>
+      </div>
     </section>
 
     <!-- Vokabelkasten (unter „Üben“): Fächer, fällige üben, Fach vorziehen -->
@@ -356,6 +360,40 @@
         <h1>Grammatik</h1>
       </header>
       <div class="text-liste" id="kapitel-liste"></div>
+      <button class="knopf-zurueck" data-zurueck="ueben" type="button">Zurück</button>
+    </section>
+
+    <!-- Nachschlagen (unter „Üben“): Grammatik-Regeln ohne Übungen und Verben konjugieren -->
+    <section class="screen" id="screen-nachschlagen" hidden>
+      <header class="kopf">
+        <h1>Nachschlagen</h1>
+      </header>
+      <div class="filter-reihe nachschlagen-wahl" role="group" aria-label="Was nachschlagen?">
+        <button class="filter-knopf" type="button" data-nachschlagen="regeln" aria-pressed="true">Grammatik</button>
+        <button class="filter-knopf" type="button" data-nachschlagen="verben" aria-pressed="false">Verben konjugieren</button>
+      </div>
+
+      <div id="nachschlagen-regeln">
+        <form class="eingabe" id="regel-form" autocomplete="off" role="search">
+          <input class="eingabe-feld" id="regel-suche" type="search"
+                 autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                 enterkeyhint="search" placeholder="Thema, z. B. Artikel" aria-label="Grammatik-Thema suchen">
+        </form>
+        <p class="hinweis" id="regel-hinweis" hidden>Nichts gefunden.</p>
+        <div id="regel-liste"></div>
+      </div>
+
+      <div id="nachschlagen-verben" hidden>
+        <form class="eingabe verb-form" id="verb-form" autocomplete="off">
+          <input class="eingabe-feld" id="verb-eingabe" type="search" lang="it"
+                 autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                 enterkeyhint="go" placeholder="z. B. andare oder vado" aria-label="Verb eingeben">
+          <button class="knopf-haupt" type="submit">Konjugieren</button>
+        </form>
+        <p class="hinweis" id="verb-hinweis">Gib ein Verb ein – die Grundform (mangiare, alzarsi) oder eine Form davon (mangio, ho mangiato).</p>
+        <div id="verb-ergebnis"></div>
+      </div>
+
       <button class="knopf-zurueck" data-zurueck="ueben" type="button">Zurück</button>
     </section>
 
@@ -766,6 +804,7 @@
   <script src="zusatz.js"></script>
   <script src="erzeuger.js"></script>
   <script src="woerterbuch.js"></script>
+  <script src="konjugation.js"></script>
   <script src="niveautest.js"></script>
   <script src="begleiter.js"></script>
   <script src="kacheln.js"></script>

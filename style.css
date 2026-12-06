@@ -1444,3 +1444,47 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .lektion-eintrag.mit-skizze { padding-left: 118px; min-height: 92px; }
 .lektion-skizze { position: absolute; left: 12px; top: 50%; width: 96px; height: 62px; transform: translateY(-50%); }
 .lektion-skizze[hidden] { display: none; }
+
+/* ---------- Nachschlagen: Grammatik-Regeln und Verben ---------- */
+
+.nachschlagen-wahl { margin-bottom: 14px; }
+#nachschlagen-regeln, #nachschlagen-verben { display: flex; flex-direction: column; gap: 10px; }
+#nachschlagen-regeln[hidden], #nachschlagen-verben[hidden] { display: none; }
+.regel-eintrag { margin-bottom: 0; }
+.regel-eintrag summary { font-weight: 600; }
+.regel-inhalt { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 16px; }
+.regel-inhalt .regel p { margin: 0 0 10px; }
+.regel-inhalt .regel p:last-child { margin-bottom: 0; }
+.regel-inhalt .knopf-klein { align-self: flex-start; }
+#regel-liste { display: flex; flex-direction: column; gap: 10px; }
+#regel-liste .stufe-titel[hidden], .regel-eintrag[hidden] { display: none; }
+
+.verb-form { display: flex; flex-direction: column; gap: 10px; }
+#verb-ergebnis { display: flex; flex-direction: column; gap: 10px; }
+#verb-ergebnis:empty { display: none; }
+.verb-kopf { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; }
+.verb-kopf p { margin: 0; }
+.verb-name { font-size: 26px; font-weight: 600; }
+.verb-bedeutung { font-size: 17px; }
+.verb-kopf .karte-text { font-size: 15px; }
+.verb-achtung { font-size: 15px; color: var(--fehler); }
+.verb-zeit { margin-bottom: 0; }
+.verb-zeit summary > span { display: flex; flex-direction: column; gap: 2px; }
+.verb-zeit-de { font-weight: 400; font-size: 15px; color: var(--text-leise); }
+.verb-zeit-inhalt { padding: 0 16px 14px; }
+.verb-tabelle { width: 100%; border-collapse: collapse; font-size: 18px; }
+.verb-tabelle td { padding: 5px 0; border-bottom: 1px solid var(--rand); vertical-align: top; }
+.verb-tabelle tr:last-child td { border-bottom: none; }
+.verb-tabelle td:first-child { width: 34%; padding-right: 10px; color: var(--text-leise); font-size: 15px; }
+.verb-tabelle tr.verb-treffer td:last-child { font-weight: 700; }
+.verb-tabelle tr.verb-treffer td:first-child { color: var(--text); }
+.verb-zeit-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.verb-zeit-knoepfe:empty { display: none; }
+
+/* Frei üben: Wörterbuch und Nachschlagen nebeneinander (damit „Üben“ ohne Scrollen passt) */
+.ueben-paar { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ueben-karte.ueben-klein { min-height: 64px; padding: 10px 8px 10px 62px; }
+.ueben-klein .ueben-symbol { left: 12px; width: 40px; height: 40px; border-radius: 10px; }
+.ueben-klein .ueben-symbol svg { width: 24px; height: 24px; }
+.ueben-klein .karte-titel { margin: 0; font-size: 20px; line-height: 1.1; }
+.ueben-karte.ueben-klein { padding-left: 58px; }

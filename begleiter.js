@@ -1,5 +1,5 @@
 // Begleiter: kurze Notizen (Tipps, Ende-Nachrichten). Limo, die Zitrone, ist seit dem Look „Reiseskizze“ (18.11.2026)
-// nicht mehr zu sehen – die Texte bleiben. Die Zeichnung liegt weiter in limo.js, falls Limo zurückkommt.
+// nicht mehr zu sehen – die Texte bleiben. Die Zeichnung liegt in archiv/limo/limo.js, falls Limo zurückkommt.
 //
 // Regeln: freundlich, ruhig, nie traurig, kein Druck, keine Punkte.
 

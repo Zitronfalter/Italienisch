@@ -24,7 +24,7 @@ Ersetzt Duolingo (kostenlos), dort Stufe 3, Abschnitt 13, Duolingo-Score 24 ≈ 
 - Grundstock fest eingebaut: Grundwortschatz, Lesetexte, Rezepte, Grammatik ab spätem A1
 - Eigene Texte einfügen (z. B. ein Rezept): Tippen auf ein Wort zeigt die Bedeutung aus dem eingebauten Wörterbuch, Wort kommt in die Karteikarten
 - Eingebautes freies Wörterbuch Italienisch–Deutsch, offline (Lizenz beachten, Quelle nennen); fehlt ein Wort, trägt Nicole die Bedeutung selbst ein
-- Wunsch (29.11.2026): Ähnliche Wörter und Wendungen im Vergleich – als Erklärung oder Übung, damit der Unterschied deutlich wird (z. B. *come va?* / *come stai?*, *cioccolato* / *cioccolata*). Noch nicht geplant.
+- Wunsch (29.11.2026): Ähnliche Wörter und Wendungen im Vergleich – als Erklärung oder Übung, damit der Unterschied deutlich wird (z. B. *come va?* / *come stai?*, *cioccolato* / *cioccolata*). Erklärung gebaut am 06.12.2026 (beim Italienisch-Schreiben, `unterschiede.js`); eine eigene Übung dazu ist noch offen.
 - Wunsch (29.11.2026): Übung, bei der neue Wörter aus Silben gebaut werden (z. B. *cioc-co-la-to*). Gebaut am 29.11.2026 (für junge Wörter vor dem Schreiben).
 
 ## Lerneinheit

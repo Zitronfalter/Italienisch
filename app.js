@@ -1426,7 +1426,13 @@ function pruefen(weissNicht = false) {
   const text = eingabe.value.trim();
   if (!weissNicht && !text) { eingabe.focus(); return; }
 
-  const ergebnis = weissNicht ? { stufe: 'falsch', hinweis: '' } : Vokabeln.pruefeUebersetzung(text, w);
+  // „Weiß ich nicht“, aber im Feld steht schon die richtige Antwort (z. B. Knopf verfehlt): zählt wie Prüfen
+  let ergebnis = { stufe: 'falsch', hinweis: '' };
+  if (!weissNicht) ergebnis = Vokabeln.pruefeUebersetzung(text, w);
+  else if (text) {
+    const r = Vokabeln.pruefeUebersetzung(text, w);
+    if (r.stufe !== 'falsch' && r.stufe !== 'andere') { ergebnis = r; weissNicht = false; }
+  }
   // Anderes Wort mit gleicher Bedeutung, aber die Frage meint ein bestimmtes: nicht falsch – noch einmal versuchen
   if (ergebnis.stufe === 'andere') {
     const box = el('rueckmeldung');

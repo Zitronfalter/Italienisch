@@ -303,14 +303,6 @@ const Lektionen = (() => {
   //           { art: 'grammatik', kapitel, nr }  – eine Grammatik-Übung
   //           { art: 'hoeren', satz }            – Satz hören und aus Kacheln legen
 
-  function gemischt(liste) {
-    const a = [...liste];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
 
   // Stoff einer Lektion – bei einer Wiederholung der Stoff ihrer Lektionen
   function stoff(l) {
@@ -329,8 +321,8 @@ const Lektionen = (() => {
     const kap = new Set(s.kapitel);
     const tx = new Set(s.texte);
     const vorrat = {
-      deutsch: gemischt(s.wortIds).map((id) => ({ art: 'deutsch', id })),
-      grammatik: gemischt([...new Set(s.kapitel)].flatMap((kid) => {
+      deutsch: mischen(s.wortIds).map((id) => ({ art: 'deutsch', id })),
+      grammatik: mischen([...new Set(s.kapitel)].flatMap((kid) => {
         const k = Grammatik.kapitel(kid);
         if (!k) return [];
         const feste = k.uebungen.map((u, nr) => ({ art: 'grammatik', kapitel: kid, nr }));
@@ -338,7 +330,7 @@ const Lektionen = (() => {
         const erzeugt = Erzeuger.hat(kid) ? [Erzeuger.aufgabe(kid), Erzeuger.aufgabe(kid)].map((u) => ({ art: 'grammatik', kapitel: kid, uebung: u })) : [];
         return [...feste, ...erzeugt];
       })),
-      hoeren: gemischt(Uebungen.saetze().filter((x) => tx.has(x.text) || kap.has(x.kapitel)))
+      hoeren: mischen(Uebungen.saetze().filter((x) => tx.has(x.text) || kap.has(x.kapitel)))
         .map((satz) => ({ art: 'hoeren', satz })),
     };
     // heute schon richtig gelöste Aufgaben kommen nicht noch einmal
@@ -346,9 +338,9 @@ const Lektionen = (() => {
     const ziel = anzahl === 8 ? { deutsch: 4, grammatik: 3, hoeren: 1 } : { deutsch: 4, grammatik: 4, hoeren: 2 };
     const auswahl = [];
     for (const art of Object.keys(ziel)) auswahl.push(...vorrat[art].splice(0, ziel[art]));
-    const rest = gemischt([...vorrat.grammatik, ...vorrat.deutsch, ...vorrat.hoeren]);
+    const rest = mischen([...vorrat.grammatik, ...vorrat.deutsch, ...vorrat.hoeren]);
     while (auswahl.length < anzahl && rest.length) auswahl.push(rest.shift());
-    return gemischt(auswahl);
+    return mischen(auswahl);
   }
 
   // „Kann ich schon“: ab 7 von 8 ist die Lektion erledigt. Verändert keine Fächer im Karteikasten,

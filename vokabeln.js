@@ -198,14 +198,6 @@ const Vokabeln = (() => {
       .filter(Boolean);
   }
 
-  function gemischt(liste) {
-    const a = [...liste];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
 
   // Kacheln: die Wörter der Lösung + 2 falsche (bei nur einem Wort: 3), am liebsten aus demselben Thema
   function deutschKacheln(w) {
@@ -216,16 +208,16 @@ const Vokabeln = (() => {
     const falsche = [];
     const gleich = WORTSCHATZ.filter((x) => x.id !== w.id && w.thema && x.thema === w.thema);
     const andere = WORTSCHATZ.filter((x) => x.id !== w.id);
-    for (const x of [...gemischt(gleich), ...gemischt(andere)]) {
+    for (const x of [...mischen(gleich), ...mischen(andere)]) {
       if (falsche.length >= anzahl) break;
       // am liebsten Inhaltswörter (nicht „der“, „die“ …), damit es nicht zu leicht wird
-      const kandidaten = gemischt(deutschZiel(x.de)).filter((t) => !gesehen.has(t.toLowerCase()));
+      const kandidaten = mischen(deutschZiel(x.de)).filter((t) => !gesehen.has(t.toLowerCase()));
       const t = kandidaten.find((y) => y.length > 3) || kandidaten[0];
       if (!t) continue;
       gesehen.add(t.toLowerCase());
       falsche.push(t);
     }
-    return { ziel, kacheln: gemischt([...ziel, ...falsche]) };
+    return { ziel, kacheln: mischen([...ziel, ...falsche]) };
   }
 
   function pruefeDeutsch(gelegt, w) {

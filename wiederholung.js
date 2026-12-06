@@ -59,14 +59,6 @@ const Wiederholung = (() => {
     return faellige().slice(0, MAX_KAPITEL);
   }
 
-  function mischen(liste) {
-    const a = [...liste];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
 
   // Feste Übungen (Lücke/Kacheln), die zuletzt nicht dran waren
   function festeUebungen(id, anzahl) {

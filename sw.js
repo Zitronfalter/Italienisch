@@ -3,13 +3,14 @@
 //
 // WICHTIG: Bei jeder Änderung an den Dateien die Versionsnummer erhöhen.
 // Dann lädt das iPhone beim nächsten Start die neuen Dateien.
-const VERSION = 'v118';
+const VERSION = 'v119';
 const CACHE = 'italienisch-' + VERSION;
 
 const DATEIEN = [
   './',
   'index.html',
   'style.css',
+  'helfer.js',
   'speicher.js',
   'hintergrund.js',
   'schriften/caveat-500.woff2',

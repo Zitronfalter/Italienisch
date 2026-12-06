@@ -608,11 +608,7 @@ function zeigeLektionStart(l, kapitelIds, weiter) {
     titel.textContent = k.titel;
     const regel = document.createElement('div');
     regel.className = 'karte regel';
-    for (const absatz of k.regel) {
-      const p = document.createElement('p');
-      p.textContent = absatz;
-      regel.appendChild(p);
-    }
+    regelAbsaetze(regel, k.regel);
     box.append(titel, regel);
     if (k.tabelle) {
       const rahmen = document.createElement('div');
@@ -687,13 +683,7 @@ function starteFestigen(n) {
   abfrage.weg = false;
   abfrage.festigen = true;
   abfrage.zurueck = '';
-  abfrage.schritte = Saetze.festigenAufgaben(ids);
-  abfrage.ohneWertung = true;
-  abfrage.pos = 0;
-  abfrage.gewertet = new Set();
-  abfrage.aufAnhieb = 0;
-  abfrage.kennen = new Set();
-  abfrage.zweiterVersuch = new Set();
+  abfrageBeginnen(Saetze.festigenAufgaben(ids), true);
   zeige('runde');
   zeigeSchritt();
 }
@@ -807,6 +797,25 @@ const abfrage = {
   paarFehler: new Set(),
 };
 
+// Neue Runde: Schritte setzen und alle Zähler auf Anfang
+function abfrageBeginnen(schritte, ohneWertung) {
+  abfrage.schritte = schritte;
+  abfrage.ohneWertung = ohneWertung;
+  abfrage.pos = 0;
+  abfrage.gewertet = new Set();
+  abfrage.aufAnhieb = 0;
+  abfrage.kennen = new Set();
+  abfrage.zweiterVersuch = new Set();
+}
+
+// Wählen-Aufgabe für junge Wörter: pro Runde kommen meist 2 Punkte dazu →
+// abwechselnd erst lesen ('de'), nächstes Mal hören ('hoeren')
+function waehlenModus(id) {
+  const k = Speicher.daten.karten[id];
+  const n = (k && k.kennen) || 0;
+  return Lesen.kannSprechen && Math.floor(n / 2) % 2 === 1 ? 'hoeren' : 'de';
+}
+
 const el = (id) => document.getElementById(id);
 
 // Runde für einen Schritt des Wegs:
@@ -815,10 +824,6 @@ const el = (id) => document.getElementById(id);
 function wegRundenSchritte(s) {
   const karten = Speicher.daten.karten;
   const ids = s.ids.filter((id) => Vokabeln.wort(id));
-  const modus = (id) => {
-    const n = (karten[id] && karten[id].kennen) || 0;
-    return Lesen.kannSprechen && Math.floor(n / 2) % 2 === 1 ? 'hoeren' : 'de';
-  };
   const jung = (id) => !karten[id] || Vokabeln.istJung(karten[id]);
   const ohneSatz = (id) => !Saetze.hat(id);
   if (s.art === 'woerter') {
@@ -831,7 +836,7 @@ function wegRundenSchritte(s) {
       ...satz.vorne,
       ...(ueben.length ? [{ art: 'paare', ids: Vokabeln.paarJunge(ueben) }] : []),
       ...mischen([
-        ...ueben.filter(ohneSatz).map((id) => waehlenOderSilben(id, modus(id))),
+        ...ueben.filter(ohneSatz).map((id) => waehlenOderSilben(id, waehlenModus(id))),
         ...silbenFuerSatzWoerter(ueben),
         ...satz.hinten,
       ]),
@@ -845,7 +850,7 @@ function wegRundenSchritte(s) {
   const schritte = [
     ...(jungeIds.length ? [{ art: 'paare', ids: Vokabeln.paarJunge(jungeIds) }] : []),
     ...mischen([
-      ...jungeIds.filter(ohneSatz).map((id) => waehlenOderSilben(id, modus(id))),
+      ...jungeIds.filter(ohneSatz).map((id) => waehlenOderSilben(id, waehlenModus(id))),
       ...silbenFuerSatzWoerter(jungeIds),
       ...satz.hinten,
     ]),
@@ -886,27 +891,15 @@ function starteRunde(optionen = {}) {
   abfrage.zurueck = optionen.zurueck || '';     // 'kasten': nach der Runde zurück zum Vokabelkasten
   if (optionen.ids && optionen.wertung) {
     // Vokabelkasten „vorziehen“: wie fällige Wörter, zählt für die Fächer
-    abfrage.schritte = optionen.ids.filter((id) => Vokabeln.wort(id))
-      .map((id) => ({ art: Vokabeln.richtungFuer(id) === 'de' ? 'deutsch' : 'frage', id }));
-    abfrage.ohneWertung = false;
-    abfrage.pos = 0;
-    abfrage.gewertet = new Set();
-    abfrage.aufAnhieb = 0;
-    abfrage.kennen = new Set();
-    abfrage.zweiterVersuch = new Set();
+    abfrageBeginnen(optionen.ids.filter((id) => Vokabeln.wort(id))
+      .map((id) => ({ art: Vokabeln.richtungFuer(id) === 'de' ? 'deutsch' : 'frage', id })), false);
     if (!abfrage.schritte.length) return;
     zeige('runde');
     zeigeSchritt();
     return;
   }
   if (optionen.weg) {
-    abfrage.schritte = wegRundenSchritte(optionen.weg);
-    abfrage.ohneWertung = false;
-    abfrage.pos = 0;
-    abfrage.gewertet = new Set();
-    abfrage.aufAnhieb = 0;
-    abfrage.kennen = new Set();
-    abfrage.zweiterVersuch = new Set();
+    abfrageBeginnen(wegRundenSchritte(optionen.weg), false);
     if (!abfrage.schritte.length) { wegSchrittFertig(); zeigeWegEnde(); return; }
     zeige('runde');
     zeigeSchritt();
@@ -914,52 +907,34 @@ function starteRunde(optionen = {}) {
   }
   if (optionen.ids) {
     // Wörter mit Sätzen: ein Satz (Stufe 1–3 zufällig), ohne Wertung
-    abfrage.schritte = mischen(optionen.ids.filter((id) => Vokabeln.wort(id)))
+    abfrageBeginnen(mischen(optionen.ids.filter((id) => Vokabeln.wort(id)))
       .map((id) => (Saetze.hat(id)
         ? Saetze.aufgabe(id, 1 + Math.floor(Math.random() * 3), { ohneWertung: true })
-        : { art: Math.random() < 0.5 ? 'deutsch' : 'frage', id }));
-    abfrage.ohneWertung = true;
-    abfrage.pos = 0;
-    abfrage.gewertet = new Set();
-    abfrage.aufAnhieb = 0;
-    abfrage.kennen = new Set();
-    abfrage.zweiterVersuch = new Set();
+        : { art: Math.random() < 0.5 ? 'deutsch' : 'frage', id })), true);
     if (!abfrage.schritte.length) return;
     zeige('runde');
     zeigeSchritt();
     return;
   }
-  abfrage.ohneWertung = false;
   const r = Vokabeln.rundeZusammenstellen();
   const { wiederholen } = r;
   const jung = optionen.nurFaellig ? [] : r.jung;
   const neu = optionen.nurFaellig ? [] : r.neu;
   const ueben = [...jung, ...neu];
-  const modus = (id) => {
-    const k = Speicher.daten.karten[id];
-    const n = (k && k.kennen) || 0;
-    // Pro Runde kommen meist 2 Punkte dazu → abwechselnd: erst lesen, nächstes Mal hören
-    return Lesen.kannSprechen && Math.floor(n / 2) % 2 === 1 ? 'hoeren' : 'de';
-  };
   // Wörter mit Sätzen: Satz-Treppe statt neu/wählen (neue Wörter 2 Stufen, junge 1 Stufe)
   const ohneSatz = (id) => !Saetze.hat(id);
   const satz = Saetze.rundenAufgaben([{ ids: neu, maxStufen: 2 }, { ids: jung, maxStufen: 1 }]);
-  abfrage.schritte = [
+  abfrageBeginnen([
     ...wiederholen.map((id) => ({ art: Vokabeln.richtungFuer(id) === 'de' ? 'deutsch' : 'frage', id })),
     ...neu.filter(ohneSatz).map((id) => ({ art: 'neu', id })),
     ...satz.vorne,
     ...(ueben.length ? [{ art: 'paare', ids: Vokabeln.paarJunge(ueben) }] : []),
     ...mischen([
-      ...ueben.filter(ohneSatz).map((id) => waehlenOderSilben(id, modus(id))),
+      ...ueben.filter(ohneSatz).map((id) => waehlenOderSilben(id, waehlenModus(id))),
       ...silbenFuerSatzWoerter(ueben),
       ...satz.hinten,
     ]),
-  ];
-  abfrage.pos = 0;
-  abfrage.gewertet = new Set();
-  abfrage.aufAnhieb = 0;
-  abfrage.kennen = new Set();
-  abfrage.zweiterVersuch = new Set();
+  ], false);
   if (!abfrage.schritte.length) return beendeRunde();
   zeige('runde');
   zeigeSchritt();
@@ -1089,26 +1064,12 @@ function zeigeSchritt() {
     el('frage-art').textContent = 'Finde die Paare: erst links, dann rechts antippen.';
     el('frage-wort').hidden = true;
     abfrage.paarFehler = new Set();
-    const links = el('runde-paare-it');
-    const rechts = el('runde-paare-de');
-    links.innerHTML = '';
-    rechts.innerHTML = '';
     const woerter = schritt.ids.map((id) => Vokabeln.wort(id)).filter(Boolean);
     // Bis 5 Paare mit Wörtern auffüllen, die du schon gelernt hast – jedes Mal zufällig andere
     for (const x of paarFueller(woerter.map((w) => w.id), 5 - woerter.length)) woerter.push(x);
     const kurz = (de) => de.replace(/\s*\([^)]*\)/g, '').split(';')[0].trim();
-    const knopf = (text, id, seite) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'paar';
-      b.textContent = text;
-      b.dataset.id = id;
-      b.dataset.seite = seite;
-      b.addEventListener('click', () => rundePaarTippen(b));
-      return b;
-    };
-    mischen(woerter).forEach((x) => links.appendChild(knopf(x.it, x.id, 'it')));
-    mischen(woerter).forEach((x) => rechts.appendChild(knopf(kurz(x.de), x.id, 'de')));
+    paareFuellen(el('runde-paare-it'), el('runde-paare-de'),
+      woerter.map((x) => ({ id: x.id, it: x.it, de: kurz(x.de) })), rundePaarTippen);
     el('runde-paare').hidden = false;
     el('knopf-pruefen').hidden = true;      // fertig, wenn alle Paare gefunden sind
   }
@@ -1697,18 +1658,8 @@ function zeigeTextliste() {
     liste.appendChild(titel);
     for (const t of LESETEXTE.filter((x) => x.stufe === stufe)) {
       const s = Lesen.stand(t.id);
-      const knopf = document.createElement('button');
-      knopf.type = 'button';
-      knopf.className = 'karte karte-knopf text-eintrag';
-      knopf.innerHTML = `
-        <span class="karte-titel" lang="it"></span>
-        <span class="karte-text"></span>
-        <span class="pfeil" aria-hidden="true">›</span>`;
-      knopf.querySelector('.karte-titel').textContent = t.titel;
-      knopf.querySelector('.karte-text').innerHTML = t.art
-        + (s && s.verstanden ? ' · <span class="haken">✓ verstanden</span>' : '');
-      knopf.addEventListener('click', () => oeffneText(t));
-      liste.appendChild(knopf);
+      liste.appendChild(textEintrag(t, t.art
+        + (s && s.verstanden ? ' · <span class="haken">✓ verstanden</span>' : '')));
     }
   }
   zeige('texte');
@@ -1730,14 +1681,6 @@ function zeileAlsHtml(zeile) {
   return frag;
 }
 
-function mischen(liste) {
-  const a = [...liste];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 // zurueckZu: 'liste' (Textliste) oder 'lektion' (Lektionsseite)
 function oeffneText(t, zurueckZu = 'liste') {
@@ -2242,6 +2185,15 @@ function zeigeKapitelliste() {
   zeige('grammatik');
 }
 
+// Regel eines Kapitels: jeden Absatz als <p> anhängen
+function regelAbsaetze(box, absaetze) {
+  for (const absatz of absaetze) {
+    const p = document.createElement('p');
+    p.textContent = absatz;
+    box.appendChild(p);
+  }
+}
+
 // Grammatik-Tabelle (kopf + zeilen) in ein <table> schreiben
 function tabelleFuellen(tabelle, daten) {
   tabelle.innerHTML = '';
@@ -2266,11 +2218,7 @@ function oeffneKapitel(k, zurueckZu) {
 
   const regel = el('kapitel-regel');
   regel.innerHTML = '';
-  for (const absatz of k.regel) {
-    const p = document.createElement('p');
-    p.textContent = absatz;
-    regel.appendChild(p);
-  }
+  regelAbsaetze(regel, k.regel);
 
   tabelleFuellen(el('kapitel-tabelle'), k.tabelle);
 
@@ -2669,11 +2617,7 @@ function zeigeRegelListe() {
       d.addEventListener('toggle', () => {
         const regel = d.querySelector('.regel');
         if (!d.open || regel.children.length) return;
-        for (const absatz of k.regel) {
-          const p = document.createElement('p');
-          p.textContent = absatz;
-          regel.appendChild(p);
-        }
+        regelAbsaetze(regel, k.regel);
         tabelleFuellen(d.querySelector('table'), k.tabelle);
       });
       d.querySelector('button').addEventListener('click', () => oeffneKapitel(k, 'nachschlagen'));
@@ -3129,25 +3073,28 @@ function zeigeHoerAufgabe() {
   } else {
     el('hoeren-art').textContent = 'Finde die Paare: erst links, dann rechts antippen.';
     el('knopf-hoeren').hidden = true;      // fertig, sobald alle Paare gefunden sind
-    const links = el('paare-it');
-    const rechts = el('paare-de');
-    links.innerHTML = '';
-    rechts.innerHTML = '';
-    const knopf = (text, id, seite) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'paar';
-      b.textContent = text;
-      b.dataset.id = id;
-      b.dataset.seite = seite;
-      b.addEventListener('click', () => paarTippen(b));
-      return b;
-    };
-    mischen(a.paare).forEach((p) => links.appendChild(knopf(p.it, p.id, 'it')));
-    mischen(a.paare).forEach((p) => rechts.appendChild(knopf(p.de, p.id, 'de')));
+    paareFuellen(el('paare-it'), el('paare-de'), a.paare, paarTippen);
   }
 }
 
+// Wortpaare (Runde und Hören): links Italienisch, rechts Deutsch, beide Seiten gemischt.
+// paare: [{ id, it, de }]; tippen(knopf) wird beim Antippen aufgerufen
+function paareFuellen(links, rechts, paare, tippen) {
+  const knopf = (text, id, seite) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'paar';
+    b.textContent = text;
+    b.dataset.id = id;
+    b.dataset.seite = seite;
+    b.addEventListener('click', () => tippen(b));
+    return b;
+  };
+  links.innerHTML = '';
+  rechts.innerHTML = '';
+  mischen(paare).forEach((p) => links.appendChild(knopf(p.it, p.id, 'it')));
+  mischen(paare).forEach((p) => rechts.appendChild(knopf(p.de, p.id, 'de')));
+}
 
 // Wortpaare: erst ein Wort wählen, dann das passende auf der anderen Seite
 function paarTippen(b) {

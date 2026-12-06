@@ -89,14 +89,6 @@ const Silben = (() => {
     return gelegt.length > 0 && sauber(gelegt.join('')) === sauber(w.it);
   }
 
-  function mischen(liste) {
-    const a = [...liste];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
 
   // Kacheln: alle Silben des Worts + 2 falsche (3 bei kurzen Wörtern) aus anderen Wörtern,
   // am liebsten aus demselben Thema. Artikel werden nie als falsche Silbe genommen.

@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 
 const WURZEL = path.join(__dirname, '..');
-const PORT = 8080;
+const PORT = Number(process.env.PORT) || 8080;   // anderer Port: PORT=8081 node werkzeuge/server.js
 const TYPEN = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',

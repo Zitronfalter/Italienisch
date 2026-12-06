@@ -1411,6 +1411,11 @@ el('runde-langsam').addEventListener('click', () => {
   else if (s && s.id) sprichWort(Vokabeln.wort(s.id).it, true);
 });
 
+// Zwei leicht verwechselte Wörter (unterschiede.js): je eine Zeile „come va? ist allgemeiner …“
+function unterschiedHtml(paar) {
+  return paar.map((u) => `<strong lang="it">${u.it}</strong> ${u.wann}${/[.!?“)]$/.test(u.wann) ? '' : '.'}<br>`).join('');
+}
+
 function pruefen(weissNicht = false) {
   const schritt = abfrage.schritte[abfrage.pos];
   if (schritt.art === 'deutsch') return pruefenDeutsch(weissNicht);
@@ -1427,8 +1432,10 @@ function pruefen(weissNicht = false) {
     const box = el('rueckmeldung');
     box.classList.remove('falsch');
     el('rueck-titel').textContent = 'Gute Idee!';
-    el('rueck-text').innerHTML = `<strong lang="it">${ergebnis.wort}</strong> heißt auch so – hier ist ein anderes Wort gemeint`
-      + `${ergebnis.tipp ? ` (${ergebnis.tipp})` : ''}. Versuch es noch einmal.`;
+    el('rueck-text').innerHTML = ergebnis.unterschied
+      ? `${unterschiedHtml(ergebnis.unterschied)}Gesucht ist hier „${w.de}“. Versuch es noch einmal.`
+      : `<strong lang="it">${ergebnis.wort}</strong> heißt auch so – hier ist ein anderes Wort gemeint`
+        + `${ergebnis.tipp ? ` (${ergebnis.tipp})` : ''}. Versuch es noch einmal.`;
     el('rueck-text').hidden = false;
     box.hidden = false;
     eingabe.select();
@@ -1449,7 +1456,10 @@ function pruefen(weissNicht = false) {
   const box = el('rueckmeldung');
   box.classList.toggle('falsch', !gewusst);
   const loesung = `<strong lang="it">${w.it}</strong>`;
-  const auch = ergebnis.auch ? ` Gesucht war ${loesung} – <span lang="it">${ergebnis.auch}</span> passt auch.` : '';
+  const auch = ergebnis.auch
+    ? ` Gesucht war ${loesung} – <span lang="it">${ergebnis.auch}</span> passt auch.`
+      + (ergebnis.unterschied ? `<br>${unterschiedHtml(ergebnis.unterschied)}` : '')
+    : '';
   if (ergebnis.stufe === 'richtig') {
     el('rueck-titel').textContent = 'Richtig.';
     el('rueck-text').innerHTML = auch.trim();
@@ -1462,6 +1472,11 @@ function pruefen(weissNicht = false) {
   } else if (weissNicht) {
     el('rueck-titel').textContent = 'So heißt es:';
     el('rueck-text').innerHTML = `${loesung}<br>Kommt gleich noch einmal.`;
+  } else if (ergebnis.anders) {
+    // Das Getippte ist selbst eine Vokabel: sagen, was sie heißt
+    el('rueck-titel').textContent = 'Noch nicht.';
+    el('rueck-text').innerHTML = `<span lang="it">${ergebnis.anders.it}</span> heißt „${ergebnis.anders.de}“.`
+      + `<br>Gesucht war „${w.de}“: ${loesung}<br>Kommt gleich noch einmal.`;
   } else {
     el('rueck-titel').textContent = 'Noch nicht.';
     el('rueck-text').innerHTML = `${ergebnis.hinweis ? ergebnis.hinweis + ' ' : ''}Richtig ist: ${loesung}<br>Kommt gleich noch einmal.`;

@@ -363,9 +363,13 @@ const Vokabeln = (() => {
   // Italienisch schreiben: wie pruefe – dazu gelten Wörter mit gleicher Bedeutung.
   //   gleiche Bedeutung → wie richtig, mit auch: das getippte Wort
   //   nur im Kern gleich (die Frage hat einen anderen Hinweis) → stufe 'andere' (nicht falsch, noch einmal versuchen)
+  //   ein anderes bekanntes Wort aus unterschiede.js (come va? statt come stai?) → stufe 'andere' mit unterschied
+  //   sonst ein anderes Wort aus dem Wortschatz → falsch, mit anders: { it, de } (was das Getippte heißt)
   function pruefeUebersetzung(eingabe, w) {
     const eigen = pruefe(eingabe, w);
     if (eigen.stufe !== 'falsch' || typeof WORTSCHATZ === 'undefined') return eigen;
+    const getippt = andereVokabel(eingabe, w);
+    const unterschied = getippt && typeof Unterschiede !== 'undefined' ? Unterschiede.fuer(getippt.it, w.it) : null;
     let andere = null;
     for (const x of WORTSCHATZ) {
       const art = gleicheBedeutung(w, x);
@@ -374,10 +378,22 @@ const Vokabeln = (() => {
       if (r.stufe === 'falsch') continue;
       // Nur im Kern gleich: hat die Frage selbst keinen Hinweis, war sie nicht eindeutig → gilt auch
       const frage = bedeutungen(w.de).find((b) => bedeutungen(x.de).some((y) => y.kern === b.kern));
-      if (art === 'voll' || !frage.tipp) return { ...r, auch: x.it };
+      if (art === 'voll' || !frage.tipp) return { ...r, auch: x.it, ...(unterschied ? { unterschied } : {}) };
       if (!andere) andere = { stufe: 'andere', hinweis: r.hinweis, wort: x.it, tipp: frage.tipp };
     }
-    return andere || eigen;
+    if (unterschied) return { stufe: 'andere', hinweis: '', wort: getippt.it, unterschied };
+    if (andere) return andere;
+    if (getippt) return { stufe: 'falsch', hinweis: '', anders: { it: getippt.it, de: getippt.de } };
+    return eigen;
+  }
+
+  // Ist das Getippte selbst ein anderes Wort aus dem Wortschatz? (genau; Artikel, Akzente, ?/! egal)
+  function andereVokabel(eingabe, w) {
+    if (typeof WORTSCHATZ === 'undefined') return null;
+    const norm = (t) => ohneAkzente(zerlegen(sauber(t)).rest);
+    const e = norm(eingabe);
+    if (!e || norm(w.it) === e) return null;    // gleiches Wort, nur anderer Artikel: eigener Hinweis
+    return WORTSCHATZ.find((x) => x.it !== w.it && [x.it, ...(x.auch || [])].some((t) => norm(t) === e)) || null;
   }
 
   // ---------- Vokabelkasten: Duolingo-Wörter, Fächer, „lange nicht gesehen“ ----------

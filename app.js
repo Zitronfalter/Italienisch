@@ -568,6 +568,9 @@ function wegSchrittFertig() {
 function starteWegSchritt(l, nr) {
   const s = Lektionen.weg(l)[nr];
   if (!s) { zeigeStart(); return; }
+  // Erster Schritt der Lektion: vorher kurz die Grammatik zeigen (nur einmal)
+  const grammatik = Lektionen.startGrammatik(l);
+  if (grammatik.length) { zeigeLektionStart(l, grammatik, () => starteWegSchritt(l, nr)); return; }
   wegAktiv = { lektion: l.id, nr };
   lekt.offen = l;
   Lektionen.beginnen(l.id);
@@ -591,6 +594,40 @@ function starteWegSchritt(l, nr) {
   } else {
     starteAbschluss(l);
   }
+}
+
+// Seite „Darum geht es“: Regel und Tabelle jedes Kapitels; „Los geht’s“ merkt sich das und startet den Schritt
+function zeigeLektionStart(l, kapitelIds, weiter) {
+  el('lstart-meta').textContent = `${lektionName(l)} · ${l.titel}`;
+  const box = el('lstart-kapitel');
+  box.innerHTML = '';
+  for (const id of kapitelIds) {
+    const k = Grammatik.kapitel(id);
+    const titel = document.createElement('h2');
+    titel.className = 'kopf-klein';
+    titel.textContent = k.titel;
+    const regel = document.createElement('div');
+    regel.className = 'karte regel';
+    for (const absatz of k.regel) {
+      const p = document.createElement('p');
+      p.textContent = absatz;
+      regel.appendChild(p);
+    }
+    box.append(titel, regel);
+    if (k.tabelle) {
+      const rahmen = document.createElement('div');
+      rahmen.className = 'tabelle-rahmen';
+      rahmen.innerHTML = '<div class="tabelle-scroll"><table class="tabelle" lang="it"></table></div>';
+      tabelleFuellen(rahmen.querySelector('table'), k.tabelle);
+      box.appendChild(rahmen);
+    }
+  }
+  el('knopf-lstart-los').onclick = () => {
+    Lektionen.startGrammatikGezeigt(l.id);
+    weiter();
+  };
+  zeige('lektion-start');
+  window.scrollTo(0, 0);
 }
 
 // Abschluss einer Lektion: 10 gemischte Aufgaben – zu Ende gespielt = Lektion erledigt
@@ -2205,6 +2242,22 @@ function zeigeKapitelliste() {
   zeige('grammatik');
 }
 
+// Grammatik-Tabelle (kopf + zeilen) in ein <table> schreiben
+function tabelleFuellen(tabelle, daten) {
+  tabelle.innerHTML = '';
+  const kopf = tabelle.createTHead().insertRow();
+  for (const zelle of daten.kopf) {
+    const th = document.createElement('th');
+    th.textContent = zelle;
+    kopf.appendChild(th);
+  }
+  const rumpf = tabelle.createTBody();
+  for (const zeile of daten.zeilen) {
+    const tr = rumpf.insertRow();
+    for (const zelle of zeile) tr.insertCell().textContent = zelle;
+  }
+}
+
 function oeffneKapitel(k, zurueckZu) {
   gram.kapitel = k;
   gram.zurueckZu = zurueckZu;
@@ -2219,19 +2272,7 @@ function oeffneKapitel(k, zurueckZu) {
     regel.appendChild(p);
   }
 
-  const tabelle = el('kapitel-tabelle');
-  tabelle.innerHTML = '';
-  const kopf = tabelle.createTHead().insertRow();
-  for (const zelle of k.tabelle.kopf) {
-    const th = document.createElement('th');
-    th.textContent = zelle;
-    kopf.appendChild(th);
-  }
-  const rumpf = tabelle.createTBody();
-  for (const zeile of k.tabelle.zeilen) {
-    const tr = rumpf.insertRow();
-    for (const zelle of zeile) tr.insertCell().textContent = zelle;
-  }
+  tabelleFuellen(el('kapitel-tabelle'), k.tabelle);
 
   const n = k.uebungen.length;
   const offen = Grammatik.ungeloeste(k.id).length;

@@ -194,6 +194,21 @@ const Lektionen = (() => {
     Speicher.speichern();
   }
 
+  // ---------- Grammatik am Anfang der Lektion ----------
+
+  // Kapitel, die vor dem ersten Schritt kurz gezeigt werden: die eigenen, sonst die geübten (Wort-Lektionen).
+  // Leer, wenn schon gezeigt, die Lektion erledigt ist oder sie keine Grammatik hat (Wiederholungen).
+  function startGrammatik(l) {
+    if (l.art === 'ripasso' || istErledigt(l) || gespeichert(l.id).grammatikGezeigt) return [];
+    const ids = l.kapitel && l.kapitel.length ? l.kapitel : l.uebenKapitel || [];
+    return ids.filter((id) => Grammatik.kapitel(id));
+  }
+
+  function startGrammatikGezeigt(lektionId) {
+    stand(lektionId).grammatikGezeigt = Vokabeln.heute();
+    Speicher.speichern();
+  }
+
   // ---------- Welche Lektion ist dran? ----------
 
   // Die Lektion, in der zuletzt ein Schritt gestartet wurde (fortschritt.aktuelleLektion), solange nicht erledigt.
@@ -398,5 +413,6 @@ const Lektionen = (() => {
     brauchtWortCheck, woerterEinordnen, neueWoerter, naechsterTeil, hoerenSpeichern, uebergang,
     aufgabenFuer, ueberspringen, ripassoSpeichern,
     weg, schrittNr, schrittErledigt, naechsterWegSchritt, schrittGemacht,
+    startGrammatik, startGrammatikGezeigt,
   };
 })();

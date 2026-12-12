@@ -64,7 +64,7 @@ test('Stichproben: Formen weiterer Kapitel stimmen', () => {
   hat('reflexiv', 'io + alzarsi', 'mi alzo');
   hat('passato-essere', 'lui/lei + andare', 'è andato/a');
   hat('possessiv', 'noi + la casa', 'la nostra');
-  hat('piacere', 'a lui + i libri', 'gli piacciono');
+  hat('piacere', 'a lui + i pantaloni', 'gli piacciono');
   hat('pronomi-combinati', 'gli + la', 'gliela');
   hat('imperativo-pronomi', 'prendi! + lo', 'prendilo!');
   hat('artikel', '___ libro', 'il');

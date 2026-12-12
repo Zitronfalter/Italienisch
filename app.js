@@ -2344,36 +2344,27 @@ function zeigeUebung() {
   el('knopf-uebung').textContent = 'Prüfen';
   el('knopf-uebung').hidden = false;
 
-  const istLuecke = u.art === 'luecke';
-  const istWahl = u.art === 'wahl';
+  // Lücke beim ersten Üben als Kacheln (richtige + ähnliche falsche Formen), ab Fach 2 schreiben
+  gram.kachelWahl = null;
+  if (u.art === 'luecke' && !Grammatik.lueckeSchreiben(gram.kapitel.id)) {
+    const falsch = Grammatik.ablenker(u, gram.kapitel.id);
+    if (falsch.length) gram.kachelWahl = [u.loesung, ...falsch];
+  }
+  const istWahl = u.art === 'wahl' || Boolean(gram.kachelWahl);
+  const istLuecke = u.art === 'luecke' && !istWahl;
   el('uebung-luecke').hidden = !istLuecke;
   el('uebung-kacheln').hidden = istLuecke || istWahl;
   el('uebung-wahl').hidden = !istWahl;
 
   if (istWahl) {
-    el('uebung-art').textContent = 'Welches Wort passt?';
-    const satz = el('wahl-satz');
-    satz.innerHTML = '';
-    const [vorne, hinten] = u.satz.split('___');
-    const luecke = document.createElement('span');
-    luecke.className = 'luecke';
-    luecke.textContent = ' ';
-    satz.append(vorne, luecke, hinten || '');
-    const box = el('wahl-antworten');
-    box.innerHTML = '';
-    for (const option of mischen(u.optionen)) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'antwort';
-      b.textContent = option;
-      b.addEventListener('click', () => uebungPruefen(b));
-      box.appendChild(b);
-    }
+    el('uebung-art').textContent = gram.kachelWahl ? 'Welche Form passt in die Lücke?' : 'Welches Wort passt?';
+    wahlZeigen(gram.kachelWahl ? hinweisMitDeutsch(u.satz) : u.satz, gram.kachelWahl || u.optionen);
+    el('wahl-antworten').classList.toggle('als-kacheln', Boolean(gram.kachelWahl));
     // Ohne Auswahl gibt es nichts zu prüfen: Knopf erst nach der Antwort zeigen
     el('knopf-uebung').hidden = true;
   } else if (istLuecke) {
     el('uebung-art').textContent = 'Setze das fehlende Wort ein.';
-    zeigeLueckenSatz(u.satz, '');
+    zeigeLueckenSatz(hinweisMitDeutsch(u.satz), '');
     const feld = el('luecke-eingabe');
     feld.value = '';
     feld.readOnly = false;
@@ -2381,6 +2372,28 @@ function zeigeUebung() {
   } else {
     el('uebung-art').textContent = 'Bau den Satz auf Italienisch.';
     Kacheln.fuellen(el('kachel-vorrat'), el('kachel-ablage'), mischen(Grammatik.kacheln(u)), () => gram.geprueft);
+  }
+}
+
+// Auswahl-Übung: Satz mit Lücke und die Antworten als Kacheln (gemischt)
+function wahlZeigen(satzText, optionen) {
+  const satz = el('wahl-satz');
+  satz.innerHTML = '';
+  const [vorne, hinten] = satzText.split('___');
+  const luecke = document.createElement('span');
+  luecke.className = 'luecke';
+  luecke.textContent = ' ';
+  satz.append(vorne, luecke, hinten || '');
+  const box = el('wahl-antworten');
+  box.innerHTML = '';
+  for (const option of mischen(optionen)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'antwort';
+    b.lang = 'it';
+    b.textContent = option;
+    b.addEventListener('click', () => uebungPruefen(b));
+    box.appendChild(b);
   }
 }
 
@@ -2399,7 +2412,7 @@ function zeigeLueckenSatz(satz, eingabe) {
 
 el('luecke-eingabe').addEventListener('input', (e) => {
   const u = gramUebungen()[gram.liste[gram.nr]];
-  zeigeLueckenSatz(u.satz, e.target.value);
+  zeigeLueckenSatz(hinweisMitDeutsch(u.satz), e.target.value);
 });
 
 // wahlKnopf: bei Auswahl-Übungen die angetippte Antwort
@@ -2409,15 +2422,19 @@ function uebungPruefen(wahlKnopf) {
   let ergebnis;
   let loesungText;
   let getippt;
-  if (u.art === 'wahl') {
+  if (u.art === 'wahl' || (u.art === 'luecke' && gram.kachelWahl)) {
     if (!wahlKnopf) return;
     getippt = wahlKnopf.textContent;
-    ergebnis = Grammatik.pruefeWahl(wahlKnopf.textContent, u);
-    loesungText = u.satz.replace('___', u.optionen[0]);
+    const istRichtig = gram.kachelWahl ? u.loesung : u.optionen[0];
+    ergebnis = gram.kachelWahl ? Grammatik.pruefeLuecke(getippt, u) : Grammatik.pruefeWahl(getippt, u);
+    loesungText = gram.kachelWahl ? u.satz.replace(/\s*\([^)]*\)\s*$/, '').replace('___', u.loesung)
+      : u.satz.replace('___', istRichtig);
     el('wahl-antworten').querySelectorAll('.antwort').forEach((b) => {
-      if (b.textContent === u.optionen[0]) b.classList.add('richtig');
+      if (b.textContent === istRichtig) b.classList.add('richtig');
     });
     if (ergebnis.stufe === 'falsch') wahlKnopf.classList.add('falsch');
+    const luecke = el('wahl-satz').querySelector('.luecke');
+    if (luecke) luecke.textContent = getippt;
     el('knopf-uebung').hidden = false;
   } else if (u.art === 'luecke') {
     const text = el('luecke-eingabe').value.trim();
@@ -3541,13 +3558,33 @@ function zeigeAufgabe() {
     const u = a.uebung || Grammatik.kapitel(a.kapitel).uebungen[a.nr];
     el('aufgabe-text').textContent = u.de;
     if (u.art === 'luecke') {
-      el('aufgabe-art').textContent = 'Setze das fehlende Wort ein.';
-      el('aufgabe-luecke-satz').textContent = u.satz;
-      const feld = el('aufgabe-eingabe');
-      feld.value = '';
-      feld.readOnly = false;
+      el('aufgabe-luecke-satz').textContent = hinweisMitDeutsch(u.satz);
       el('aufgabe-luecke').hidden = false;
-      feld.focus();
+      // Kapitel noch nicht ab Fach 2: Lücke aus Kacheln wählen (wie in der Kapitel-Übung)
+      const falsch = Grammatik.lueckeSchreiben(a.kapitel) ? [] : Grammatik.ablenker(u, a.kapitel);
+      aufg.kachelWahl = falsch.length ? [u.loesung, ...falsch] : null;
+      el('aufgabe-luecke-form').hidden = Boolean(aufg.kachelWahl);
+      const box = el('aufgabe-wahl');
+      box.innerHTML = '';
+      box.hidden = !aufg.kachelWahl;
+      if (aufg.kachelWahl) {
+        el('aufgabe-art').textContent = 'Welche Form passt in die Lücke?';
+        for (const option of mischen(aufg.kachelWahl)) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'antwort';
+          b.textContent = option;
+          b.addEventListener('click', () => { if (!aufg.geprueft) aufgabePruefen(b); });
+          box.appendChild(b);
+        }
+        el('knopf-aufgabe').hidden = true;     // erst nach der Wahl „Weiter“
+      } else {
+        el('aufgabe-art').textContent = 'Setze das fehlende Wort ein.';
+        const feld = el('aufgabe-eingabe');
+        feld.value = '';
+        feld.readOnly = false;
+        feld.focus();
+      }
     } else {
       el('aufgabe-art').textContent = 'Bau den Satz auf Italienisch.';
       aufgabeKacheln(mischen(Grammatik.kacheln(u)), 'it');
@@ -3567,7 +3604,8 @@ function zeigeAufgabe() {
   }
 }
 
-function aufgabePruefen() {
+// wahlKnopf: bei einer Lücke mit Kacheln die angetippte Form
+function aufgabePruefen(wahlKnopf) {
   const a = aufg.liste[aufg.nr];
   const gelegt = [...el('aufgabe-ablage').querySelectorAll('.kachel')].map((k) => k.textContent);
   let gut;
@@ -3583,8 +3621,15 @@ function aufgabePruefen() {
   } else if (a.art === 'grammatik') {
     const u = a.uebung || Grammatik.kapitel(a.kapitel).uebungen[a.nr];
     if (u.art === 'luecke') {
-      const text = el('aufgabe-eingabe').value.trim();
+      if (aufg.kachelWahl && !wahlKnopf) return;
+      const text = aufg.kachelWahl ? wahlKnopf.textContent : el('aufgabe-eingabe').value.trim();
       if (!text) { el('aufgabe-eingabe').focus(); return; }
+      if (aufg.kachelWahl) {
+        el('aufgabe-wahl').querySelectorAll('.antwort').forEach((b) => {
+          if (b.textContent === u.loesung) b.classList.add('richtig');
+        });
+        if (Grammatik.pruefeLuecke(text, u).stufe === 'falsch') wahlKnopf.classList.add('falsch');
+      }
       gut = Grammatik.pruefeLuecke(text, u).stufe !== 'falsch';
       loesung = u.satz.replace(/\s*\([^)]*\)\s*$/, '').replace('___', u.loesung);
       getippt = text;

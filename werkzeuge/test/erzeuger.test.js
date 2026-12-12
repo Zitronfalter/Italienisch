@@ -111,6 +111,8 @@ test('Verben mit „sich“ und piacere (seit 12.12.2026)', () => {
   assert.strictEqual(E.riflessivo('divertirsi', 4), 'vi divertite');
   assert.strictEqual(E.riflessivo('mettersi', 5), 'si mettono');
   assert.strictEqual(E.riflessivo('sbrigarsi', 1), 'ti sbrighi');
+  // Mehrzahl (piacciono) kommt nur, wenn schon ein Mehrzahl-Nomen bekannt ist
+  k.Speicher.daten.karten[k.wortId('i funghi')] = { fach: 2 };
   const loesungen = new Set();
   for (let i = 0; i < 200; i++) {
     const u = E.aufgabe('piacere');

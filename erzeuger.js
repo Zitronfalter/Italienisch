@@ -206,7 +206,10 @@ const Erzeuger = (() => {
     const sortiert = liste.filter((x) => nr.has(idVon(x))).sort((x, y) => nr.get(idVon(x)) - nr.get(idVon(y)));
     if (!sortiert.length) return null;
     const bis = a ? sortiert.filter((x) => nr.get(idVon(x)) <= a.nr) : [];
-    return bis.length >= mindestens ? bis : sortiert.slice(0, Math.max(mindestens, bis.length));
+    // Schon 3 Wörter bis zur aktuellen Lektion reichen (seit 12.12.2026) – lieber Wiederholung
+    // als ein Wort, das erst später drankommt
+    if (bis.length >= Math.min(mindestens, 3)) return bis;
+    return sortiert.slice(0, Math.max(mindestens, bis.length));
   }
 
   // Erst Wörter, die du kennst; sind es zu wenige, Wörter bis zur aktuellen Lektion; erst danach alle
@@ -315,14 +318,16 @@ const Erzeuger = (() => {
   // piace oder piacciono? / mi, ti, gli … – mit Nomen, die man mögen kann (Essen, Hobbys, Tiere …)
   const PIACERE_THEMEN = ['Getränke', 'Kleine Speisen', 'Essen', 'Hobbys', 'Sport', 'Obst und Gemüse', 'Haustiere',
     'Freizeit', 'Restaurant', 'Kunst und Kultur'];
-  // nur mi, ti, gli, le – wie in Regel und Tabelle des Kapitels piacere
-  const WEM = [['mi', 'mir'], ['ti', 'dir'], ['gli', 'ihm'], ['le', 'ihr']];
+  // wie in Regel und Tabelle des Kapitels piacere (ci/vi seit 12.12.2026 auch dort)
+  const WEM = [['mi', 'mir'], ['ti', 'dir'], ['gli', 'ihm'], ['le', 'ihr'], ['ci', 'uns'], ['vi', 'euch']];
 
   function piacereAufgabe() {
     const passt = (x) => PIACERE_THEMEN.includes(x.w.thema);
     const mehrzahl = (x) => passt(x) && ['i', 'gli', 'le'].includes(x.artikel);
     // Mehrzahl-Nomen sind selten – jede zweite Aufgabe nimmt eins, damit piacciono oft genug drankommt
-    const n = Math.random() < 0.5 && nomenAuswahl(mehrzahl).length ? nomenWaehlen(mehrzahl) : nomenWaehlen(passt);
+    // (mit Lektion nur, wenn schon ein Mehrzahl-Nomen bekannt ist – sonst käme eins aus späteren Lektionen)
+    const mehrBekannt = !Lektionen.aktuelle() || nomen().some((x) => mehrzahl(x) && bekannt(x.w.it));
+    const n = Math.random() < 0.5 && mehrBekannt ? nomenWaehlen(mehrzahl) : nomenWaehlen(passt);
     const mehr = ['i', 'gli', 'le'].includes(n.artikel);
     const verb = mehr ? 'piacciono' : 'piace';
     const ding = n.artikel.endsWith("'") ? n.artikel + n.rest : `${n.artikel} ${n.rest}`;

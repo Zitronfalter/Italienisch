@@ -1025,7 +1025,16 @@ button.weg-schritt-knopf { cursor: pointer; }
 .tipp-liste li { margin-bottom: 8px; }
 .tipp-liste li:last-child { margin-bottom: 0; }
 .tipp-liste[hidden] { display: none; }
-#uebung-wahl .antworten { margin-top: 12px; }
+#uebung-wahl .antworten,
+#aufgabe-wahl { margin-top: 12px; }
+/* Lücke mit Kacheln: Formen als kleine Kacheln, zwei pro Reihe */
+.antworten.als-kacheln {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.antworten.als-kacheln .antwort { text-align: center; }
+.antworten.als-kacheln[hidden] { display: none; }
 
 /* ---------- Leiste unten (fünf Reiter) ---------- */
 

@@ -27,14 +27,8 @@ const Formen = (() => {
     return Erzeuger.VERBEN.filter((v) => !UNREGELMAESSIG.includes(v) && filter(v));
   }
 
-  // Deutsche Hilfe unter dem linken Kärtchen (seit 12.12.2026, Nicoles Wunsch): Bedeutung aus dem
-  // Wortschatz, nur der erste Teil ohne Klammern („können (möglich sein); dürfen“ → „können“)
-  const DE_EXTRA = { lavarsi: 'sich waschen', chiamarsi: 'heißen', fermarsi: 'anhalten', 'i libri': 'die Bücher', 'le olive': 'die Oliven' };
-  function deutsch(it) {
-    if (DE_EXTRA[it]) return DE_EXTRA[it];
-    const w = WORTSCHATZ.find((x) => x.it === it);
-    return w ? w.de.split(';')[0].replace(/\s*\(.*?\)/g, '').trim() : '';
-  }
+  // Deutsche Hilfe unter dem linken Kärtchen (seit 12.12.2026, Nicoles Wunsch): deutschWort() aus helfer.js
+  const deutsch = deutschWort;
 
   // Paare „Person + Verb“ → Form, z. B. „noi + dormire“ → „dormiamo“
   // zeit: id aus Konjugation (presente, passato, …); hilfsverb: nur Verben mit diesem Hilfsverb
@@ -47,7 +41,7 @@ const Formen = (() => {
       if (!z) continue;
       for (const [person, form] of z.zeilen) {
         if (!form) continue;
-        liste.push({ links: `${person.replace(' / ', '/')} + ${inf}`, rechts: form, gruppe: inf, hilfe: deutsch(inf) });
+        liste.push({ links: `${person.replace(' / ', '/')} + ${inf}`, rechts: form, gruppe: inf, hilfe: deutsch(inf), wort: inf });
       }
     }
     return liste;
@@ -60,16 +54,17 @@ const Formen = (() => {
   };
   const POSS_NOMEN = [['il', 'libro', 0], ['la', 'casa', 1], ['i', 'libri', 2], ['le', 'scarpe', 3], ['il', 'telefono', 0], ['la', 'borsa', 1]];
 
-  // nur die Pronomen aus dem Kapitel piacere (mi, ti, gli, le) – ci/vi lernt Nicole dort noch nicht
-  const WEM = { 'a me': 'mi', 'a te': 'ti', 'a lui': 'gli', 'a lei': 'le' };
-  const WEM_DE = { 'a me': 'mir', 'a te': 'dir', 'a lui': 'ihm', 'a lei': 'ihr' };
-  const PIACERE_DING = [['il caffè', 'piace'], ['la pizza', 'piace'], ['il mare', 'piace'], ['i libri', 'piacciono'], ['le olive', 'piacciono'], ['gli spaghetti', 'piacciono']];
+  // die Pronomen aus Regel und Tabelle des Kapitels piacere (ci/vi seit 12.12.2026 auch dort)
+  const WEM = { 'a me': 'mi', 'a te': 'ti', 'a lui': 'gli', 'a lei': 'le', 'a noi': 'ci', 'a voi': 'vi' };
+  const WEM_DE = { 'a me': 'mir', 'a te': 'dir', 'a lui': 'ihm', 'a lei': 'ihr', 'a noi': 'uns', 'a voi': 'euch' };
+  // nur Wörter, die man bei piacere (Lektion 4) schon kennt
+  const PIACERE_DING = [['il caffè', 'piace'], ['la pizza', 'piace'], ['il vino', 'piace'], ['i pantaloni', 'piacciono'], ['le fragole', 'piacciono'], ['gli occhiali', 'piacciono']];
 
   const DIREKT_OBJEKT = [['il pane', 'lo'], ['il vino', 'lo'], ['la pizza', 'la'], ['la torta', 'la'], ['i biscotti', 'li'], ['i pomodori', 'li'], ['le mele', 'le'], ['le patate', 'le'], ['un po’ di pane', 'ne'], ['tre mele', 'ne']];
   const DIREKT_VERB = ['compro', 'prendo', 'mangio', 'cerco', 'vedo', 'porto'];
 
-  const INDIREKT_EMPF = [['a Marco', 'gli'], ['a Maria', 'le'], ['a me', 'mi'], ['a te', 'ti'], ['a voi', 'vi'], ['a noi', 'ci'], ['ai bambini', 'gli']];
-  const INDIREKT_VERB = ['telefono', 'scrivo', 'rispondo', 'parlo', 'regalo un libro', 'mando un messaggio'];
+  const INDIREKT_EMPF = [['a Marco', 'gli'], ['a Maria', 'le'], ['a me', 'mi'], ['a te', 'ti'], ['a voi', 'vi'], ['a noi', 'ci'], ['ai ragazzi', 'gli']];
+  const INDIREKT_VERB = ['telefono', 'scrivo', 'porto un caffè', 'parlo', 'regalo un libro', 'do la chiave'];
 
   const SI_VERB = ['tagliare', 'mescolare', 'mettere', 'cuocere', 'aggiungere', 'servire', 'preparare', 'lavare'];
   const SI_DING = [['la pasta', 2], ['il sale', 2], ['l’acqua', 2], ['le patate', 5], ['i pomodori', 5], ['le uova', 5]];
@@ -94,7 +89,7 @@ const Formen = (() => {
       .filter((w) => w.stufe === 'A1' && /^(il|lo|la|i|gli|le) [a-zà-ù]+$|^l'[a-zà-ù]+$/.test(w.it))
       .map((w) => {
         const m = w.it.match(/^(l')(.+)$/) || w.it.match(/^(\S+) (.+)$/);
-        return { links: `___ ${m[2]}`, rechts: m[1] };
+        return { links: `___ ${m[2]}`, rechts: m[1], wort: w.it };
       }),
 
     // essere + unbestimmter Artikel
@@ -102,7 +97,7 @@ const Formen = (() => {
       ...verbPaare(['essere'], 'presente'),
       ...WORTSCHATZ.filter((w) => w.stufe === 'A1' && /^(il|lo|la) [a-zà-ù]+$/.test(w.it)).map((w) => {
         const [art, nomen] = w.it.split(' ');
-        return { links: `___ ${nomen}`, rechts: { il: 'un', lo: 'uno', la: 'una' }[art] };
+        return { links: `___ ${nomen}`, rechts: { il: 'un', lo: 'uno', la: 'una' }[art], wort: w.it };
       }),
     ],
 
@@ -119,19 +114,19 @@ const Formen = (() => {
       INDIREKT_EMPF.map(([wem, pron]) => ({ links: `${verb} + ${wem}`, rechts: pron }))),
 
     'si-impersonale': () => SI_VERB.flatMap((verb) =>
-      SI_DING.map(([ding, spalte]) => ({ links: `${verb} + ${ding}`, rechts: `si ${lui(verb, spalte)}`, gruppe: verb, hilfe: deutsch(verb) }))),
+      SI_DING.map(([ding, spalte]) => ({ links: `${verb} + ${ding}`, rechts: `si ${lui(verb, spalte)}`, gruppe: verb, hilfe: deutsch(verb), wort: verb }))),
 
     'pronomi-combinati': () => Object.entries(KOMB_WEM).flatMap(([wem, vorn]) =>
       KOMB_WAS.map((was) => ({ links: `${wem} + ${was}`, rechts: vorn + was }))),
 
     'imperativo-pronomi': () => IMP_VERB.flatMap((inf) => {
       const tu = Konjugation.verb(inf).zeiten.find((z) => z.id === 'imperativo').zeilen[0][1];
-      return IMP_PRON.map((pron) => ({ links: `${tu}! + ${pron}`, rechts: tu + pron + '!', gruppe: inf, hilfe: deutsch(inf) }));
+      return IMP_PRON.map((pron) => ({ links: `${tu}! + ${pron}`, rechts: tu + pron + '!', gruppe: inf, hilfe: deutsch(inf), wort: inf }));
     }),
 
     gerundio: () => Erzeuger.VERBEN.map((inf) => Konjugation.verb(inf))
       .filter((v) => v && v.sicher && v.gerundio)
-      .map((v) => ({ links: v.inf, rechts: v.gerundio, hilfe: deutsch(v.inf) })),
+      .map((v) => ({ links: v.inf, rechts: v.gerundio, hilfe: deutsch(v.inf), wort: v.inf })),
 
     'verben-are': () => verbPaare(regelmaessig(ARE), 'presente'),
     'verben-ere-ire': () => verbPaare(regelmaessig(ERE_IRE), 'presente'),
@@ -182,12 +177,43 @@ const Formen = (() => {
     return liste.filter((p) => genommen.has(p.gruppe));
   }
 
+  // Nur Wörter, die man schon kennt (Paar-Feld „wort“, seit 12.12.2026 – vorher kamen alle Wörter
+  // der Listen): Karte fertig kennengelernt, Grundwort, schon bekannt (Duolingo) oder das Wort kommt
+  // in einer Lektion bis zur aktuellen dran. Ohne aktuelle Lektion: alles. Ohne „wort“: immer.
+  // Reicht das nicht für eine Tafel (n + 1 verschiedene Formen rechts), kommen nur so viele Wörter
+  // aus den nächsten Lektionen dazu wie nötig.
+  function bekannte(liste, n) {
+    const akt = Lektionen.aktuelle();
+    if (!akt) return liste;
+    const nr = new Map();
+    for (const l of Lektionen.alle()) for (const id of l.wortIds) if (!nr.has(id)) nr.set(id, l.nr);
+    const karten = Speicher.daten.karten;
+    const kennt = (it) => {
+      const id = wortId(it);
+      const k = karten[id];
+      return (nr.has(id) && nr.get(id) <= akt.nr) || Boolean(GRUNDWOERTER[it]) || SchonBekannt.enthaelt(it)
+        || Boolean(k && !(typeof k.kennen === 'number' && k.kennen < Vokabeln.KENNEN_FERTIG));
+    };
+    const da = liste.filter((p) => !p.wort || kennt(p.wort));
+    const formen = new Set(da.map((p) => p.rechts));
+    if (formen.size > n) return da;
+    const spaeter = (p) => nr.get(wortId(p.wort)) || Infinity;
+    const rest = liste.filter((p) => !da.includes(p)).sort((x, y) => spaeter(x) - spaeter(y));
+    for (const p of rest) {
+      if (formen.size > n) break;
+      if (formen.has(p.rechts)) continue;
+      da.push(p);
+      formen.add(p.rechts);
+    }
+    return da;
+  }
+
   // n Paare, links und rechts jeweils ohne Doppelte; [{ id, links, rechts, hilfe? }]
   function paare(kapitelId, n = PAARE) {
     const liste = [];
     const links = new Set();
     const rechts = new Set();
-    for (const p of mischen(auswahl(alle(kapitelId), n))) {
+    for (const p of mischen(auswahl(bekannte(alle(kapitelId), n), n))) {
       if (links.has(p.links) || rechts.has(p.rechts)) continue;
       links.add(p.links);
       rechts.add(p.rechts);

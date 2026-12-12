@@ -176,7 +176,7 @@ const KAPITEL = [
       '„Ich mag …“ sagt man mit „gefallen“: Mi piace il caffè = Mir gefällt der Kaffee.',
       'Gefallen mehrere Dinge, heißt es piacciono: Mi piacciono i gatti.',
       'Mit einem Verb bleibt es bei piace: Mi piace nuotare = Ich schwimme gern.',
-      'Mir, dir, ihm, ihr: mi, ti, gli, le. Verneinung: Non mi piace.',
+      'Mir, dir, ihm, ihr: mi, ti, gli, le. Uns, euch: ci, vi. Verneinung: Non mi piace.',
     ],
     tabelle: {
       kopf: ['wem?', 'eine Sache, ein Verb', 'mehrere Sachen'],
@@ -185,6 +185,8 @@ const KAPITEL = [
         ['dir', 'ti piace', 'ti piacciono'],
         ['ihm', 'gli piace', 'gli piacciono'],
         ['ihr, Ihnen', 'le piace', 'le piacciono'],
+        ['uns', 'ci piace', 'ci piacciono'],
+        ['euch', 'vi piace', 'vi piacciono'],
       ],
     },
     kurz: 'Eine Sache oder ein Verb: mi piace. Mehrere Sachen: mi piacciono.',
@@ -793,6 +795,116 @@ const Grammatik = (() => {
     return { stufe: richtig ? 'richtig' : 'falsch', hinweis: '' };
   }
 
+  // ---------- Lücke mit Kacheln (seit 12.12.2026) ----------
+  //
+  // Beim ersten Üben eines Kapitels wird die Lücke nicht getippt, sondern aus Kacheln gewählt:
+  // die richtige Form + ähnliche falsche (prendo · prendi · prende). Erst wenn das Kapitel im
+  // Grammatik-Karteikasten ab Fach 2 sitzt, wird wieder geschrieben.
+  const SCHREIBEN_AB_FACH = 2;
+  function lueckeSchreiben(kapitelId) {
+    const s = stand(kapitelId);
+    return Boolean(s && s.fach >= SCHREIBEN_AB_FACH);
+  }
+
+  // Kleine Gruppen von Formen, die man leicht verwechselt
+  const GRUPPEN = [
+    ['il', 'lo', 'la', "l'", 'i', 'gli', 'le'],
+    ['un', 'uno', 'una', "un'"],
+    ['mi', 'ti', 'gli', 'le', 'ci', 'vi', 'si', 'lo', 'la', 'li', 'ne'],
+    ['piace', 'piacciono'],
+    ['mio', 'mia', 'miei', 'mie', 'tuo', 'tua', 'tuoi', 'tue', 'suo', 'sua', 'suoi', 'sue',
+      'nostro', 'nostra', 'nostri', 'nostre', 'vostro', 'vostra', 'vostri', 'vostre'],
+    ['a', 'di', 'da', 'in', 'su', 'con', 'per', 'tra', 'fra'],
+    ['questo', 'questa', 'questi', 'queste', 'quello', 'quella', 'quelli', 'quelle'],
+    ['che', 'chi', 'cui', 'dove', 'quando', 'come', 'perché'],
+  ];
+  // Präposition + Artikel: al, allo, alla, all', ai, agli, alle … für jede Präposition
+  for (const [p, stamm] of [['a', 'a'], ['da', 'da'], ['di', 'de'], ['in', 'ne'], ['su', 'su']]) {
+    GRUPPEN.push(['l', 'llo', 'lla', "ll'", 'i', 'gli', 'lle'].map((e) => stamm + e).concat(p));
+  }
+
+  // „sono andato/a“ → passende Form zum Geschlecht der Lösung
+  function formWie(form, loesung) {
+    if (!form.includes('/')) return form;
+    const m = form.match(/^(.*?)([oi])\/([ae])$/);
+    if (!m) return form.split('/')[0];
+    return /[ae]$/.test(loesung) && !/[oi]$/.test(loesung) ? m[1] + m[3] : m[1] + m[2];
+  }
+
+  // Formen derselben Zeit eines Verbs, in der die Lösung vorkommt
+  function verbFormen(inf, loesung) {
+    const v = typeof Konjugation !== 'undefined' && Konjugation.verb(inf);
+    if (!v || !v.zeiten) return [];
+    const l = satzSauber(loesung);
+    // „Mi ___ (allenarsi)“: die Lösung ist „alleno“ ohne Pronomen – dann die Formen ohne mi/ti/si …
+    const ohne = (f) => f.replace(/^(mi|ti|si|ci|vi) /, '');
+    for (const z of v.zeiten) {
+      const formen = z.zeilen.map(([, f]) => f).filter(Boolean).map((f) => formWie(f, loesung));
+      if (formen.some((f) => satzSauber(f) === l)) return formen;
+      if (formen.some((f) => satzSauber(ohne(f)) === l)) return formen.map(ohne);
+    }
+    return [];
+  }
+
+  // Wörter, die ein Kapitel selbst zeigt (Regel, Tabelle) und seine Lücken-Lösungen
+  const kapitelWoerter = {};
+  function zeigtKapitel(k) {
+    if (!kapitelWoerter[k.id]) {
+      const texte = [...(k.regel || []), ...((k.tabelle && k.tabelle.zeilen) || []).flat(),
+        ...(k.uebungen || []).filter((x) => x.art === 'luecke').map((x) => x.loesung)];
+      kapitelWoerter[k.id] = new Set(texte.flatMap((t) => satzSauber(t).split(/[\s,;:.!?()=+–]+/)).filter(Boolean));
+    }
+    return kapitelWoerter[k.id];
+  }
+
+  // Bis zu 3 falsche Formen zu einer Lücke; jede wird mit pruefeLuecke gegengeprüft (nie eine,
+  // die auch als richtig gälte). Gehört die Lösung zu einer kleinen Gruppe (Artikel, Pronomen,
+  // piace/piacciono …): nur Formen dieser Gruppe, die das Kapitel selbst zeigt (sonst kämen z. B. ci/vi
+  // bei piacere). Sonst: Formen desselben Verbs in derselben Zeit. Danach Lösungen anderer Lücken.
+  function ablenker(u, kapitelId, anzahl = 3) {
+    const loesung = u.loesung;
+    const l = satzSauber(loesung);
+    const k = kapitel(kapitelId);
+    const kandidaten = [];
+    // gli/le stehen in mehreren Gruppen (Artikel, Pronomen): die nehmen, von der das Kapitel am meisten zeigt
+    const zeigt = k ? zeigtKapitel(k) : new Set();
+    const imKap = (g) => g.filter((x) => zeigt.has(x)).length;
+    const gruppe = GRUPPEN.filter((g) => g.includes(l)).sort((a, b) => imKap(b) - imKap(a))[0];
+    if (gruppe) {
+      const imKapitel = gruppe.filter((x) => zeigt.has(x));
+      kandidaten.push(...mischen(imKapitel.length >= 2 ? imKapitel : gruppe));
+    } else {
+      // Verb aus dem Hinweis „(prendere)“ / „(prendere = nehmen)“ oder die Lösung selbst als Verbform
+      const hinweis = (u.satz.match(/\(([^()]*)\)\s*$/) || [])[1] || '';
+      const inf = hinweis.split(/[=,]/)[0].trim();
+      let formen = /^[a-zà-ù]+(are|ere|ire|rsi|rre)$/.test(inf) ? verbFormen(inf, loesung) : [];
+      if (!formen.length && typeof Konjugation !== 'undefined' && !l.includes(' ')) {
+        const v = Konjugation.suche(loesung);
+        if (v && v.inf) formen = verbFormen(v.inf, loesung);
+      }
+      kandidaten.push(...mischen(formen));
+    }
+    // Ohne Gruppe: Lösungen der anderen Lücken im Kapitel (gleich viele Wörter). Mit Gruppe nicht –
+    // bei piace/piacciono ist genau diese Wahl der Lernpunkt, Pronomen dazu wären nur Rauschen.
+    if (!gruppe) {
+      const woerter = l.split(' ').length;
+      const andere = ((k && k.uebungen) || []).filter((x) => x.art === 'luecke').map((x) => x.loesung)
+        .filter((x) => x.split(' ').length === woerter);
+      kandidaten.push(...mischen(andere));
+    }
+    const raus = [];
+    const gesehen = new Set([l]);
+    for (const c of kandidaten) {
+      const s = satzSauber(c);
+      if (!s || gesehen.has(s)) continue;
+      gesehen.add(s);
+      if (pruefeLuecke(c, u).stufe !== 'falsch') continue;
+      raus.push(c);
+      if (raus.length === anzahl) break;
+    }
+    return raus;
+  }
+
   function anzahlGeuebt() {
     return KAPITEL.filter((k) => stand(k.id) && stand(k.id).geuebt).length;
   }
@@ -827,6 +939,6 @@ const Grammatik = (() => {
 
   return {
     kapitel, pruefeLuecke, pruefeKacheln, pruefeWahl, kacheln, stand, ergebnisSpeichern, uebungGeloest, ungeloeste,
-    anzahlGeuebt, kapitelFuerWort, hatZusatz, zusatzAnbieten, zusatzSpeichern,
+    anzahlGeuebt, kapitelFuerWort, hatZusatz, zusatzAnbieten, zusatzSpeichern, ablenker, lueckeSchreiben,
   };
 })();

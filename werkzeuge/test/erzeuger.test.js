@@ -82,7 +82,9 @@ test('Wiederholung: geübtes Kapitel bekommt ein Fach und wird fällig', () => {
   const liste = k.Wiederholung.rundeAufgaben();
   assert.strictEqual(liste.length, 6);
   assert.ok(liste.some((a) => a.uebung && a.uebung.erzeugt));    // artikel hat einen Erzeuger
-  assert.strictEqual(liste.filter((a) => a.kapitel === 'possessiv' && a.nr !== undefined).length, 3);
+  // possessiv: ohne Erzeuger 2 feste Übungen + 1 Paar-Tafel (formen.js)
+  assert.strictEqual(liste.filter((a) => a.kapitel === 'possessiv' && a.nr !== undefined).length, 2);
+  assert.strictEqual(liste.filter((a) => a.kapitel === 'possessiv' && a.art === 'formen').length, 1);
 
   k.Wiederholung.eintragen('artikel', 3, 3);
   assert.strictEqual(g.artikel.fach, 2);

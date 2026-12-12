@@ -71,12 +71,16 @@ const Wiederholung = (() => {
     return [...frisch, ...alt].slice(0, anzahl);
   }
 
-  // Aufgaben für ein Kapitel: mit Erzeuger 2 erzeugte + 1 feste, sonst 3 feste
+  // Aufgaben für ein Kapitel: mit Erzeuger 2 erzeugte + 1 feste, sonst 3 feste.
+  // Hat das Kapitel Formen-Paare (formen.js), ersetzt eine Paar-Tafel eine der erzeugten/festen Aufgaben.
   function aufgabenFuer(id) {
+    const tafel = typeof Formen !== 'undefined' && Formen.hat(id)
+      ? [{ art: 'formen', kapitel: id, paare: Formen.paare(id) }] : [];
+    const anzahl = AUFGABEN_PRO_KAPITEL - tafel.length;
     const erzeugt = [];
     if (Erzeuger.hat(id)) {
       const gesehen = new Set();
-      for (let versuch = 0; erzeugt.length < AUFGABEN_PRO_KAPITEL - 1 && versuch < 20; versuch++) {
+      for (let versuch = 0; erzeugt.length < anzahl - 1 && versuch < 20; versuch++) {
         const u = Erzeuger.aufgabe(id);
         if (u && !gesehen.has(u.satz) && !heuteGeloest({ art: 'grammatik', kapitel: id, uebung: u })) {
           gesehen.add(u.satz);
@@ -84,12 +88,13 @@ const Wiederholung = (() => {
         }
       }
     }
-    const feste = festeUebungen(id, AUFGABEN_PRO_KAPITEL - erzeugt.length);
+    const feste = festeUebungen(id, anzahl - erzeugt.length);
     const s = g()[id];
     if (s) s.zuletzt = feste;
     return [
       ...erzeugt.map((u) => ({ art: 'grammatik', kapitel: id, uebung: u })),
       ...feste.map((nr) => ({ art: 'grammatik', kapitel: id, nr })),
+      ...tafel,
     ];
   }
 

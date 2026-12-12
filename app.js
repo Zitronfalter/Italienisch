@@ -2231,6 +2231,7 @@ function oeffneKapitel(k, zurueckZu) {
   const zusatz = Grammatik.zusatzAnbieten(k.id);
   el('kapitel-zusatz-hinweis').hidden = !zusatz;
   el('knopf-zusatz').hidden = !zusatz;
+  el('knopf-formen-kapitel').hidden = !Formen.hat(k.id);
   el('knopf-kapitel-zurueck').textContent = { lesen: 'Zurück zum Text', lektion: 'Zurück zur Lektion', nachschlagen: 'Zurück zum Nachschlagen' }[zurueckZu] || 'Zurück';
   zeige('kapitel');
 }
@@ -2493,6 +2494,91 @@ el('knopf-uebung-zusatz').addEventListener('click', () => starteZusatz(gram.kapi
 el('knopf-zusatz').addEventListener('click', () => starteZusatz(gram.kapitel));
 el('knopf-ueben').addEventListener('click', () => starteUebung(!Grammatik.ungeloeste(gram.kapitel.id).length));
 el('knopf-uebung-beenden').addEventListener('click', () => oeffneKapitel(gram.kapitel, gram.zurueckZu));
+
+// ---------- Formen zuordnen (Grammatik-Paare, formen.js) ----------
+// Freie Übung ohne Wertung: zählt nicht als gelöste Kapitel-Übung und wird nicht gemerkt.
+// zurueck: 'kapitel' (aus dem Kapitel) oder leer (Reiter Üben)
+const formen = { runden: [], nr: 0, fehler: 0, aufAnhieb: 0, gewaehlt: null, fertig: false, kapitel: null, zurueck: '' };
+
+function starteFormen(kapitelId, zurueck) {
+  const runden = Formen.runde(kapitelId);
+  if (!runden.length) return;
+  Object.assign(formen, { runden, nr: 0, aufAnhieb: 0, kapitel: kapitelId || null, zurueck: zurueck || '' });
+  zeige('formen');
+  zeigeFormen();
+}
+
+function zeigeFormen() {
+  const r = formen.runden[formen.nr];
+  Object.assign(formen, { fehler: 0, gewaehlt: null, fertig: false });
+  el('formen-stand').textContent = `${formen.nr + 1} von ${formen.runden.length}`;
+  el('formen-kapitel').textContent = Grammatik.kapitel(r.kapitel).titel;
+  el('formen-rueck').hidden = true;
+  el('knopf-formen').hidden = true;
+  paareFuellen(el('formen-links'), el('formen-rechts'),
+    r.paare.map((p) => ({ id: p.id, it: p.links, de: p.rechts })), formenTippen);
+}
+
+// Grammatik-Paare: erst eine Seite wählen, dann das passende auf der anderen.
+// zustand: { gewaehlt, fehler }; behaelter: CSS-Wahl der Paare; fertig(): alle Paare gefunden
+function paarWahl(zustand, b, behaelter, fertig) {
+  if (b.classList.contains('passt') || !document.querySelector(behaelter + ' .paar:not(.passt)')) return;
+  const vorher = zustand.gewaehlt;
+  if (!vorher || vorher.dataset.seite === b.dataset.seite) {
+    if (vorher) vorher.classList.remove('gewaehlt');
+    zustand.gewaehlt = b;
+    b.classList.add('gewaehlt');
+    return;
+  }
+  vorher.classList.remove('gewaehlt');
+  zustand.gewaehlt = null;
+  if (vorher.dataset.id === b.dataset.id) {
+    vorher.classList.add('passt');
+    b.classList.add('passt');
+    const form = b.dataset.seite === 'de' ? b : vorher;     // rechts steht die fertige Form
+    if (Lesen.kannSprechen) Lesen.sprich(form.textContent, null);
+    if (!document.querySelector(behaelter + ' .paar:not(.passt)')) fertig();
+  } else {
+    zustand.fehler += 1;
+    for (const x of [vorher, b]) {
+      x.classList.add('daneben');
+      setTimeout(() => x.classList.remove('daneben'), 600);
+    }
+  }
+}
+
+function formenTippen(b) {
+  paarWahl(formen, b, '#formen-paare', formenFertig);
+}
+
+function formenFertig() {
+  formen.fertig = true;
+  if (formen.fehler === 0) formen.aufAnhieb += 1;
+  const letzte = formen.nr === formen.runden.length - 1;
+  el('formen-rueck').classList.toggle('falsch', formen.fehler > 0);
+  el('formen-rueck-titel').textContent = formen.fehler === 0 ? 'Alle Paare auf Anhieb.' : 'Alle Paare gefunden.';
+  const text = [];
+  if (formen.fehler) text.push(`${formen.fehler}× daneben getippt – macht nichts.`);
+  if (letzte) text.push(`Fertig: ${formen.aufAnhieb} von ${formen.runden.length} Tafeln auf Anhieb.`);
+  el('formen-rueck-text').textContent = text.join(' ');
+  el('formen-rueck-text').hidden = !text.length;
+  el('formen-rueck').hidden = false;
+  el('knopf-formen').textContent = letzte ? 'Nochmal' : 'Weiter';
+  el('knopf-formen').hidden = false;
+  el('knopf-formen').focus();
+}
+
+el('knopf-formen').addEventListener('click', () => {
+  if (!formen.fertig) return;
+  if (formen.nr < formen.runden.length - 1) { formen.nr += 1; zeigeFormen(); return; }
+  starteFormen(formen.kapitel, formen.zurueck);
+});
+el('knopf-formen-beenden').addEventListener('click', () => {
+  if (formen.zurueck === 'kapitel' && gram.kapitel) oeffneKapitel(gram.kapitel, gram.zurueckZu);
+  else oeffneReiter('ueben');
+});
+el('knopf-formen-kapitel').addEventListener('click', () => starteFormen(gram.kapitel.id, 'kapitel'));
+el('knopf-formen-start').addEventListener('click', () => starteFormen(null, ''));
 
 // Regel direkt am Text: Knopf im Wort-Blatt
 el('wort-regel').addEventListener('click', () => {
@@ -3006,7 +3092,7 @@ function zeigeHoerenStand() {
   const n = Uebungen.anzahlRunden();
   el('hoeren-stand-start').textContent = n
     ? `${n} ${n === 1 ? 'Runde' : 'Runden'} geübt`
-    : 'Wortpaare, Hören und schreiben, Sätze legen';
+    : 'Wortpaare, Diktat, Sätze legen';
 }
 
 // optionen.lektion: Hör-Runde für diese Lektion (Ergebnis zählt für die Lektion)
@@ -3278,10 +3364,22 @@ function zeigeAufgabe() {
   el('aufgabe-luecke').hidden = true;
   el('aufgabe-kacheln').hidden = true;
   el('aufgabe-hoer').hidden = true;
+  el('aufgabe-paare').hidden = true;
   el('aufgabe-text').hidden = false;
   el('aufgabe-text').lang = 'de';
   el('knopf-aufgabe').textContent = 'Prüfen';
-  if (a.art === 'deutsch') {
+  el('knopf-aufgabe').hidden = false;
+  if (a.art === 'formen') {
+    // Paar-Tafel: fertig, sobald alle Paare gefunden sind (kein Prüfen-Knopf)
+    el('aufgabe-art').textContent = 'Finde die Paare: erst links, dann rechts.';
+    el('aufgabe-text').hidden = true;                    // passt sonst nicht ohne Scrollen
+    el('knopf-aufgabe').hidden = true;
+    aufg.paar = { gewaehlt: null, fehler: 0 };
+    paareFuellen(el('aufgabe-paare-links'), el('aufgabe-paare-rechts'),
+      a.paare.map((p) => ({ id: p.id, it: p.links, de: p.rechts })),
+      (b) => paarWahl(aufg.paar, b, '#aufgabe-paare', () => aufgabeErgebnis(a, aufg.paar.fehler === 0, '')));
+    el('aufgabe-paare').hidden = false;
+  } else if (a.art === 'deutsch') {
     const w = Vokabeln.wort(a.id);
     el('aufgabe-art').textContent = 'Was heißt das auf Deutsch?';
     el('aufgabe-text').textContent = w.it;
@@ -3346,6 +3444,12 @@ function aufgabePruefen() {
     gut = Uebungen.pruefeKacheln(gelegt, a.satz.it);
     loesung = a.satz.it;                                    // nur die Antwort, die Aufgabe steht oben
   }
+  aufgabeErgebnis(a, gut, loesung);
+}
+
+// Ergebnis einer Aufgabe zählen und anzeigen (auch für Paar-Tafeln, art 'formen')
+function aufgabeErgebnis(a, gut, loesung) {
+  if (aufg.geprueft) return;
   if (gut) aufg.richtig += 1;
   else if (a.art === 'grammatik') aufg.fehler[a.kapitel] = (aufg.fehler[a.kapitel] || 0) + 1;
   a.gut = gut;
@@ -3354,14 +3458,18 @@ function aufgabePruefen() {
   aufg.geprueft = true;
   el('aufgabe-ablage').classList.add('fertig');
   el('aufgabe-rueck').classList.toggle('falsch', !gut);
-  el('aufgabe-rueck-titel').textContent = gut ? 'Richtig.' : 'Noch nicht.';
+  el('aufgabe-rueck-titel').textContent = a.art === 'formen'
+    ? (gut ? 'Alle Paare auf Anhieb.' : 'Alle Paare gefunden.') : gut ? 'Richtig.' : 'Noch nicht.';
   // Richtig: beim Hören nur die Bedeutung (bei „Leise“ steht sie schon oben); falsch: nur die richtige Antwort
-  el('aufgabe-rueck-text').textContent = gut
-    ? (a.art === 'hoeren' && a.satz.de && Lesen.kannSprechen ? a.satz.de : '')
-    : 'Richtig ist: ' + loesung;
+  el('aufgabe-rueck-text').textContent = a.art === 'formen'
+    ? (gut ? '' : `${aufg.paar.fehler}× daneben getippt – macht nichts.`)
+    : gut
+      ? (a.art === 'hoeren' && a.satz.de && Lesen.kannSprechen ? a.satz.de : '')
+      : 'Richtig ist: ' + loesung;
   el('aufgabe-rueck-text').hidden = !el('aufgabe-rueck-text').textContent;
   el('aufgabe-rueck').hidden = false;
   el('knopf-aufgabe').textContent = 'Weiter';
+  el('knopf-aufgabe').hidden = false;
   el('knopf-aufgabe').focus();
   // Richtig und nichts weiter zu lesen: von selbst weiter
   if (gut && el('aufgabe-rueck-text').hidden) {
@@ -3385,6 +3493,7 @@ function aufgabeWeiter() {
   el('aufgabe-hoer').hidden = true;
   el('aufgabe-luecke').hidden = true;
   el('aufgabe-kacheln').hidden = true;
+  el('aufgabe-paare').hidden = true;
   el('aufgabe-rueck').classList.toggle('falsch', !aufg.ende.gut);
   el('aufgabe-rueck-titel').textContent = aufg.ende.titel;
   el('aufgabe-rueck-text').textContent = aufg.ende.text;

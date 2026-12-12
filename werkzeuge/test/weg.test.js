@@ -41,11 +41,11 @@ test('weg: Päckchengrößen 13 / 12 / 5 / 3 / 0', () => {
   assert.deepStrictEqual(paeckchen(k.Lektionen.weg(lek(k, 'k0'))), []);
 });
 
-test('weg: große Lektion mit 1 Kapitel und 1 Text = 10 Schritte wie im Entwurf', () => {
+test('weg: große Lektion mit 1 Kapitel und 1 Text = 11 Schritte (Entwurf + „Sicher?“)', () => {
   const k = frisch();
   const w = k.Lektionen.weg(lek(k, 'g13'));
   assert.deepStrictEqual(arten(w),
-    ['woerter', 'ueben', 'kapitel', 'woerter', 'ueben', 'text', 'woerter', 'ueben', 'hoeren', 'abschluss']);
+    ['woerter', 'ueben', 'kapitel', 'woerter', 'ueben', 'text', 'woerter', 'ueben', 'hoeren', 'sicher', 'abschluss']);
   assert.strictEqual(w[2].kapitel, 'artikel');
   assert.strictEqual(w[5].text, 'al-bar');
   // Üben nimmt alle bisherigen Wörter
@@ -61,7 +61,7 @@ test('weg: Wort-Lektion – freier Platz wird gemischtes Üben, uebenKapitel kei
   const k = frisch();
   const w = k.Lektionen.weg(lek(k, 'w12'));
   assert.deepStrictEqual(arten(w),
-    ['woerter', 'ueben', 'text', 'woerter', 'ueben', 'hoeren', 'woerter', 'ueben', 'ueben', 'abschluss']);
+    ['woerter', 'ueben', 'text', 'woerter', 'ueben', 'hoeren', 'woerter', 'ueben', 'ueben', 'sicher', 'abschluss']);
   assert.strictEqual(w[8].ids.length, 12);
 });
 
@@ -73,8 +73,8 @@ test('weg: Wiederholung = Übungen + Text, kein Abschluss', () => {
 
 test('weg: Lektion ohne Wörter – Inhalt als eigene Schritte, dann Abschluss', () => {
   const k = frisch();
-  assert.deepStrictEqual(arten(k.Lektionen.weg(lek(k, 'k0'))), ['kapitel', 'hoeren', 'abschluss']);
-  assert.deepStrictEqual(arten(k.Lektionen.weg(lek(k, 'k5'))), ['woerter', 'ueben', 'hoeren', 'abschluss']);
+  assert.deepStrictEqual(arten(k.Lektionen.weg(lek(k, 'k0'))), ['kapitel', 'hoeren', 'sicher', 'abschluss']);
+  assert.deepStrictEqual(arten(k.Lektionen.weg(lek(k, 'k5'))), ['woerter', 'ueben', 'hoeren', 'sicher', 'abschluss']);
 });
 
 test('naechsterWegSchritt: Start bei 0, überspringt Päckchen mit lauter bekannten Wörtern', () => {
@@ -101,7 +101,7 @@ test('naechsterWegSchritt: überspringt geübtes Kapitel und verstandenen Text, 
     besucht.push(n.schritt.art);
     k.Lektionen.schrittGemacht(l.id, n.nr);
   }
-  assert.deepStrictEqual(besucht, ['ueben', 'ueben', 'ueben', 'hoeren', 'abschluss']);
+  assert.deepStrictEqual(besucht, ['ueben', 'ueben', 'ueben', 'hoeren', 'sicher', 'abschluss']);
   assert.ok(k.Lektionen.istErledigt(l));
   assert.strictEqual(k.Lektionen.naechsterWegSchritt(l), null);
 });
@@ -115,13 +115,15 @@ test('schrittGemacht: zählt nur vorwärts, am Ende erledigt', () => {
   assert.strictEqual(k.Lektionen.schrittNr(l), 2);
   assert.ok(!k.Lektionen.istErledigt(l));
   k.Lektionen.schrittGemacht('k5', 3);
+  assert.ok(!k.Lektionen.istErledigt(l));                  // noch „Abschluss“
+  k.Lektionen.schrittGemacht('k5', 4);
   assert.ok(k.Lektionen.istErledigt(l));
   assert.ok(k.Speicher.daten.fortschritt.lektionen.k5.begonnen);
 });
 
 test('aktualisieren: Weg zu Ende → erledigt', () => {
   const k = frisch();
-  k.Speicher.daten.fortschritt.lektionen = { k3: { begonnen: '2026-11-01', schritt: 4 } };
+  k.Speicher.daten.fortschritt.lektionen = { k3: { begonnen: '2026-11-01', schritt: 5 } };
   const neu = k.Lektionen.aktualisieren();
   assert.deepStrictEqual([...neu.map((l) => l.id)], ['k3']);
 });
@@ -170,4 +172,20 @@ test('uebergang 2 → 3: junges Wort hält Üben offen', () => {
 test('neuer leerer Stand hat Format 3', () => {
   const k = frisch();
   assert.strictEqual(k.Speicher.daten.format, 3);
+});
+
+test('sicherAufgaben: schwere Wörter zuerst, 8 Aufgaben, keine feste Übung doppelt', () => {
+  const k = laden();
+  const l = k.Lektionen.finde('l05');
+  for (const id of l.wortIds) k.Speicher.daten.karten[id] = karte({ fach: 2 });
+  const schwer = l.wortIds[3];
+  k.Speicher.daten.karten[schwer].falsch = 4;
+  for (let i = 0; i < 10; i++) {
+    const a = k.Lektionen.sicherAufgaben(l);
+    assert.strictEqual(a.length, 8);
+    assert.ok(a.some((x) => x.art === 'deutsch' && x.id === schwer));
+    assert.ok(a.some((x) => x.art === 'grammatik' && x.uebung && x.uebung.erzeugt));
+    const feste = a.filter((x) => x.nr !== undefined).map((x) => `${x.kapitel}:${x.nr}`);
+    assert.strictEqual(new Set(feste).size, feste.length);
+  }
 });

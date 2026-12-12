@@ -154,7 +154,8 @@ const Lektionen = (() => {
       schritte.push({ art: 'ueben', ids: [...bisher], name: 'Wörter üben' });
       schritte.push(festigen.shift() || { art: 'ueben', ids: [...bisher], name: 'Wörter üben gemischt' });
     });
-    schritte.push(...festigen, { art: 'abschluss', name: 'Abschluss' });
+    // „Sicher?“ (seit 12.12.2026): vor dem Abschluss gezielt das Schwere der Lektion
+    schritte.push(...festigen, { art: 'sicher', name: 'Sicher?' }, { art: 'abschluss', name: 'Abschluss' });
     return schritte;
   }
 
@@ -343,6 +344,48 @@ const Lektionen = (() => {
     return mischen(auswahl);
   }
 
+  // „Sicher?“: 8 Aufgaben zum Schweren der Lektion – Wörter mit Fehlern (Fehlertagebuch zuerst),
+  // früher falsche Grammatik-Übungen, frisch erzeugte Aufgaben (kann man nicht auswendig), 1 Hörsatz.
+  function sicherAufgaben(l, anzahl = 8) {
+    const s = stoff(l);
+    const karten = Speicher.daten.karten;
+    const stolper = new Set(typeof Fehlertagebuch === 'undefined' ? []
+      : Fehlertagebuch.stolpersteine().map((x) => x.id));
+    const schwer = (id) => {
+      const k = karten[id];
+      return (stolper.has(id) ? 10 : 0) + (k.falsch || 0) * 2 + (Vokabeln.istJung(k) ? 1 : 0) + (k.fach <= 1 ? 1 : 0);
+    };
+    const woerter = mischen(s.wortIds.filter((id) => karten[id] && Vokabeln.wort(id)))
+      .sort((a, b) => schwer(b) - schwer(a)).slice(0, 3)
+      .map((id) => ({ art: 'deutsch', id }));
+    const kap = [...new Set(s.kapitel)].filter((id) => Grammatik.kapitel(id));
+    const fehler = mischen((Speicher.daten.fortschritt.fehler || [])
+      .filter((x) => x.art === 'grammatik' && kap.includes(x.kapitel)))
+      .slice(0, 2)
+      .map((x) => ({ art: 'grammatik', kapitel: x.kapitel, ...(x.uebung ? { uebung: x.uebung } : { nr: x.nr }) }));
+    const erzeugt = mischen(kap.filter((id) => Erzeuger.hat(id))
+      .flatMap((id) => [0, 1, 2].map(() => ({ art: 'grammatik', kapitel: id, uebung: Erzeuger.aufgabe(id) }))));
+    const feste = mischen(kap.flatMap((id) => Grammatik.kapitel(id).uebungen
+      .map((u, nr) => ({ art: 'grammatik', kapitel: id, nr }))));
+    const tx = new Set(s.texte);
+    const k2 = new Set(kap);
+    const hoeren = mischen(Uebungen.saetze().filter((x) => tx.has(x.text) || k2.has(x.kapitel)))
+      .slice(0, 1).map((satz) => ({ art: 'hoeren', satz }));
+    const frei = (a) => !Wiederholung.heuteGeloest(a);
+    const liste = [...woerter, ...fehler.filter(frei)];
+    const grammatik = [...erzeugt, ...feste.filter(frei)];
+    const gesehen = new Set(liste.map((a) => `${a.kapitel}:${a.nr}`));
+    while (liste.length < anzahl - hoeren.length && grammatik.length) {
+      const a = grammatik.shift();
+      const key = `${a.kapitel}:${a.nr}`;
+      if (a.nr !== undefined && gesehen.has(key)) continue;
+      gesehen.add(key);
+      liste.push(a);
+    }
+    liste.push(...hoeren.filter(frei));
+    return mischen(liste.slice(0, anzahl));
+  }
+
   // „Kann ich schon“: ab 7 von 8 ist die Lektion erledigt. Verändert keine Fächer im Karteikasten,
   // nur Wörter ohne Karte bekommen eine Karte als „bekannt“.
   function ueberspringen(id, richtig, von) {
@@ -403,7 +446,7 @@ const Lektionen = (() => {
   return {
     alle, finde, anzeigeNr, teile, istErledigt, aktualisieren, aktuelle, beginnen,
     brauchtWortCheck, woerterEinordnen, neueWoerter, naechsterTeil, hoerenSpeichern, uebergang,
-    aufgabenFuer, ueberspringen, ripassoSpeichern,
+    aufgabenFuer, sicherAufgaben, ueberspringen, ripassoSpeichern,
     weg, schrittNr, schrittErledigt, naechsterWegSchritt, schrittGemacht,
     startGrammatik, startGrammatikGezeigt,
   };

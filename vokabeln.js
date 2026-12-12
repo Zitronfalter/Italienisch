@@ -106,7 +106,7 @@ const Vokabeln = (() => {
   // Daraus die Trefferquote der letzten 7 Tage. Läuft es schwer, kommt vor neuen Wörtern eine Festigen-Runde.
   const QUOTE_TAGE = 7;
   const QUOTE_MIN_ANTWORTEN = 20;    // vorher keine Anpassung
-  const QUOTE_PAUSE = 0.55;          // darunter: vor neuen Wörtern erst festigen
+  const QUOTE_PAUSE = 0.75;          // darunter: vor neuen Wörtern erst festigen (bis 12.12.2026: 0.55)
 
   function ergebnisZaehlen(gut) {
     const f = Speicher.daten.fortschritt;
@@ -131,7 +131,7 @@ const Vokabeln = (() => {
 
   // ---------- Festigen (sanfte Bremse im Weg) ----------
   //
-  // Wäre im Weg als Nächstes „Neue Wörter“ dran und läuft es gerade schwer (Quote unter 55 %),
+  // Wäre im Weg als Nächstes „Neue Wörter“ dran und sitzt es noch nicht sicher (Quote unter 75 %),
   // kommt vorher einmal eine Festigen-Runde – höchstens einmal je Schritt (fortschritt.festigen).
   function festigenNoetig(lektionId, nr) {
     const q = trefferQuote();

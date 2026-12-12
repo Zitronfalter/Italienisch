@@ -18,11 +18,13 @@ test('festigenNoetig: unter 20 Antworten nie', () => {
   assert.strictEqual(k.Vokabeln.festigenNoetig('l01', 0), false);
 });
 
-test('festigenNoetig: unter 55 % ja, ab 55 % nein', () => {
+test('festigenNoetig: unter 75 % ja, ab 75 % nein', () => {
   const k = laden();
-  antworten(k, 10, 20);
+  antworten(k, 14, 6);                                       // 70 %
   assert.strictEqual(k.Vokabeln.festigenNoetig('l01', 0), true);
-  antworten(k, 200, 0);
+  antworten(k, 1, 0);                                        // 15 von 21 = 71 %
+  assert.strictEqual(k.Vokabeln.festigenNoetig('l01', 0), true);
+  antworten(k, 3, 0);                                        // 18 von 24 = 75 %
   assert.strictEqual(k.Vokabeln.festigenNoetig('l01', 0), false);
 });
 

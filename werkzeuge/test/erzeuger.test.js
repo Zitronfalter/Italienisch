@@ -102,3 +102,34 @@ test('Wiederholung: Kapitel aus übersprungenen Lektionen kommen auch dran', () 
   k.Wiederholung.einsortieren();
   for (const id of l.kapitel) assert.strictEqual(k.Wiederholung.fach(id), 1, id);
 });
+
+test('Verben mit „sich“ und piacere (seit 12.12.2026)', () => {
+  const k = laden();
+  const E = k.Erzeuger;
+  assert.deepStrictEqual([0, 1, 2, 3, 4, 5].map((p) => E.riflessivo('alzarsi', p)),
+    ['mi alzo', 'ti alzi', 'si alza', 'ci alziamo', 'vi alzate', 'si alzano']);
+  assert.strictEqual(E.riflessivo('divertirsi', 4), 'vi divertite');
+  assert.strictEqual(E.riflessivo('mettersi', 5), 'si mettono');
+  assert.strictEqual(E.riflessivo('sbrigarsi', 1), 'ti sbrighi');
+  const loesungen = new Set();
+  for (let i = 0; i < 200; i++) {
+    const u = E.aufgabe('piacere');
+    loesungen.add(u.loesung);
+    if (u.loesung === 'piace' || u.loesung === 'piacciono') {
+      const mehr = /___ (i|gli|le) /.test(u.satz);
+      assert.strictEqual(u.loesung, mehr ? 'piacciono' : 'piace', u.satz);
+    } else {
+      assert.ok(['mi', 'ti', 'gli', 'le', 'ci', 'vi'].includes(u.loesung), u.satz);
+    }
+  }
+  assert.ok(loesungen.has('piace') && loesungen.has('piacciono'));
+});
+
+test('Verben mit „sich“: im Wortschatz und wie in der Konjugation', () => {
+  const k = laden();
+  for (const v of k.Erzeuger.RIFLESSIVI) {
+    assert.ok(k.WORTSCHATZ.find((w) => w.it === v), `${v} fehlt im Wortschatz`);
+    const presente = k.Konjugation.verb(v).zeiten.find((z) => z.id === 'presente').zeilen.map((z) => z[1]);
+    assert.deepStrictEqual([0, 1, 2, 3, 4, 5].map((p) => k.Erzeuger.riflessivo(v, p)), [...presente], v);
+  }
+});

@@ -34,6 +34,15 @@ const Erzeuger = (() => {
     'andare', 'venire', 'uscire', 'bere',
   ];
 
+  // Verben mit „sich“ (alle regelmäßig; nicht: sedersi = siedo, ferirsi/trasferirsi = -isc-)
+  const RIFLESSIVI = [
+    'alzarsi', 'svegliarsi', 'vestirsi', 'pettinarsi', 'addormentarsi', 'riposarsi', 'allenarsi', 'mettersi',
+    'prepararsi', 'divertirsi', 'lamentarsi', 'rilassarsi', 'annoiarsi', 'sbrigarsi', 'scusarsi', 'presentarsi',
+    'abituarsi', 'innamorarsi', 'sposarsi', 'perdersi', 'iscriversi', 'occuparsi', 'organizzarsi',
+    'esercitarsi', 'abbronzarsi', 'orientarsi',
+  ];
+  const SICH = ['mi', 'ti', 'si', 'ci', 'vi', 'si'];
+
   // Gegenwart der unregelmäßigen Verben
   const PRAESENS = {
     essere: ['sono', 'sei', 'è', 'siamo', 'siete', 'sono'],
@@ -298,6 +307,37 @@ const Erzeuger = (() => {
     };
   }
 
+  // Gegenwart mit „sich“: alzarsi → mi alzo, ti alzi …
+  function riflessivo(inf, p) {
+    return `${SICH[p]} ${praesens(inf.slice(0, -3) + 're', p)}`;
+  }
+
+  // piace oder piacciono? / mi, ti, gli … – mit Nomen, die man mögen kann (Essen, Hobbys, Tiere …)
+  const PIACERE_THEMEN = ['Getränke', 'Kleine Speisen', 'Essen', 'Hobbys', 'Sport', 'Obst und Gemüse', 'Haustiere',
+    'Freizeit', 'Restaurant', 'Kunst und Kultur'];
+  const WEM = [['mi', 'mir'], ['ti', 'dir'], ['gli', 'ihm'], ['le', 'ihr'], ['ci', 'uns'], ['vi', 'euch']];
+
+  function piacereAufgabe() {
+    const passt = (x) => PIACERE_THEMEN.includes(x.w.thema);
+    const mehrzahl = (x) => passt(x) && ['i', 'gli', 'le'].includes(x.artikel);
+    // Mehrzahl-Nomen sind selten – jede zweite Aufgabe nimmt eins, damit piacciono oft genug drankommt
+    const n = Math.random() < 0.5 && nomenAuswahl(mehrzahl).length ? nomenWaehlen(mehrzahl) : nomenWaehlen(passt);
+    const mehr = ['i', 'gli', 'le'].includes(n.artikel);
+    const verb = mehr ? 'piacciono' : 'piace';
+    const ding = n.artikel.endsWith("'") ? n.artikel + n.rest : `${n.artikel} ${n.rest}`;
+    const [wem, wemDe] = zufall(WEM);
+    if (Math.random() < 0.5) {
+      return {
+        art: 'luecke', de: `piace oder piacciono? (${kurz(n.w.de)})`,
+        satz: `${wem[0].toUpperCase()}${wem.slice(1)} ___ ${ding}.`, loesung: verb, erzeugt: true,
+      };
+    }
+    return {
+      art: 'luecke', de: `Wem gefällt es? (${wemDe})`,
+      satz: `___ ${verb} ${ding}. (${kurz(n.w.de)})`, loesung: wem, erzeugt: true,
+    };
+  }
+
   // ---------- Welches Kapitel bekommt welche Aufgaben? ----------
 
   const REGELMAESSIG = [...ARE, ...ERE, ...IRE, ...ISC];
@@ -316,6 +356,8 @@ const Erzeuger = (() => {
     'verben-ere-ire': () => verbAufgabe([...ERE, ...IRE, ...ISC], 'Gegenwart', praesens),
     modalverben: () => verbAufgabe(['volere', 'potere', 'dovere'], 'Gegenwart', praesens),
     praepositionen: praepAufgabe,
+    piacere: piacereAufgabe,
+    reflexiv: () => verbAufgabe(RIFLESSIVI, 'Gegenwart mit „sich“ (mi, ti, si …)', riflessivo),
     'passato-avere': () => verbAufgabe(PASSATO_AVERE, 'Vergangenheit (ho …)',
       (inf, p, wer) => zusammengesetzt(inf, p, wer, praesens)),
     'passato-essere': () => verbAufgabe(PASSATO_ESSERE, 'Vergangenheit (sono …)',
@@ -341,6 +383,6 @@ const Erzeuger = (() => {
     hat, aufgabe,
     // für Tests
     praesens, zukunft, konditional, imperfetto, partizip, gerundio, zusammengesetzt,
-    VERBEN: ALLE, KAPITEL_IDS: Object.keys(KAPITEL_ERZEUGER), PRAEP,
+    riflessivo, RIFLESSIVI, VERBEN: ALLE, KAPITEL_IDS: Object.keys(KAPITEL_ERZEUGER), PRAEP,
   };
 })();

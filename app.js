@@ -591,6 +591,8 @@ function starteWegSchritt(l, nr) {
     starteHoeren({ lektion: l });
   } else if (s.art === 'uebungen') {
     starteRipasso(l);
+  } else if (s.art === 'sicher') {
+    starteSicher(l);
   } else {
     starteAbschluss(l);
   }
@@ -627,6 +629,24 @@ function zeigeLektionStart(l, kapitelIds, weiter) {
 }
 
 // Abschluss einer Lektion: 10 gemischte Aufgaben – zu Ende gespielt = Lektion erledigt
+// „Sicher?“ vor dem Abschluss: das Schwere der Lektion noch einmal. Zählt immer als Schritt (kein Druck);
+// was falsch war, kommt über die Fehler-Liste in den nächsten Tagen wieder.
+function starteSicher(l, gespeichert = null) {
+  lekt.offen = l;
+  const liste = gespeichert || Lektionen.sicherAufgaben(l);
+  if (!liste.length) { wegSchrittFertig(); zeigeWegEnde(); return; }
+  starteAufgaben(liste, 'Sicher? ' + l.titel, (richtig, von) => {
+    wegSchrittFertig();
+    const gut = richtig >= von - 1;
+    return {
+      gut,
+      titel: gut ? 'Sitzt sicher ✓' : 'Schon vieles sitzt',
+      text: gut ? '' : 'Was schwer war, kommt in den nächsten Tagen noch einmal.',
+      weiter: () => zeigeWegEnde(),
+    };
+  }, zurueckZurLektion, { typ: 'sicher', lektion: l.id });
+}
+
 function starteAbschluss(l, gespeichert = null) {
   lekt.offen = l;
   const liste = gespeichert || Lektionen.aufgabenFuer(l, 10);
@@ -3453,7 +3473,7 @@ el('knopf-hoeren-start').addEventListener('click', () => starteHoeren());
 // fehler: Kapitel-ID → Anzahl falscher Grammatik-Aufgaben (für das Angebot „Zusatzübungen“)
 const aufg = { liste: [], nr: 0, richtig: 0, geprueft: false, ende: null, fertig: null, abbruch: null, fehler: {} };
 
-// info: { typ: 'wiederholen' | 'ripasso' | 'kannich', lektion } – zum Weitermachen nach einer Pause
+// info: { typ: 'wiederholen' | 'ripasso' | 'kannich' | 'abschluss' | 'sicher', lektion } – zum Weitermachen nach einer Pause
 function starteAufgaben(liste, titel, fertig, abbruch, info = {}) {
   Object.assign(aufg, { liste, nr: 0, richtig: 0, geprueft: false, ende: null, fertig, abbruch, fehler: {}, titel, info });
   el('knopf-aufgabe-zusatz').hidden = true;
@@ -3837,6 +3857,7 @@ function weitermachen() {
     if (typ === 'ripasso' && l) starteRipasso(l, d.liste);
     else if (typ === 'kannich' && l) starteKannIch(l, d.liste);
     else if (typ === 'abschluss' && l) starteAbschluss(l, d.liste);
+    else if (typ === 'sicher' && l) starteSicher(l, d.liste);
     else starteGrammatikWiederholung(d.liste);
     Object.assign(aufg, { nr: d.nr, richtig: d.richtig, fehler: d.fehler || {} });
     zeigeAufgabe();

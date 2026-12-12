@@ -342,32 +342,153 @@ function lektionKnopf(l, art, mitSkizze = false, heute = false) {
   return knopf;
 }
 
-function zeigeLektionen() {
-  const aktuelle = Lektionen.aktuelle();
-  const liste = el('lektionen-liste');
-  const erledigtListe = el('lektionen-erledigt-liste');
-  Skizzen.vergessen(liste);
-  Skizzen.vergessen(erledigtListe);
-  liste.innerHTML = '';
-  erledigtListe.innerHTML = '';
-  let erledigt = 0;
-  for (const l of Lektionen.alle()) {
-    if (Lektionen.istErledigt(l)) {
-      erledigtListe.appendChild(lektionKnopf(l, 'erledigt', true));
-      erledigt += 1;
-    } else {
-      liste.appendChild(lektionKnopf(l, aktuelle && l.id === aktuelle.id ? 'jetzt' : 'spaeter', true));
-    }
-  }
-  if (!liste.children.length) {
-    const p = document.createElement('p');
-    p.className = 'karte-text';
-    p.textContent = 'Alle Lektionen geschafft. Neue kommen bald dazu – bis dahin: frei üben.';
-    liste.appendChild(p);
-  }
-  el('lektionen-erledigt').hidden = erledigt === 0;
-  el('lektionen-erledigt-titel').textContent = `Erledigt (${erledigt}) – zum Wiederholen`;
+// ---------- Reiter „Lektionen“: Reiseroute (route.js) ----------
+// Halte stehen im normalen Fluss (feste Höhen, waagerecht über --x); die Linie wird danach
+// aus den gemessenen Punkten gezeichnet (routeZeichnen) – Tusche bis zur Fahrkarte, dann Bleistift.
+
+let routeStufe = null;
+
+const ROUTE_BANK = `<svg viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+  <path d="M3 12h24M4 8h22M5 12v10M25 12v10M3 17h24"/><path d="M6 8V4M24 8V4" stroke-width="1.2"/></svg>`;
+
+function routeStempel(datum) {
+  return `<svg viewBox="0 0 50 50" aria-hidden="true"><g fill="none" stroke="currentColor">
+    <circle cx="25" cy="25" r="22" stroke-width="2"/><circle cx="25" cy="25" r="17.5" stroke-width="1"/></g>
+    <text x="25" y="${datum ? 25 : 30}" text-anchor="middle" font-size="15" font-weight="600">fatto</text>
+    ${datum ? `<text x="25" y="36" text-anchor="middle" font-size="10">${datum}</text>` : ''}</svg>`;
 }
+
+function routeOeffnen(h) {
+  if (h.zustand === 'offen' && !h.gefahren && !confirm(`Schon ${lektionName(h.l)} „${h.l.titel}“ anfangen?`)) return;
+  oeffneLektion(h.l);
+}
+
+function routeHalt(h) {
+  const halt = document.createElement('div');
+  halt.className = `route-halt ${h.zustand}` + (h.etappe ? ' etappe' : '') + (h.rast ? ' rast' : '')
+    + (h.x < 50 ? ' rechts' : ' links');
+  halt.style.setProperty('--x', h.x + '%');
+  halt.dataset.teil = h.gefahren ? 'g' : 'o';
+  const name = h.rast ? `Rast · ${h.l.titel}` : h.l.titel;
+
+  if (h.zustand === 'jetzt') {
+    halt.innerHTML = `
+      <span class="route-anker oben"></span>
+      <button type="button" class="karte route-fahrkarte">
+        <span class="route-fahrkarte-innen">
+          <span class="lektion-skizze route-mini" aria-hidden="true"></span>
+          <span class="route-fahrkarte-text">
+            <span class="route-oben"></span>
+            <span class="route-titel" lang="it"></span>
+          </span>
+        </span>
+        <span class="route-abriss"><b></b><span></span></span>
+      </button>
+      <button type="button" class="knopf-los route-weiter">Weiter</button>
+      <span class="route-anker unten"></span>`;
+    halt.querySelector('.route-oben').textContent = `${lektionName(h.l)} · jetzt`;
+    halt.querySelector('.route-titel').textContent = h.l.titel;
+    halt.querySelector('.route-fahrkarte-text').appendChild(wegZeile(h.l));
+    halt.querySelector('.route-abriss b').textContent = Lektionen.anzeigeNr(h.l) || '↺';
+    halt.querySelector('.route-abriss span').textContent = h.l.stufe;
+    Skizzen.einhaengen(halt.querySelector('.route-mini'), h.l);
+    halt.querySelector('.route-fahrkarte').addEventListener('click', () => oeffneLektion(h.l));
+    halt.querySelector('.route-weiter').addEventListener('click', losKlick);
+    return halt;
+  }
+
+  halt.innerHTML = `
+    <span class="route-punkt">${h.rast ? ROUTE_BANK : ''}</span>
+    <button type="button" class="route-text"><span class="route-name"></span><span class="route-nr"></span></button>`;
+  const knopfName = halt.querySelector('.route-name');
+  knopfName.textContent = name;
+  if (!h.rast) knopfName.lang = 'it';
+  halt.querySelector('.route-nr').textContent = h.rast ? '' : lektionName(h.l);
+  if (h.rast) halt.querySelector('.route-nr').remove();
+  halt.querySelector('.route-text').addEventListener('click', () => routeOeffnen(h));
+  if (h.zustand === 'fertig') {
+    const s = document.createElement('span');
+    s.className = 'route-stempel';
+    s.innerHTML = routeStempel(h.datum);
+    halt.appendChild(s);
+  }
+  if (h.etappe) {
+    const bild = document.createElement('span');
+    bild.className = 'lektion-skizze route-skizze';
+    bild.setAttribute('aria-hidden', 'true');
+    halt.appendChild(bild);
+    Skizzen.einhaengen(bild, h.l);
+  }
+  return halt;
+}
+
+function zeigeLektionen() {
+  const stufen = Route.stufen();
+  if (!routeStufe || !stufen.includes(routeStufe)) routeStufe = Route.stufeJetzt();
+  const wahl = el('route-stufen');
+  wahl.innerHTML = '';
+  for (const s of stufen) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'route-stufe';
+    b.textContent = s;
+    b.setAttribute('aria-pressed', String(s === routeStufe));
+    b.addEventListener('click', () => { routeStufe = s; zeigeLektionen(); });
+    wahl.appendChild(b);
+  }
+  const g = Route.geschafft(routeStufe);
+  el('route-stand').textContent = `${routeStufe} · ${g.fertig} von ${g.von} Lektionen geschafft`;
+  const route = el('route');
+  Skizzen.vergessen(route);
+  route.innerHTML = '';
+  for (const h of Route.halte(routeStufe)) route.appendChild(routeHalt(h));
+  // erst zeichnen, wenn die Seite sichtbar ist (zeige() läuft gleich danach)
+  requestAnimationFrame(() => routeZeichnen(true));
+}
+
+function routeZeichnen(springen) {
+  const route = el('route');
+  if (!route || !route.offsetParent) return;
+  route.querySelector('svg.route-linie')?.remove();
+  const r0 = route.getBoundingClientRect();
+  const mitte = (e) => {
+    const r = e.getBoundingClientRect();
+    return [Math.round(r.left + r.width / 2 - r0.left), Math.round(r.top + r.height / 2 - r0.top)];
+  };
+  const gefahren = [];
+  const offen = [];
+  let unten = null;
+  route.querySelectorAll('.route-halt').forEach((halt) => {
+    if (halt.classList.contains('jetzt')) {
+      gefahren.push(mitte(halt.querySelector('.route-anker.oben')));
+      unten = mitte(halt.querySelector('.route-anker.unten'));
+      return;
+    }
+    (halt.dataset.teil === 'g' ? gefahren : offen).push(mitte(halt.querySelector('.route-punkt')));
+  });
+  if (offen.length) {
+    if (unten) offen.unshift(unten);
+    else if (gefahren.length) offen.unshift(gefahren[gefahren.length - 1]);
+  }
+  const svg = `<svg class="route-linie" width="${r0.width}" height="${r0.height}" viewBox="0 0 ${r0.width} ${r0.height}" aria-hidden="true">
+    <defs><filter id="route-zittern"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs>
+    <g filter="url(#route-zittern)">
+      ${gefahren.length > 1 ? `<path class="gefahren" d="${Route.kurve(gefahren)}"/>` : ''}
+      ${offen.length > 1 ? `<path class="offen" d="${Route.kurve(offen)}"/>` : ''}
+    </g></svg>`;
+  route.insertAdjacentHTML('afterbegin', svg);
+  if (springen) {
+    const karte = route.querySelector('.route-fahrkarte');
+    if (karte) karte.scrollIntoView({ block: 'center' });
+  }
+}
+
+// Breite geändert (Drehen): Linie neu zeichnen
+let routeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(routeTimer);
+  routeTimer = setTimeout(() => routeZeichnen(false), 150);
+});
 
 function wortStand(id) {
   const k = Speicher.daten.karten[id];

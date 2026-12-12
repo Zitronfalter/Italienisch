@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf 11: Lektionen als Reiseroute</title>
+<!-- Nutzt die echten Farben, Rahmen, Schrift und Skizzen der App (nur zum Anschauen, nicht in der App) -->
+<script>
+  // Hintergrund-Wahl nur für diese Seite (nichts wird gespeichert)
+  var Speicher = { daten: { einstellungen: { hintergrund: { art: 'pappe' } } } };
+</script>
+<script src="../../../hintergrund.js"></script>
+<link rel="stylesheet" href="../../../style.css">
+<style>
+  html, body { height: auto; overflow: auto; overscroll-behavior: auto; }
+  body { padding: 24px 16px 60px; }
+  .seite { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .erklaerung { flex: 1 1 320px; max-width: 460px; font-family: var(--serif); font-size: 17px; }
+  .erklaerung h1 { font-family: var(--hand); font-size: 40px; line-height: 1.05; margin: 0 0 10px; }
+  .erklaerung h2 { font-family: var(--hand); font-size: 26px; margin: 22px 0 6px; }
+  .erklaerung ul { padding-left: 20px; margin: 6px 0; }
+  .erklaerung li { margin-bottom: 6px; }
+  .grund-wahl { display: flex; gap: 10px; margin: 14px 0 4px; }
+  .grund-wahl .knopf-klein[aria-pressed="true"] { background: var(--akzent); color: var(--akzent-text); }
+
+  /* ---------- iPhone 393 × 852 ---------- */
+  .handy {
+    flex: none; width: 393px; height: 852px; border-radius: 46px; overflow: hidden;
+    border: 10px solid #1f1c18; position: relative;
+    background-color: var(--hintergrund); background-image: var(--struktur);
+    display: flex; flex-direction: column;
+  }
+  .handy-inhalt { flex: 1; overflow-y: auto; padding: 46px 18px 24px; scroll-behavior: smooth; }
+  .kopf-route { display: flex; align-items: baseline; justify-content: space-between; }
+  .kopf-route h2 { font-family: var(--hand); font-size: 36px; margin: 0; line-height: 1; }
+  .stufen { display: flex; gap: 6px; margin: 12px 0 4px; }
+  .stufe { font-family: var(--hand); font-size: 19px; padding: 2px 12px; border-radius: 3px; background: none;
+           border: 1.4px solid transparent; color: var(--text); }
+  .stufe[aria-pressed="true"] { background: var(--akzent); color: var(--akzent-text); border-color: var(--text); }
+  .stufe.spaeter { color: var(--text-leise); }
+  .unterzeile { font-family: var(--hand); font-size: 18px; color: var(--text-leise); margin: 2px 0 6px; }
+
+  /* ---------- Route ---------- */
+  .route { position: relative; }
+  .route svg.weg { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; pointer-events: none; }
+  .weg .gefahren { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-dasharray: 9 6; stroke-linecap: round; }
+  .weg .offen { fill: none; stroke: var(--text-leise); stroke-width: 1.4; stroke-dasharray: 2 6; stroke-linecap: round; opacity: .8; }
+
+  .halt { position: absolute; width: 170px; }
+  .halt.rechts { text-align: left; }
+  .halt.links { text-align: right; }
+  .halt-name { font-family: var(--serif); font-size: 17px; line-height: 1.15; font-weight: 600; }
+  .halt-nr { font-family: var(--hand); font-size: 16px; color: var(--text-leise); line-height: 1.1; }
+  .halt.offen .halt-name { font-weight: 400; color: var(--text-leise); }
+  .halt.etappe .halt-name { font-size: 20px; }
+
+  .punkt { position: absolute; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%);
+           border: 2px solid var(--text); background: var(--hintergrund); }
+  .punkt.fertig { background: var(--text); }
+  .punkt.offen { border: 1.4px dashed var(--text-leise); }
+
+  /* Stempel „fatto“ */
+  .stempel { position: absolute; width: 50px; height: 50px; transform: translate(-50%, -50%) rotate(-14deg);
+             color: var(--richtig); opacity: .85; pointer-events: none; }
+  .stempel svg { width: 100%; height: 100%; overflow: visible; }
+  .stempel text { font-family: var(--hand); fill: currentColor; }
+
+  /* kleine Skizze an jeder Etappe */
+  .halt-skizze { position: absolute; width: 104px; height: 67px; transform: translate(-50%, -50%); }
+  .halt-skizze.offen { opacity: .45; filter: grayscale(1); }
+
+  /* Rast (Wiederholung) */
+  .rast { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px;
+          font-family: var(--hand); font-size: 18px; color: var(--text-leise); white-space: nowrap; }
+  .rast svg { width: 30px; height: 26px; }
+  .rast.fertig { color: var(--text); }
+
+  /* Fahrkarte der aktuellen Lektion */
+  .route .fahrkarte { position: absolute; left: 4px; right: 4px; display: flex; transform: rotate(-1.2deg);
+               background: var(--flaeche); box-shadow: 2px 3px 0 rgba(0,0,0,.08); }
+  .fahrkarte::before { /* Klebestreifen */
+    content: ''; position: absolute; width: 62px; height: 18px; left: 40%; top: -9px; transform: rotate(-4deg);
+    background: rgba(240, 232, 205, .7); border-left: 1px dashed rgba(0,0,0,.1); border-right: 1px dashed rgba(0,0,0,.1); z-index: 2; }
+  .fahrkarte .karte-innen { flex: 1; padding: 12px 10px 12px 14px; display: flex; gap: 10px; min-width: 0; }
+  .fahrkarte .mini-skizze { flex: none; width: 66px; height: 43px; align-self: center; }
+  .fahrkarte .text { min-width: 0; }
+  .fahrkarte .oben { font-family: var(--hand); font-size: 16px; color: var(--text-leise); line-height: 1.1; }
+  .fahrkarte .titel { font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.12; margin: 2px 0 4px; }
+  .fahrkarte .schritt { font-family: var(--hand); font-size: 17px; line-height: 1.1; }
+  .fahrkarte .balken { height: 7px; margin-top: 5px; border: 1.2px solid var(--text); border-radius: 2px; overflow: hidden; }
+  .fahrkarte .balken i { display: block; height: 100%; background: var(--akzent); }
+  .abriss { flex: none; width: 56px; border-left: 2px dashed var(--text); background: var(--akzent); color: var(--akzent-text);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--hand); }
+  .abriss b { font-size: 34px; line-height: 1; font-weight: 600; }
+  .abriss span { font-size: 15px; }
+  .route .fahrkarte-weiter { position: absolute; left: 50%; transform: translateX(-50%); width: 62%; min-height: 50px;
+                      font-family: var(--hand); font-size: 24px; margin: 0; }
+
+  /* Leiste unten (nur Bild) */
+  .leiste-bild { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 22px;
+                 border-top: 1px solid var(--rand); background: var(--hintergrund); }
+  .leiste-bild span { font-family: var(--hand); font-size: 15px; text-align: center; color: var(--text-leise); }
+  .leiste-bild span.an { color: var(--text); font-weight: 600; }
+  .leiste-bild span.an::before { content: ''; display: block; width: 26px; height: 6px; margin: 0 auto 3px; border-radius: 3px;
+                                 background: var(--akzent); border: 1.2px solid var(--text); }
+  .leiste-bild span:not(.an)::before { content: ''; display: block; height: 9px; }
+</style>
+</head>
+<body>
+<div class="seite">
+  <div class="erklaerung">
+    <h1>Entwurf 11: Lektionen als Reiseroute</h1>
+    <p>Der Reiter „Lektionen“ als gezeichnete Strecke durch Italien, im heutigen Look mit Ocker, Caveat und den Skizzen. Als Beispiel stehst du bei Lektion 18.</p>
+    <div class="grund-wahl">
+      <button class="knopf-klein" data-grund="papier" aria-pressed="false">Papier</button>
+      <button class="knopf-klein" data-grund="pappe" aria-pressed="true">Pappe</button>
+    </div>
+    <h2>Was du siehst</h2>
+    <ul>
+      <li><b>Gefahren</b>: Tusche-Linie, jede fertige Lektion mit grünem Stempel „fatto“ und Datum.</li>
+      <li><b>Jetzt</b>: deine Fahrkarte mit Skizze, Schritt und Ocker-Abriss, darunter „Weiter“.</li>
+      <li><b>Noch offen</b>: Bleistift-Punkte, Namen leise, Skizzen grau.</li>
+      <li><b>Etappen</b>: Jede große Lektion (Al bar, Alla stazione …) ist ein Ort mit ihrer Skizze. Die kleinen Wort-Lektionen liegen als Halte dazwischen.</li>
+      <li><b>Rast</b>: Wiederholungen sind eine Bank am Weg.</li>
+      <li>Oben A1 · A2 · B1 · B2: jede Stufe ist ein Blatt. Beim Öffnen springt die Seite zu deiner Fahrkarte.</li>
+    </ul>
+    <h2>Fragen an dich</h2>
+    <ul>
+      <li>Gefällt dir die Strecke so, oder lieber gerader und ruhiger?</li>
+      <li>Skizzen an jeder Etappe, oder nur an der Fahrkarte?</li>
+      <li>Soll ein Halt beim Antippen die Lektion öffnen (wie heute die Liste)?</li>
+    </ul>
+  </div>
+
+  <div class="handy">
+    <div class="handy-inhalt" id="inhalt">
+      <div class="kopf-route"><h2>Il mio viaggio</h2></div>
+      <div class="stufen">
+        <button class="stufe" aria-pressed="true">A1</button>
+        <button class="stufe spaeter">A2</button>
+        <button class="stufe spaeter">B1</button>
+        <button class="stufe spaeter">B2</button>
+      </div>
+      <div class="unterzeile">A1 · 17 von 32 Lektionen geschafft</div>
+      <div class="route" id="route"></div>
+    </div>
+    <nav class="leiste-bild"><span>Heute</span><span>Üben</span><span class="an">Lektionen</span><span>Mein Stand</span><span>Einstellungen</span></nav>
+  </div>
+</div>
+
+<script src="../../../skizzen-zuordnung.js"></script>
+<script src="../../../skizzen.js"></script>
+<script>
+(function () {
+  // A1 wie in der App (Anzeige-Nummer, ID, Titel); r = Wiederholung
+  const A1 = [
+    [1,'l01','Ciao!'],[2,'l01a','I numeri'],[3,'l01b','Di dove sei?'],[4,'l01c','Buona giornata!'],
+    [5,'l02','Al bar'],[6,'l02a',"L'aperitivo"],[7,'l02b','La merenda'],[8,'l02c','Alla cassa'],
+    [9,'l03','La mia famiglia'],[10,'l03a','I parenti'],[11,'l03b','Com’è?'],[12,'l03c','Gli animali'],
+    [13,'l04','Tempo libero'],[14,'l04a','Che ore sono?'],[15,'l04b','Gli hobby'],[16,'l04c','Lo sport'],
+    ['r','r1','Wiederholung 1'],
+    [17,'l05','Alla stazione'],[18,'l05a','In metro o in motorino?'],[19,'l05b','Dov’è la banca?'],[20,'l05c','In treno'],
+    [21,'l06','Bruschetta'],[22,'l06a','Frutta e verdura'],[23,'l06b','Un etto di salame'],[24,'l06c','In cucina'],
+    [25,'l07','In albergo'],[26,'l07a','I mobili'],[27,'l07b','La casa nuova'],[28,'l07c','Un problema in albergo'],
+    [29,'l08','Una giornata di Giulia'],[30,'l08a','La mia giornata'],[31,'l08b','Cosa mi metto?'],[32,'l08c','Che lavoro fai?'],
+    ['r','r2','Wiederholung 2'],
+  ];
+  const JETZT = 'l05a';
+  const datum = (i) => { const d = new Date(2026, 10, 9 + Math.round(i * 1.9)); return d.getDate() + '.' + (d.getMonth() + 1) + '.'; };
+
+  const route = document.getElementById('route');
+  const B = route.clientWidth;         // Breite des Inhalts
+  const mitte = B / 2, ausschlag = B * 0.26; // Schlangenlinie
+  let y = 40, jetztIdx = A1.findIndex((x) => x[1] === JETZT);
+  const punkte = [];
+  let html = '';
+  let ticketY = 0;
+
+  A1.forEach(([nr, id, titel], i) => {
+    const ripasso = nr === 'r';
+    const etappe = !ripasso && /^l0\d$/.test(id);
+    const jetzt = id === JETZT;
+    const fertig = i < jetztIdx;
+    const zustand = fertig ? 'fertig' : jetzt ? 'jetzt' : 'offen';
+    if (etappe) y += 30;
+    const x = mitte + Math.sin(i * 0.9) * ausschlag;
+    punkte.push([x, y]);
+
+    if (jetzt) {
+      ticketY = y;
+      html += `<div class="fahrkarte karte" style="top:${y - 52}px">
+        <div class="karte-innen"><div class="mini-skizze" data-skizze="${id}"></div>
+          <div class="text"><div class="oben">Lektion ${nr} · jetzt</div><div class="titel">${titel}</div>
+          <div class="schritt">Schritt 6 von 14</div><div class="balken"><i style="width:40%"></i></div></div></div>
+        <div class="abriss"><b>${nr}</b><span>A1</span></div></div>
+        <button class="knopf-los fahrkarte-weiter" style="top:${y + 146}px">Weiter</button>`;
+      y += 290;
+      return;
+    }
+    if (ripasso) {
+      html += `<div class="rast ${zustand}" style="left:${x}px;top:${y}px">${bank()}<span>Rast · ${titel}</span></div>`;
+      y += 70;
+      return;
+    }
+    const rechts = x < mitte;           // Text auf die freie Seite
+    const textX = rechts ? x + 20 : x - 20 - 170;
+    html += `<span class="punkt ${zustand}" style="left:${x}px;top:${y}px"></span>`;
+    html += `<div class="halt ${rechts ? 'rechts' : 'links'} ${zustand}${etappe ? ' etappe' : ''}" style="left:${textX}px;top:${y - 18}px">
+      <div class="halt-name">${titel}</div><div class="halt-nr">Lektion ${nr}</div></div>`;
+    if (fertig) html += `<span class="stempel" style="left:${x + (rechts ? -30 : 30)}px;top:${y + 26}px">${stempel(datum(i))}</span>`;
+    if (etappe) {
+      const sx = rechts ? Math.min(x + 120, B - 52) : Math.max(x - 120, 52);
+      html += `<div class="halt-skizze ${zustand}" data-skizze="${id}" style="left:${sx}px;top:${y + 62}px"></div>`;
+      y += 64;
+    }
+    y += 74;
+  });
+
+  // Weg: weiche Kurve durch alle Punkte, bis zur Fahrkarte Tusche, danach Bleistift
+  const d = (ps) => ps.map((p, k) => {
+    if (k === 0) return `M${p[0]},${p[1]}`;
+    const q = ps[k - 1], my = (q[1] + p[1]) / 2;
+    return `C${q[0]},${my} ${p[0]},${my} ${p[0]},${p[1]}`;
+  }).join(' ');
+  const gefahren = punkte.slice(0, jetztIdx + 1);
+  const offen = punkte.slice(jetztIdx);
+  offen[0] = [offen[0][0], ticketY + 196];
+  const svgWeg = `<svg class="weg" height="${y}" viewBox="0 0 ${B} ${y}">
+    <defs><filter id="zittern"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs>
+    <g filter="url(#zittern)"><path class="gefahren" d="${d(gefahren)}"/><path class="offen" d="${d(offen)}"/></g></svg>`;
+  route.style.height = y + 'px';
+  route.innerHTML = svgWeg + html;
+
+  // Skizzen aus der App
+  route.querySelectorAll('[data-skizze]').forEach((el) => Skizzen.einhaengen(el, { id: el.dataset.skizze }, { sofort: true }));
+
+  // zur Fahrkarte springen
+  const inhalt = document.getElementById('inhalt');
+  inhalt.scrollTop = Math.max(0, route.offsetTop + ticketY - 330);
+
+  function stempel(text) {
+    return `<svg viewBox="0 0 50 50"><g fill="none" stroke="currentColor"><circle cx="25" cy="25" r="22" stroke-width="2"/>
+      <circle cx="25" cy="25" r="17.5" stroke-width="1"/></g>
+      <text x="25" y="25" text-anchor="middle" font-size="15" font-weight="600">fatto</text>
+      <text x="25" y="36" text-anchor="middle" font-size="10">${text}</text></svg>`;
+  }
+  function bank() {
+    return `<svg viewBox="0 0 30 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M3 12h24M4 8h22M5 12v10M25 12v10M3 17h24"/><path d="M6 8V4M24 8V4" stroke-width="1.2"/></svg>`;
+  }
+
+  // Papier / Pappe
+  document.querySelectorAll("button[data-grund]").forEach((k) => k.addEventListener('click', () => {
+    Speicher.daten.einstellungen.hintergrund.art = k.dataset.grund;
+    Hintergrund.anwenden();
+    document.querySelectorAll("button[data-grund]").forEach((x) => x.setAttribute('aria-pressed', String(x === k)));
+  }));
+  Hintergrund.anwenden();
+})();
+</script>
+</body>
+</html>

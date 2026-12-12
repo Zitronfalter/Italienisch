@@ -101,6 +101,12 @@ const Lektionen = (() => {
     return Boolean(gespeichert(l.id).erledigt);
   }
 
+  // Datum, an dem die Lektion fertig wurde (Text JJJJ-MM-TT), sonst ''
+  function erledigtAm(l) {
+    const e = gespeichert(l.id).erledigt;
+    return typeof e === 'string' ? e : '';
+  }
+
   // Setzt „erledigt“ bei allen Lektionen, deren Weg zu Ende ist; gibt die neu erledigten zurück.
   function aktualisieren() {
     const neu = alle().filter((l) => !istErledigt(l) && schrittNr(l) >= weg(l).length);
@@ -444,7 +450,7 @@ const Lektionen = (() => {
   }
 
   return {
-    alle, finde, anzeigeNr, teile, istErledigt, aktualisieren, aktuelle, beginnen,
+    alle, finde, anzeigeNr, teile, istErledigt, erledigtAm, aktualisieren, aktuelle, beginnen,
     brauchtWortCheck, woerterEinordnen, neueWoerter, naechsterTeil, hoerenSpeichern, uebergang,
     aufgabenFuer, sicherAufgaben, ueberspringen, ripassoSpeichern,
     weg, schrittNr, schrittErledigt, naechsterWegSchritt, schrittGemacht,

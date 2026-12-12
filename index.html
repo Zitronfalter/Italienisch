@@ -135,14 +135,14 @@
     <!-- Reiter „Lektionen“ -->
     <section class="screen" id="screen-lektionen" hidden>
       <header class="kopf">
-        <h1>Lektionen</h1>
+        <h1>Il mio viaggio</h1>
       </header>
-      <p class="karte-text klein">Die App nimmt die Lektionen unter „Heute“ von selbst der Reihe nach. Hier kannst du vorblättern oder Erledigtes wiederholen.</p>
-      <div class="lektionen-liste" id="lektionen-liste"></div>
-      <details class="lektionen-erledigt" id="lektionen-erledigt" hidden>
-        <summary id="lektionen-erledigt-titel">Erledigt – zum Wiederholen</summary>
-        <div class="lektionen-liste" id="lektionen-erledigt-liste"></div>
-      </details>
+      <!-- Reiseroute (route.js, gezeichnet von zeigeLektionen in app.js) -->
+      <div class="route-kopf">
+        <div class="route-stufen" id="route-stufen" role="group" aria-label="Stufe"></div>
+        <p class="route-stand" id="route-stand"></p>
+      </div>
+      <div class="route" id="route"></div>
     </section>
 
     <!-- Eine Lektion -->
@@ -901,6 +901,7 @@
   <script src="lektionen.js"></script>
   <script src="skizzen-zuordnung.js"></script>
   <script src="skizzen.js"></script>
+  <script src="route.js"></script>
   <script src="woerterliste.js"></script>
   <script src="wiederholung.js"></script>
   <script src="fehlertagebuch.js"></script>

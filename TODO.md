@@ -9,6 +9,7 @@
 
 ## 🟢 Jetzt ansehen (Neues zuerst)
 
+- [ ] **Reiseroute ansehen** (App zweimal öffnen, wenn sie online ist): Reiter „Lektionen“ zeigt jetzt „Il mio viaggio“ – deine Lektionen als Strecke, fertige mit Stempel „fatto“, deine Lektion 18 als Fahrkarte mit „Weiter“. Ein Halt antippen öffnet die Lektion, oben wechselst du die Stufe. Fragen: Gefällt dir das auf dem iPhone? Ist alles gut lesbar? Fehlt dir die alte Liste?
 - [ ] **Neue Sätze in Lektion 21–30 ansehen** (Bruschetta bis Tagesablauf, jeweils wenn du dort bist): je 5 Sätze zu jedem neuen Wort. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **„Formen zuordnen“ und Lücken ansehen:** Links steht jetzt klein die deutsche Bedeutung (z. B. „wollen“), und es kommen nur noch Wörter, die du schon kennst. Bei Lücken steht die Bedeutung in der Klammer: „(prendere = nehmen)“. Hilft das?
 - [ ] **Lücken als Kacheln ausprobieren:** Bei Kapiteln, die noch nicht sitzen, wählst du die Form jetzt aus Kacheln statt sie zu tippen. Später (ab Fach 2 im Grammatik-Kasten) wird wieder geschrieben. Passt der Wechsel so, oder lieber früher/später schreiben?

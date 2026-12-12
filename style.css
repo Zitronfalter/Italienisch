@@ -913,7 +913,7 @@ button {
   border: 1px solid;
   background: none;
 }
-.weg-balken > span {
+.weg-balken > span:not(.weg-skala) {
   display: block;
   height: 8px;
   margin: 2px 0 0 1px;
@@ -956,12 +956,6 @@ button.weg-schritt-knopf { cursor: pointer; }
 .weg-schritt.jetzt .weg-zeichen { color: var(--akzent-linie); }
 .weg-schritt.spaeter .weg-schritt-knopf { background: transparent; color: var(--text-leise); }
 
-.lektionen-erledigt summary {
-  padding: 8px 0;
-  color: var(--text-leise);
-  cursor: pointer;
-}
-.lektionen-erledigt[open] summary { margin-bottom: 8px; }
 
 .lektion-wortliste {
   margin: 0;
@@ -1499,3 +1493,91 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .ueben-klein .ueben-symbol svg { width: 24px; height: 24px; }
 .ueben-klein .karte-titel { margin: 0; font-size: 20px; line-height: 1.1; }
 .ueben-karte.ueben-klein { padding-left: 58px; }
+
+/* ---------- Reiter „Lektionen“: Reiseroute (route.js, Entwurf 11) ----------
+   Halte stehen untereinander (feste Höhen), waagerecht über --x (Prozent). Die Linie zeichnet
+   routeZeichnen() in app.js: Tusche bis zur Fahrkarte, danach Bleistift. */
+.route-kopf { margin-top: -8px; }
+.route-stufen { display: flex; gap: 6px; }
+.route-stufe {
+  font-family: var(--hand); font-size: 20px; line-height: 1.2; padding: 2px 12px;
+  background: none; border: 1.4px solid transparent; border-radius: 3px; color: var(--text-leise);
+}
+.route-stufe[aria-pressed="true"] { background: var(--akzent); color: var(--akzent-text); border-color: var(--text); }
+.route-stand { margin: 6px 0 0; font-family: var(--hand); font-size: 18px; color: var(--text-leise); }
+
+.route { position: relative; padding: 24px 0 40px; }
+.route-linie { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.route-linie .gefahren { fill: none; stroke: var(--text); stroke-width: 2.2; stroke-dasharray: 9 6; stroke-linecap: round; }
+.route-linie .offen { fill: none; stroke: var(--text-leise); stroke-width: 1.4; stroke-dasharray: 2 6; stroke-linecap: round; }
+
+.route-halt { position: relative; height: 74px; }
+.route-halt.etappe { height: 138px; margin-top: 30px; }
+.route-punkt {
+  position: absolute; left: var(--x); top: 18px; width: 14px; height: 14px; transform: translate(-50%, -50%);
+  border: 2px solid var(--text); border-radius: 50%; background: var(--hintergrund); z-index: 1;
+}
+.route-halt.fertig .route-punkt { background: var(--text); }
+.route-halt.offen .route-punkt { border: 1.4px dashed var(--text-leise); }
+.route-halt.rast .route-punkt { width: 30px; height: 26px; border: none; border-radius: 0; color: var(--text-leise); }
+.route-halt.rast.fertig .route-punkt { background: var(--hintergrund); color: var(--text); }
+.route-punkt svg { display: block; width: 100%; height: 100%; }
+
+.route-text {
+  position: absolute; top: 0; width: 170px; padding: 0; background: none; border: none;
+  color: var(--text); display: flex; flex-direction: column; cursor: pointer;
+}
+.route-halt.rechts .route-text { left: calc(var(--x) + 20px); text-align: left; align-items: flex-start; }
+.route-halt.links .route-text { right: calc(100% - var(--x) + 20px); text-align: right; align-items: flex-end; }
+.route-halt.rast .route-text { top: 6px; }
+.route-halt.rast.rechts .route-text { left: calc(var(--x) + 24px); }
+.route-halt.rast.links .route-text { right: calc(100% - var(--x) + 24px); }
+.route-name { font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.15; }
+.route-halt.etappe .route-name { font-size: 20px; }
+.route-halt.rast .route-name { font-family: var(--hand); font-size: 18px; font-weight: 500; color: var(--text-leise); }
+.route-halt.rast.fertig .route-name { color: var(--text); }
+.route-nr { font-family: var(--hand); font-size: 16px; line-height: 1.1; color: var(--text-leise); }
+.route-halt.offen .route-name { font-weight: 400; color: var(--text-leise); }
+
+.route-stempel {
+  position: absolute; top: 44px; width: 50px; height: 50px; color: var(--richtig); opacity: 0.85;
+  transform: translate(-50%, -50%) rotate(-14deg); pointer-events: none;
+}
+.route-halt.rechts .route-stempel { left: calc(var(--x) - 30px); }
+.route-halt.links .route-stempel { left: calc(var(--x) + 30px); }
+.route-stempel svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.route-stempel text { font-family: var(--hand); fill: currentColor; }
+
+.route .route-skizze {
+  left: auto; top: 98px; width: 104px; height: 67px; transform: translate(-50%, -50%);
+}
+.route-halt.rechts .route-skizze { left: clamp(52px, calc(var(--x) + 120px), calc(100% - 52px)); }
+.route-halt.links .route-skizze { left: clamp(52px, calc(var(--x) - 120px), calc(100% - 52px)); }
+.route-halt.offen .route-skizze { opacity: 0.45; filter: grayscale(1); }
+
+/* Fahrkarte der aktuellen Lektion */
+.route-halt.jetzt { height: auto; margin: 34px 0 40px; }
+.route-anker { display: block; width: 1px; height: 1px; margin: 0 auto; }
+.route-anker.oben { margin-bottom: -1px; }
+.route-fahrkarte.karte {
+  display: flex; width: calc(100% - 8px); margin: 0 4px; padding: 0; text-align: left;
+  color: var(--text); transform: rotate(-1.2deg); box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.08); cursor: pointer;
+}
+.route-fahrkarte::before {   /* Klebestreifen */
+  content: ''; position: absolute; width: 62px; height: 18px; left: 40%; top: -9px; transform: rotate(-4deg); z-index: 2;
+  background: rgba(240, 232, 205, 0.7); border-left: 1px dashed rgba(0, 0, 0, 0.1); border-right: 1px dashed rgba(0, 0, 0, 0.1);
+}
+.route-fahrkarte-innen { flex: 1; min-width: 0; display: flex; gap: 10px; padding: 14px 10px 12px 14px; }
+.route .route-mini { position: static; flex: none; width: 66px; height: 43px; align-self: center; transform: none; }
+.route-fahrkarte-text { min-width: 0; display: flex; flex-direction: column; }
+.route-oben { font-family: var(--hand); font-size: 16px; line-height: 1.1; color: var(--text-leise); }
+.route-titel { font-family: var(--serif); font-size: 19px; font-weight: 600; line-height: 1.12; margin: 2px 0 0; }
+.route-fahrkarte .weg-zeile { margin-top: 6px; }
+.route-fahrkarte .weg-text { font-size: 14px; margin-top: 4px; }
+.route-abriss {
+  flex: none; width: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-left: 2px dashed var(--text); background: var(--akzent); color: var(--akzent-text); font-family: var(--hand);
+}
+.route-abriss b { font-size: 32px; line-height: 1; font-weight: 600; }
+.route-abriss span { font-size: 15px; }
+.route .route-weiter { display: block; width: 62%; min-height: 52px; margin: 16px auto 0; font-family: var(--hand); font-size: 24px; }

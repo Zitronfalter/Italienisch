@@ -131,7 +131,7 @@ const KAPITEL = [
     kurz: 'essere: sono, sei, è, siamo, siete, sono – avere: ho, hai, ha, abbiamo, avete, hanno.',
     uebungen: [
       { art: 'luecke', de: 'Ich bin Deutsche.', satz: 'Io ___ tedesca. (essere)', loesung: 'sono' },
-      { art: 'luecke', de: 'Anna ist 32 Jahre alt.', satz: 'Anna ___ trentadue anni. (avere)', loesung: 'ha' },
+      { art: 'luecke', de: 'Anna ist 30 Jahre alt.', satz: 'Anna ___ trenta anni. (avere)', loesung: 'ha' },
       { art: 'kacheln', de: 'Sie haben eine Katze. (Mehrzahl)', it: 'Hanno un gatto', extra: ['sono', 'una'] },
       { art: 'luecke', de: 'Wir sind zu Hause.', satz: 'Noi ___ a casa. (essere)', loesung: 'siamo' },
       { art: 'luecke', de: 'Hast du eine Schwester?', satz: 'Tu ___ una sorella? (avere)', loesung: 'hai' },
@@ -233,7 +233,7 @@ const KAPITEL = [
       { art: 'kacheln', de: 'Ich verstehe nicht.', it: 'Non capisco', extra: ['capiamo', 'no'] },
       { art: 'luecke', de: 'Verstehst du Italienisch?', satz: "Tu ___ l'italiano? (capire)", loesung: 'capisci' },
       { art: 'luecke', de: 'Sie fahren um neun ab. (Mehrzahl)', satz: 'Loro ___ alle nove. (partire)', loesung: 'partono' },
-      { art: 'kacheln', de: 'Wir schreiben einen Brief.', it: 'Scriviamo una lettera', extra: ['scrivono', 'un'] },
+      { art: 'kacheln', de: 'Wir schreiben den Nachnamen.', it: 'Scriviamo il cognome', extra: ['scrivono', 'la'] },
       { art: 'luecke', de: 'Was trinkst du?', satz: 'Che cosa ___? (bere)', loesung: 'bevi' },
       { art: 'kacheln', de: 'Wir öffnen das Fenster.', it: 'Apriamo la finestra', extra: ['aprono', 'il'] },
       // seit 12.12.2026: mehr Übung (alle Personen, -isc- und noi/voi ohne -isc-)
@@ -275,7 +275,7 @@ const KAPITEL = [
       { art: 'kacheln', de: 'Wir gehen in die Bar.', it: 'Andiamo al bar', extra: ['alla', 'nel'] },
       { art: 'luecke', de: 'Gib die Pizza in den Ofen.', satz: 'Metti la pizza ___ forno. (in + il)', loesung: 'nel' },
       { art: 'luecke', de: 'Gib das Salz auf das Brot.', satz: 'Metti il sale ___ pane. (su + il)', loesung: 'sul' },
-      { art: 'luecke', de: 'die Farbe des Öls', satz: "il colore ___ olio (di + l')", loesung: "dell'" },
+      { art: 'luecke', de: 'die Fahrkarte für den Bus', satz: "il biglietto ___ autobus (di + l')", loesung: "dell'" },
       { art: 'luecke', de: 'Ich komme aus Deutschland.', satz: 'Vengo ___ Germania. (da + la)', loesung: 'dalla' },
       { art: 'luecke', de: 'Ich gehe zum Bahnhof.', satz: 'Vado ___ stazione. (a + la)', loesung: 'alla' },
       // seit 12.12.2026: mehr Übung
@@ -362,8 +362,8 @@ const KAPITEL = [
       { art: 'kacheln', de: 'Ich heiße Nicole.', it: 'Mi chiamo Nicole', extra: ['ti', 'chiama'] },
       { art: 'luecke', de: 'Wir heißen Rossi.', satz: 'Noi ___ chiamiamo Rossi.', loesung: 'ci' },
       { art: 'luecke', de: 'Wie heißt du?', satz: 'Come ti ___? (chiamarsi)', loesung: 'chiami' },
-      { art: 'kacheln', de: 'Er setzt sich.', it: 'Si siede', extra: ['mi', 'siedo'] },
-      { art: 'luecke', de: 'Wir ziehen uns an.', satz: '___ vestiamo.', loesung: 'ci' },
+      { art: 'kacheln', de: 'Sie wäscht sich.', it: 'Si lava', extra: ['mi', 'lavo'] },
+      { art: 'luecke', de: 'Wir wachen früh auf.', satz: '___ svegliamo presto.', loesung: 'ci' },
       { art: 'kacheln', de: 'Ich wasche mich.', it: 'Mi lavo', extra: ['si', 'lava'] },
       // seit 12.12.2026: mehr Übung
       { art: 'luecke', de: 'Du wachst spät auf.', satz: 'Tu ___ svegli tardi.', loesung: 'ti' },
@@ -681,7 +681,7 @@ const KAPITEL = [
       { art: 'luecke', de: 'Die Stadt, in der ich wohne, ist klein.', satz: 'La città in ___ abito è piccola.', loesung: 'cui' },
       { art: 'kacheln', de: 'Das ist die Nachricht, die ich gelesen habe.', it: 'Questa è la notizia che ho letto', extra: ['cui', 'chi'] },
       { art: 'luecke', de: 'Der Freund, mit dem ich reise, heißt Marco.', satz: "L'amico con ___ viaggio si chiama Marco.", loesung: 'cui' },
-      { art: 'kacheln', de: 'Die Leute, die Rad fahren, sind zufrieden.', it: 'Le persone che vanno in bicicletta sono contente', extra: ['cui', 'chi'] },
+      { art: 'kacheln', de: 'Die Mädchen, die Rad fahren, sind fröhlich.', it: 'Le ragazze che vanno in bicicletta sono allegre', extra: ['cui', 'chi'] },
       { art: 'luecke', de: 'Das Problem, über das wir sprechen, ist wichtig.', satz: 'Il problema di ___ parliamo è importante.', loesung: 'cui' },
     ],
   },

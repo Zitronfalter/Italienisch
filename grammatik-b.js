@@ -307,8 +307,8 @@ KAPITEL.push(
     uebungen: [
       { art: 'luecke', de: 'Ich denke, dass es wahr ist.', satz: 'Penso che ___ vero. (essere)', loesung: 'sia' },
       { art: 'luecke', de: 'Ich hoffe, dass du gut ankommst.', satz: 'Spero che tu ___ bene. (arrivare)', loesung: 'arrivi' },
-      { art: 'kacheln', de: 'Es scheint, dass sie recht hat.', it: 'Sembra che abbia ragione', extra: ['ha', 'è'] },
-      { art: 'luecke', de: 'Es ist wichtig, dass die Touristen zahlen.', satz: 'È importante che i turisti ___. (pagare)', loesung: 'paghino' },
+      { art: 'kacheln', de: 'Es scheint, dass sie Hunger hat.', it: 'Sembra che abbia fame', extra: ['ha', 'è'] },
+      { art: 'luecke', de: 'Es ist wichtig, dass alle zahlen.', satz: 'È importante che tutti ___. (pagare)', loesung: 'paghino' },
       { art: 'luecke', de: 'Ich glaube, dass Marco morgen kommt.', satz: 'Credo che Marco ___ domani. (venire)', loesung: 'venga' },
       { art: 'kacheln', de: 'Ich will, dass du bleibst.', it: 'Voglio che tu resti', extra: ['resta', 'restare'] },
       { art: 'luecke', de: 'Ich glaube nicht, dass sie (Mehrzahl) es verstehen.', satz: 'Non credo che lo ___. (capire)', loesung: 'capiscano' },
@@ -358,7 +358,7 @@ KAPITEL.push(
       { art: 'luecke', de: 'Das Museum wird um neun geöffnet.', satz: 'Il museo ___ aperto alle nove. (venire)', loesung: 'viene' },
       { art: 'kacheln', de: 'Die Straßen wurden geschlossen.', it: 'Le strade sono state chiuse', extra: ['chiusi', 'hanno'] },
       { art: 'luecke', de: 'Der Artikel wurde von vielen Leuten gelesen.', satz: "L'articolo è stato letto ___ molte persone.", loesung: 'da' },
-      { art: 'kacheln', de: 'Das Theater wird nächstes Jahr wieder eröffnet.', it: "Il teatro sarà riaperto l'anno prossimo", extra: ['è', 'riaperta'] },
+      { art: 'kacheln', de: 'Das Theater wird nächstes Jahr eröffnet.', it: "Il teatro sarà aperto l'anno prossimo", extra: ['è', 'aperta'] },
     ],
     zusatz: {
       tipp: [
@@ -442,7 +442,7 @@ KAPITEL.push(
     },
     kurz: 'du: Wörtchen hinten dran (dimmi, prendilo). Sie: congiuntivo, Wörtchen davor (mi dica, lo controlli).',
     uebungen: [
-      { art: 'luecke', de: 'Sag mir die Wahrheit!', satz: '___ la verità!', loesung: 'dimmi' },
+      { art: 'luecke', de: 'Sag mir den Nachnamen!', satz: '___ il cognome!', loesung: 'dimmi' },
       { art: 'luecke', de: 'Sagen Sie (mir), bitte!', satz: 'Mi ___, prego! (dire)', loesung: 'dica' },
       { art: 'kacheln', de: 'Gib mir den Kassenbon!', it: 'Dammi lo scontrino', extra: ['mi', 'dai'] },
       { art: 'luecke', de: 'Prüfen Sie es bitte!', satz: 'Lo ___, per favore! (controllare)', loesung: 'controlli' },
@@ -631,9 +631,9 @@ KAPITEL.push(
     kurz: 'Erzählzeit: parlò, partì, fu, ebbe, fece, disse – Mehrzahl parlarono, partirono, furono.',
     uebungen: [
       { art: 'luecke', de: 'Die Königin besuchte Neapel.', satz: 'La regina ___ Napoli. (visitare)', loesung: 'visitò' },
-      { art: 'luecke', de: 'Es war ein großer Erfolg.', satz: '___ un grande successo. (essere)', loesung: 'fu' },
+      { art: 'luecke', de: 'Es war ein großes Fest.', satz: '___ una grande festa. (essere)', loesung: 'fu' },
       { art: 'kacheln', de: 'Der Pizzabäcker machte eine neue Pizza.', it: 'Il pizzaiolo fece una pizza nuova', extra: ['fa', 'ha'] },
-      { art: 'luecke', de: 'Die Touristen reisten am nächsten Tag ab.', satz: 'I turisti ___ il giorno dopo. (partire)', loesung: 'partirono' },
+      { art: 'luecke', de: 'Die Jungen reisten am nächsten Tag ab.', satz: 'I ragazzi ___ il giorno dopo. (partire)', loesung: 'partirono' },
       { art: 'luecke', de: 'Der König sagte, dass die Pizza sehr gut war.', satz: 'Il re ___ che la pizza era buonissima. (dire)', loesung: 'disse' },
       { art: 'kacheln', de: 'Dante wurde in Florenz geboren.', it: 'Dante nacque a Firenze', extra: ['nato', 'è'] },
       { art: 'luecke', de: 'Sie (Mehrzahl) hatten viel Glück.', satz: '___ molta fortuna. (avere)', loesung: 'ebbero' },

@@ -16,7 +16,7 @@ const { ladeBekannt } = require('./saetze-pruefen');
 
 // Namen, die auch am Satzanfang als Name gelten
 const NAMEN = new Set(['marco', 'anna', 'paolo', 'giulia', 'sara', 'luca', 'chiara', 'davide', 'elena', 'francesca',
-  'giorgio', 'laura', 'matteo', 'maria', 'roma', 'milano', 'napoli', 'firenze', 'venezia', 'italia', 'germania']);
+  'giorgio', 'laura', 'matteo', 'maria', 'roma', 'milano', 'napoli', 'firenze', 'venezia', 'italia', 'germania', 'dante', 'sofia']);
 
 function ersteLektion(k, kid) {
   return [...k.LEKTIONEN].sort((a, b) => a.nr - b.nr)
@@ -44,16 +44,31 @@ function pruefeGrammatik(k, { kapitel = null, ab = 0, bekannt = new Set() } = {}
       ...((kap.tabelle && kap.tabelle.kopf) || [])];
     for (const t of zeigt) for (const st of k.Lesen.stuecke(t)) if (st.wort) imKapitel.add(klein(st.text));
     // Formen der schon gelernten Verben (Konjugation, alle Zeiten): ti svegli, vengo …
-    for (const [f, nr] of lektionVon) {
-      if (nr > bis || !/(are|ere|ire|rsi)$/.test(f)) continue;
+    // (Verben aus den Lektionen bis hier, aus schon-bekannt.js und den Grundwörtern)
+    const verben = [...[...lektionVon].filter(([, nr]) => nr <= bis).map(([f]) => f), ...bekannt,
+      ...Object.keys(k.GRUNDWOERTER)];
+    for (const f of new Set(verben)) {
+      if (!/(are|ere|ire|rsi)$/.test(f)) continue;
       const v = k.Konjugation.verb(f);
       if (!v || !v.zeiten) continue;
+      for (const x of [v.gerundio, v.partizip]) if (x) imKapitel.add(x);
       for (const z of v.zeiten) for (const [, form] of z.zeilen || []) {
-        for (const st of k.Lesen.stuecke(form)) if (st.wort) imKapitel.add(klein(st.text));
+        for (const st of k.Lesen.stuecke(form.replace(/\/[ae]\b/g, ''))) if (st.wort) imKapitel.add(klein(st.text));
       }
     }
-    const ok = (f) => Boolean(k.GRUNDWOERTER[f]) || bekannt.has(f) || imKapitel.has(f)
+    const grund = (f) => Boolean(k.GRUNDWOERTER[f]) || bekannt.has(f) || imKapitel.has(f)
       || (lektionVon.has(f) && lektionVon.get(f) <= bis);
+    // angehängte Pronomen: chiamarmi → chiamar(e), mandamelo → manda, dimmi → di
+    const ANGEHAENGT = /(mi|ti|ci|vi|si|lo|la|li|le|ne|gli|me|te|ce|ve|se)$/;
+    const ok = (f) => {
+      if (grund(f)) return true;
+      let r = f;
+      for (let i = 0; i < 2 && ANGEHAENGT.test(r) && r.length > 4; i++) {
+        r = r.replace(ANGEHAENGT, '');
+        if (grund(r) || grund(r + 'e') || grund(r.replace(/(.)\1$/, '$1'))) return true;
+      }
+      return false;
+    };
     const saetze = new Set();
     kap.uebungen.forEach((u, nr) => {
       if (nr < ab) return;
@@ -77,6 +92,8 @@ function pruefeGrammatik(k, { kapitel = null, ab = 0, bekannt = new Set() } = {}
         const amAnfang = anfang && !s.extra;
         anfang = false;
         if (ok(f)) continue;
+        // Extra-Kachel: absichtlich falsche Formen (cercarò) sind erlaubt – nur echte spätere Lektionswörter nicht
+        if (s.extra && !(lektionVon.has(f) && lektionVon.get(f) > bis)) continue;
         if (!s.extra && /^\p{Lu}/u.test(s.text) && (!amAnfang || NAMEN.has(f))) continue;   // Name
         if (k.Woerterbuch.kandidaten(f).find(ok)) continue;
         const spaeter = lektionVon.has(f) ? ` (kommt erst in Lektion nr ${lektionVon.get(f)}, Kapitel ab ${bis})` : '';

@@ -1816,3 +1816,166 @@ SAETZE.l05c = [
     { it: 'Il treno è pieno di viaggiatori.', de: 'Der Zug ist voller Reisender.', form: 'viaggiatori' },
   ] },
 ];
+
+// Lektion 21 „Bruschetta“ – erst die Zutaten, dann was man mit ihnen tut, zuletzt Rezept und Servieren
+SAETZE.l06 = [
+  // Päckchen 1
+  { wort: 'il pane', saetze: [
+    { it: 'Al bar compro il pane e il latte.', de: 'In der Bar kaufe ich das Brot und die Milch.', auch: ['Ich kaufe in der Bar das Brot und die Milch.'] },
+    { it: 'Il pane è buonissimo.', de: 'Das Brot ist sehr lecker.' },
+    { it: 'Mangi il pane con il prosciutto?', de: 'Isst du das Brot mit dem Schinken?', formen: { mangi: 'mangiare' } },
+    { it: 'La mattina mangio pane e marmellata.', de: 'Morgens esse ich Brot und Marmelade.' },
+    { it: 'Quanto costa il pane?', de: 'Wie viel kostet das Brot?' },
+  ] },
+  { wort: 'il pomodoro', saetze: [
+    { it: 'Il pomodoro è rosso.', de: 'Die Tomate ist rot.' },
+    { it: 'Compro due pomodori e il pane.', de: 'Ich kaufe zwei Tomaten und das Brot.', form: 'pomodori' },
+    { it: 'Mi piacciono i pomodori.', de: 'Ich mag Tomaten.', form: 'pomodori' },
+    { it: 'Il panino con il pomodoro costa tre euro.', de: 'Das Brötchen mit der Tomate kostet drei Euro.' },
+    { it: 'Hai un pomodoro per la pizza?', de: 'Hast du eine Tomate für die Pizza?' },
+  ] },
+  { wort: "l'olio", saetze: [
+    { it: 'Metto un po’ di olio sul pane.', de: 'Ich gebe ein bisschen Öl auf das Brot.' },
+    { it: 'L’olio italiano è buonissimo.', de: 'Das italienische Öl ist sehr gut.' },
+    { it: 'Pane, pomodoro e olio: ecco la merenda!', de: 'Brot, Tomate und Öl: Hier ist die Zwischenmahlzeit!' },
+    { it: 'Quanto costa l’olio?', de: 'Wie viel kostet das Öl?' },
+    { it: 'Non c’è più olio.', de: 'Es gibt kein Öl mehr.' },
+  ] },
+  { wort: 'il sale', saetze: [
+    { it: 'Sul tavolo ci sono il sale e l’olio.', de: 'Auf dem Tisch sind das Salz und das Öl.' },
+    { it: 'Dov’è il sale?', de: 'Wo ist das Salz?' },
+    { it: 'Metto il sale sui pomodori.', de: 'Ich gebe das Salz auf die Tomaten.' },
+    { it: 'Il prosciutto ha molto sale.', de: 'Der Schinken hat viel Salz.' },
+    { it: 'Un po’ di sale, per favore.', de: 'Ein bisschen Salz, bitte.' },
+  ] },
+  { wort: 'fresco', saetze: [
+    { it: 'Il pane è fresco, è di oggi.', de: 'Das Brot ist frisch, es ist von heute.' },
+    { it: 'Compro i pomodori freschi.', de: 'Ich kaufe die frischen Tomaten.', form: 'freschi' },
+    { it: 'Questo latte non è fresco.', de: 'Diese Milch ist nicht frisch.' },
+    { it: 'Un’acqua fresca, per favore.', de: 'Ein kühles Wasser, bitte.', form: 'fresca' },
+    { it: 'L’olio è fresco?', de: 'Ist das Öl frisch?' },
+  ] },
+  // Päckchen 2
+  { wort: "l'aglio", saetze: [
+    { it: 'Sul pane metto l’aglio e l’olio.', de: 'Auf das Brot gebe ich den Knoblauch und das Öl.', auch: ['Ich gebe den Knoblauch und das Öl auf das Brot.'] },
+    { it: 'Non mi piace l’aglio.', de: 'Mir gefällt der Knoblauch nicht.' },
+    { it: 'L’aglio è buono, ma forte.', de: 'Der Knoblauch ist gut, aber stark.' },
+    { it: 'Hai l’aglio? – Sì, ecco.', de: 'Hast du den Knoblauch? – Ja, hier.' },
+    { it: 'Compro l’aglio e i pomodori.', de: 'Ich kaufe den Knoblauch und die Tomaten.' },
+  ] },
+  { wort: 'il basilico', saetze: [
+    { it: 'Sulla pizza c’è il basilico.', de: 'Auf der Pizza gibt es Basilikum.' },
+    { it: 'Il basilico fresco è buonissimo.', de: 'Das frische Basilikum ist sehr lecker.' },
+    { it: 'Pomodoro, olio e basilico: perfetto!', de: 'Tomate, Öl und Basilikum: perfekt!' },
+    { it: 'Hai il basilico?', de: 'Hast du das Basilikum?' },
+    { it: 'Mia nonna compra sempre il basilico.', de: 'Meine Oma kauft immer das Basilikum.' },
+  ] },
+  { wort: 'la fetta', saetze: [
+    { it: 'Mangio una fetta di pane con l’olio.', de: 'Ich esse eine Scheibe Brot mit dem Öl.' },
+    { it: 'Una fetta di prosciutto, per favore.', de: 'Eine Scheibe Schinken, bitte.' },
+    { it: 'Quante fette di pane mangi?', de: 'Wie viele Scheiben Brot isst du?', form: 'fette', formen: { quante: 'quanto', mangi: 'mangiare' } },
+    { it: 'Prendo due fette di pomodoro.', de: 'Ich nehme zwei Scheiben Tomate.', form: 'fette' },
+    { it: 'La fetta è grande.', de: 'Die Scheibe ist groß.' },
+  ] },
+  { wort: 'il pezzo', saetze: [
+    { it: 'Mangio un pezzo di pizza.', de: 'Ich esse ein Stück Pizza.' },
+    { it: 'Vuoi un pezzo di pane?', de: 'Willst du ein Stück Brot?' },
+    { it: 'Un pezzo di cioccolato, per favore.', de: 'Ein Stück Schokolade, bitte.' },
+    { it: 'Il pezzo di formaggio è piccolo.', de: 'Das Stück Käse ist klein.' },
+    { it: 'Quanto costa un pezzo di pizza?', de: 'Wie viel kostet ein Stück Pizza?' },
+  ] },
+  { wort: 'tagliare', saetze: [
+    { it: 'Taglio il pane a fette.', de: 'Ich schneide das Brot in Scheiben.', form: 'taglio' },
+    { it: 'Tagli i pomodori, per favore?', de: 'Schneidest du die Tomaten, bitte?', form: 'tagli', formen: { tagli: 'tagliare' } },
+    { it: 'Mia madre taglia l’aglio.', de: 'Meine Mutter schneidet den Knoblauch.', form: 'taglia' },
+    { it: 'Tagliamo il basilico.', de: 'Wir schneiden das Basilikum.', form: 'tagliamo' },
+    { it: 'Devo tagliare un pezzo di pane.', de: 'Ich muss ein Stück Brot schneiden.' },
+  ] },
+  // Päckchen 3
+  { wort: 'la ciotola', saetze: [
+    { it: 'Metto i pomodori nella ciotola.', de: 'Ich gebe die Tomaten in die Schüssel.' },
+    { it: 'La ciotola è sul tavolo.', de: 'Die Schüssel ist auf dem Tisch.' },
+    { it: 'Hai una ciotola per l’insalata?', de: 'Hast du eine Schüssel für den Salat?' },
+    { it: 'Nella ciotola ci sono pane e pomodori.', de: 'In der Schüssel sind Brot und Tomaten.' },
+    { it: 'Il gatto mangia dalla ciotola.', de: 'Die Katze frisst aus der Schüssel.' },
+  ] },
+  { wort: 'mettere', saetze: [
+    { it: 'Metto il pane sul tavolo.', de: 'Ich lege das Brot auf den Tisch.', form: 'metto' },
+    { it: 'Dove metti il sale?', de: 'Wohin tust du das Salz?', form: 'metti' },
+    { it: 'Mettiamo l’olio nella ciotola.', de: 'Wir geben das Öl in die Schüssel.', form: 'mettiamo' },
+    { it: 'Lui mette il basilico sulla pizza.', de: 'Er legt das Basilikum auf die Pizza.', form: 'mette' },
+    { it: 'Metti l’aglio nella ciotola!', de: 'Gib den Knoblauch in die Schüssel!', form: 'metti' },
+  ] },
+  { wort: 'mescolare', saetze: [
+    { it: 'Mescolo i pomodori con l’olio.', de: 'Ich mische die Tomaten mit dem Öl.', form: 'mescolo' },
+    { it: 'Mescoli tu, per favore?', de: 'Rührst du um, bitte?', form: 'mescoli' },
+    { it: 'Mescoliamo tutto nella ciotola.', de: 'Wir mischen alles in der Schüssel.', form: 'mescoliamo' },
+    { it: 'Devi mescolare bene.', de: 'Du musst gut umrühren.' },
+    { it: 'Lei mescola il sale e il basilico.', de: 'Sie mischt das Salz und das Basilikum.', form: 'mescola' },
+  ] },
+  { wort: 'aggiungere', saetze: [
+    { it: 'Aggiungo un po’ di sale.', de: 'Ich füge ein bisschen Salz hinzu.', form: 'aggiungo' },
+    { it: 'Aggiungi l’olio, per favore.', de: 'Füg das Öl hinzu, bitte.', form: 'aggiungi' },
+    { it: 'Poi aggiungiamo il basilico.', de: 'Dann fügen wir das Basilikum hinzu.', form: 'aggiungiamo' },
+    { it: 'Aggiungo l’aglio ai pomodori.', de: 'Ich gebe den Knoblauch zu den Tomaten.', form: 'aggiungo' },
+    { it: 'Devo aggiungere il sale?', de: 'Muss ich das Salz hinzufügen?' },
+  ] },
+  // Päckchen 4
+  { wort: 'il forno', saetze: [
+    { it: 'Metto il pane nel forno.', de: 'Ich gebe das Brot in den Ofen.' },
+    { it: 'Il pane è nel forno.', de: 'Das Brot ist im Ofen.' },
+    { it: 'La pizza è nel forno da dieci minuti.', de: 'Die Pizza ist seit zehn Minuten im Ofen.' },
+    { it: 'Hai un forno a casa?', de: 'Hast du einen Ofen zu Hause?' },
+    { it: 'Il forno è grande.', de: 'Der Ofen ist groß.' },
+  ] },
+  { wort: 'scaldare', saetze: [
+    { it: 'Scaldo il latte per il cappuccino.', de: 'Ich erhitze die Milch für den Cappuccino.', form: 'scaldo' },
+    { it: 'Scaldi il pane nel forno?', de: 'Wärmst du das Brot im Ofen auf?', form: 'scaldi' },
+    { it: 'Scaldiamo la pizza.', de: 'Wir wärmen die Pizza auf.', form: 'scaldiamo' },
+    { it: 'Devo scaldare il forno.', de: 'Ich muss den Ofen vorheizen.' },
+    { it: 'Mia madre scalda l’olio.', de: 'Meine Mutter erhitzt das Öl.', form: 'scalda' },
+  ] },
+  { wort: 'caldo', saetze: [
+    { it: 'Il pane è ancora caldo.', de: 'Das Brot ist noch warm.' },
+    { it: 'Il caffè è molto caldo.', de: 'Der Kaffee ist sehr heiß.' },
+    { it: 'Oggi fa molto caldo.', de: 'Heute ist es sehr warm.' },
+    { it: 'Vuoi un tè caldo?', de: 'Willst du einen heißen Tee?' },
+    { it: 'La pizza calda è buonissima.', de: 'Die warme Pizza ist sehr lecker.', form: 'calda' },
+  ] },
+  { wort: 'subito', saetze: [
+    { it: 'Il treno parte subito.', de: 'Der Zug fährt sofort ab.' },
+    { it: 'Arrivo subito!', de: 'Ich komme sofort!' },
+    { it: 'Mangiamo subito la pizza.', de: 'Wir essen die Pizza sofort.', auch: ['Wir essen sofort die Pizza.'] },
+    { it: 'Il caffè arriva subito.', de: 'Der Kaffee kommt sofort.' },
+    { it: 'Scaldo subito il forno.', de: 'Ich erhitze sofort den Ofen.', auch: ['Ich erhitze den Ofen sofort.'] },
+  ] },
+  // Päckchen 5
+  { wort: 'la persona', saetze: [
+    { it: 'Al tavolo ci sono quattro persone.', de: 'Am Tisch sind vier Personen.', form: 'persone' },
+    { it: 'Per quante persone?', de: 'Für wie viele Personen?', form: 'persone', formen: { quante: 'quanto' } },
+    { it: 'Il pane è per sei persone.', de: 'Das Brot ist für sechs Personen.', form: 'persone' },
+    { it: 'Anna è una persona simpatica.', de: 'Anna ist eine nette Person.' },
+    { it: 'Una pizza per due persone, per favore.', de: 'Eine Pizza für zwei Personen, bitte.', form: 'persone' },
+  ] },
+  { wort: 'servire', saetze: [
+    { it: 'Servo la pizza calda.', de: 'Ich serviere die Pizza warm.', form: 'servo' },
+    { it: 'Il cameriere serve il caffè.', de: 'Der Kellner serviert den Kaffee.', form: 'serve' },
+    { it: 'Serviamo il pane con l’olio.', de: 'Wir servieren das Brot mit dem Öl.', form: 'serviamo' },
+    { it: 'Quando servi la pizza?', de: 'Wann servierst du die Pizza?', form: 'servi' },
+    { it: 'Al bar servono anche il gelato.', de: 'In der Bar servieren sie auch Eis.', form: 'servono' },
+  ] },
+  { wort: 'la ricetta', saetze: [
+    { it: 'Questa è la ricetta di mia nonna.', de: 'Das ist das Rezept meiner Oma.' },
+    { it: 'La ricetta è facile.', de: 'Das Rezept ist einfach.' },
+    { it: 'Hai la ricetta della pizza?', de: 'Hast du das Rezept für die Pizza?' },
+    { it: 'Leggo la ricetta e poi cucino.', de: 'Ich lese das Rezept und dann koche ich.' },
+    { it: 'Per la ricetta servono pane e pomodori.', de: 'Für das Rezept braucht man Brot und Tomaten.' },
+  ] },
+  { wort: 'gli ingredienti', saetze: [
+    { it: 'Gli ingredienti sono pane, pomodori, aglio e olio.', de: 'Die Zutaten sind Brot, Tomaten, Knoblauch und Öl.' },
+    { it: 'Hai tutti gli ingredienti?', de: 'Hast du alle Zutaten?' },
+    { it: 'Compro gli ingredienti al mercato.', de: 'Ich kaufe die Zutaten auf dem Markt.' },
+    { it: 'Gli ingredienti della ricetta sono freschi.', de: 'Die Zutaten des Rezepts sind frisch.' },
+    { it: 'Metti gli ingredienti nella ciotola.', de: 'Gib die Zutaten in die Schüssel.' },
+  ] },
+];

@@ -62,3 +62,11 @@ test('jedes Kapitel hat mindestens 8 Übungen', () => {
   const zuWenig = k.KAPITEL.filter((x) => x.uebungen.length < 8).map((x) => `${x.id}: ${x.uebungen.length}`);
   assert.deepStrictEqual([...zuWenig], []);
 });
+
+test('feste Grammatik-Übungen: jedes Wort an seiner Stelle im Lernweg bekannt (grammatik-pruefen.js)', async () => {
+  const { pruefeGrammatik } = require('../grammatik-pruefen');
+  const { ladeBekannt } = require('../saetze-pruefen');
+  const k = laden(undefined, '', { woerterbuch: true });
+  await k.Woerterbuch.laden();
+  assert.deepStrictEqual(pruefeGrammatik(k, { bekannt: ladeBekannt(k) }), []);
+});

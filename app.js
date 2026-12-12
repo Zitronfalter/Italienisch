@@ -6,7 +6,7 @@ const REITER_VON = {
   start: 'heute',
   lektionen: 'lektionen', lektion: 'lektionen',
   ueben: 'ueben', kasten: 'ueben', texte: 'ueben', grammatik: 'ueben', kapitel: 'ueben', woerterbuch: 'ueben', nachschlagen: 'ueben',
-  fortschritt: 'stand', woerter: 'stand',
+  fortschritt: 'stand', woerter: 'stand', tagebuch: 'stand',
   einstellungen: 'einst', daten: 'einst',
 };
 
@@ -1177,6 +1177,10 @@ function pruefenSatz(weissNicht) {
 
   Vokabeln.ergebnisZaehlen(gut);
   Wiederholung.fehlerMerken(a, gut);
+  Fehlertagebuch.antwort({ art: 'wort', id: a.id }, gut, {
+    getippt: antwort, weissNicht,
+    richtig: luecke ? a.satz.form : ['de', 'kennen'].includes(a.modus) ? a.satz.de : a.satz.it,
+  });
   // „Wörter üben“ einer erledigten Lektion: zählt für den Abschluss-Text
   if (abfrage.ohneWertung && !abfrage.gewertet.has(a.id)) {
     abfrage.gewertet.add(a.id);
@@ -1231,6 +1235,7 @@ function pruefenDeutsch(weissNicht) {
   const gelegt = [...el('runde-ablage').querySelectorAll('.kachel')].map((k) => k.textContent);
   if (!weissNicht && !gelegt.length) return;
   const gewusst = !weissNicht && Vokabeln.pruefeDeutsch(gelegt, w);
+  Fehlertagebuch.antwort({ art: 'wort', id: w.id }, gewusst, { getippt: gelegt, richtig: Vokabeln.deutschZiel(w.de), weissNicht });
 
   if (!abfrage.gewertet.has(w.id)) {
     abfrage.gewertet.add(w.id);
@@ -1446,6 +1451,8 @@ function pruefen(weissNicht = false) {
     return;
   }
   const gewusst = ergebnis.stufe !== 'falsch';
+  Fehlertagebuch.antwort({ art: 'wort', id: w.id }, gewusst,
+    { getippt: text, richtig: w.it, weissNicht, verwechslung: Boolean(ergebnis.anders) });
 
   // Nur der erste Versuch zählt für den Karteikasten.
   if (!abfrage.gewertet.has(w.id)) {
@@ -1529,6 +1536,7 @@ function beendeRunde() {
   clearTimeout(abfrage.autoZeit);
   const zuEnde = abfrage.pos >= abfrage.schritte.length;
   if (zuEnde) stelleVergessen('runde');   // „Beenden“ mittendrin: Stelle bleibt
+  if (abfrage.zurueck === 'tagebuch') { zeigeTagebuch(); return; }
   if (abfrage.zurueck === 'kasten') {
     const n = abfrage.gewertet.size;
     zeigeKasten(n ? `Gerade geübt: ${n} ${n === 1 ? 'Wort' : 'Wörter'}, ${abfrage.aufAnhieb} davon auf Anhieb gewusst.` : '');
@@ -2232,13 +2240,14 @@ function oeffneKapitel(k, zurueckZu) {
   el('kapitel-zusatz-hinweis').hidden = !zusatz;
   el('knopf-zusatz').hidden = !zusatz;
   el('knopf-formen-kapitel').hidden = !Formen.hat(k.id);
-  el('knopf-kapitel-zurueck').textContent = { lesen: 'Zurück zum Text', lektion: 'Zurück zur Lektion', nachschlagen: 'Zurück zum Nachschlagen' }[zurueckZu] || 'Zurück';
+  el('knopf-kapitel-zurueck').textContent = { lesen: 'Zurück zum Text', lektion: 'Zurück zur Lektion', nachschlagen: 'Zurück zum Nachschlagen', tagebuch: 'Zurück zum Fehlertagebuch' }[zurueckZu] || 'Zurück';
   zeige('kapitel');
 }
 
 el('knopf-kapitel-zurueck').addEventListener('click', () => {
   if (gram.zurueckZu === 'lesen') zeige('lesen');
   else if (gram.zurueckZu === 'nachschlagen') oeffneNachschlagen();
+  else if (gram.zurueckZu === 'tagebuch') zeigeTagebuch();
   else if (gram.zurueckZu === 'lektion') zurueckZurLektion();
   else zeigeKapitelliste();
 });
@@ -2379,8 +2388,10 @@ function uebungPruefen(wahlKnopf) {
   const u = gramUebungen()[gram.liste[gram.nr]];
   let ergebnis;
   let loesungText;
+  let getippt;
   if (u.art === 'wahl') {
     if (!wahlKnopf) return;
+    getippt = wahlKnopf.textContent;
     ergebnis = Grammatik.pruefeWahl(wahlKnopf.textContent, u);
     loesungText = u.satz.replace('___', u.optionen[0]);
     el('wahl-antworten').querySelectorAll('.antwort').forEach((b) => {
@@ -2391,12 +2402,14 @@ function uebungPruefen(wahlKnopf) {
   } else if (u.art === 'luecke') {
     const text = el('luecke-eingabe').value.trim();
     if (!text) { el('luecke-eingabe').focus(); return; }
+    getippt = text;
     ergebnis = Grammatik.pruefeLuecke(text, u);
     loesungText = u.satz.replace(/\s*\([^)]*\)\s*$/, '').replace('___', u.loesung);
     el('luecke-eingabe').readOnly = true;
   } else {
     const woerter = [...el('kachel-ablage').querySelectorAll('.kachel')].map((k) => k.textContent);
     if (!woerter.length) return;
+    getippt = woerter;
     ergebnis = Grammatik.pruefeKacheln(woerter, u);
     loesungText = u.it;
     el('kachel-ablage').classList.add('fertig');
@@ -2408,6 +2421,10 @@ function uebungPruefen(wahlKnopf) {
     if (!gram.zusatz) Grammatik.uebungGeloest(gram.kapitel.id, gram.liste[gram.nr]);
   }
   if (!gram.zusatz) Vokabeln.ergebnisZaehlen(gut);
+  if (!gram.zusatz) {
+    Fehlertagebuch.antwort({ art: 'kapitel', id: gram.kapitel.id }, gut,
+      { getippt, richtig: u.art === 'wahl' ? u.optionen[0] : u.art === 'luecke' ? u.loesung : u.it });
+  }
   if (!gram.zusatz && u.art !== 'wahl') {
     Wiederholung.fehlerMerken({ art: 'grammatik', kapitel: gram.kapitel.id, nr: gram.liste[gram.nr] }, gut);
   }
@@ -2863,7 +2880,107 @@ function balken(liste, name, zahl, max) {
   liste.appendChild(zeile);
 }
 
+// ---------- Fehlertagebuch ----------
+
+// Wörter unter den Stolpersteinen, die schon geschrieben werden (nicht mehr beim Kennenlernen)
+function tagebuchWoerter() {
+  return Fehlertagebuch.stolpersteine()
+    .filter((s) => s.art === 'wort' && ['uebt', 'sitzt'].includes(Woerterliste.stand(s.id)))
+    .slice(0, 20).map((s) => s.id);
+}
+
+// Eine Zeile: Wort (italienisch – deutsch) oder Grammatik-Kapitel
+function tagebuchZeile(s, mitStand) {
+  const li = document.createElement('li');
+  const name = document.createElement('span');
+  name.className = 'tb-name';
+  if (s.art === 'wort') {
+    const w = Vokabeln.wort(s.id);
+    const it = document.createElement('strong');
+    it.lang = 'it';
+    it.textContent = w.it;
+    name.append(it, ` – ${w.de}`);
+  } else {
+    name.textContent = Grammatik.kapitel(s.id).titel;
+  }
+  li.append(name);
+  if (mitStand) {
+    const info = document.createElement('span');
+    info.className = 'tb-info';
+    info.textContent = `an ${s.tage} Tagen falsch`
+      + (s.serie ? ` · ${s.serie} von ${Fehlertagebuch.GESCHAFFT_NACH} Tagen richtig` : '');
+    li.append(info);
+  }
+  if (mitStand && s.art === 'kapitel') {
+    const k = document.createElement('button');
+    k.type = 'button';
+    k.className = 'knopf-klein';
+    k.textContent = 'Üben';
+    k.addEventListener('click', () => oeffneKapitel(Grammatik.kapitel(s.id), 'tagebuch'));
+    li.append(k);
+  }
+  return li;
+}
+
+function zeigeTagebuch() {
+  const steine = Fehlertagebuch.stolpersteine().slice(0, 10);
+  const arten = Fehlertagebuch.arten().slice(0, 4);
+  const geschafft = Fehlertagebuch.geschafft();
+
+  el('tb-leer').hidden = Boolean(steine.length || arten.length || geschafft.length);
+  el('tb-steine-karte').hidden = !steine.length;
+  const liste = el('tb-steine');
+  liste.innerHTML = '';
+  steine.forEach((s) => liste.append(tagebuchZeile(s, true)));
+  const woerter = tagebuchWoerter();
+  el('knopf-tb-woerter').hidden = !woerter.length;
+  el('knopf-tb-woerter').textContent = woerter.length === 1 ? 'Dieses Wort üben' : `Diese ${woerter.length} Wörter üben`;
+  el('tb-junge').hidden = !steine.some((s) => s.art === 'wort' && !woerter.includes(s.id));
+
+  el('tb-arten-karte').hidden = !arten.length;
+  const box = el('tb-arten');
+  box.innerHTML = '';
+  for (const a of arten) {
+    const d = document.createElement('div');
+    d.className = 'tb-art';
+    const kopf = document.createElement('p');
+    kopf.className = 'tb-art-name';
+    kopf.textContent = `${a.name} · ${a.anzahl}×`;
+    const tipp = document.createElement('p');
+    tipp.className = 'karte-text klein';
+    tipp.textContent = a.tipp;
+    d.append(kopf, tipp);
+    if (a.beispiele[0]) {
+      const b = document.createElement('p');
+      b.className = 'karte-text klein tb-beispiel';
+      b.innerHTML = 'Zum Beispiel: <s lang="it"></s> → <strong lang="it"></strong>';
+      b.querySelector('s').textContent = a.beispiele[0].getippt;
+      b.querySelector('strong').textContent = a.beispiele[0].richtig;
+      d.append(b);
+    }
+    if (a.kapitel && Grammatik.kapitel(a.kapitel)) {
+      const k = document.createElement('button');
+      k.type = 'button';
+      k.className = 'knopf-klein';
+      k.textContent = 'Regel ansehen';
+      k.addEventListener('click', () => oeffneKapitel(Grammatik.kapitel(a.kapitel), 'tagebuch'));
+      d.append(k);
+    }
+    box.append(d);
+  }
+
+  el('tb-geschafft-karte').hidden = !geschafft.length;
+  const fertig = el('tb-geschafft');
+  fertig.innerHTML = '';
+  geschafft.forEach((s) => fertig.append(tagebuchZeile(s, false)));
+  zeige('tagebuch');
+}
+
 function zeigeFortschritt() {
+  const stolper = Fehlertagebuch.stolpersteine().length;
+  el('fs-tagebuch-text').textContent = stolper
+    ? `${stolper} ${stolper === 1 ? 'Stolperstein' : 'Stolpersteine'} – hier siehst du, was immer wieder schiefgeht.`
+    : 'Hier siehst du, welche Fehler immer wieder vorkommen.';
   const karten = Object.values(Speicher.daten.karten);
   const sicher = Vokabeln.anzahlSicher();
   el('fs-sicher').textContent = sicher;
@@ -3225,9 +3342,11 @@ function hoerPruefen() {
   let gut;
   let hinweis = '';
   let falscheStellen = [];
+  let getippt;
   if (a.art === 'diktat') {
     const text = el('diktat-eingabe').value.trim();
     if (!text) { el('diktat-eingabe').focus(); return; }
+    getippt = text;
     const r = Uebungen.pruefeDiktat(text, a.satz.it);
     gut = r.stufe !== 'falsch';
     hinweis = r.hinweis || '';
@@ -3237,6 +3356,7 @@ function hoerPruefen() {
   } else {
     const woerter = [...el('hoer-ablage').querySelectorAll('.kachel')].map((k) => k.textContent);
     if (!woerter.length) return;
+    getippt = woerter;
     gut = Uebungen.pruefeKacheln(woerter, a.satz.it);
     el('hoer-ablage').classList.add('fertig');
   }
@@ -3245,6 +3365,7 @@ function hoerPruefen() {
     Uebungen.satzGeloest(a.satz);
   }
   Wiederholung.fehlerMerken({ art: 'hoeren', satz: a.satz }, gut);
+  Fehlertagebuch.antwort(null, gut, { getippt, richtig: a.satz.it });
   Vokabeln.ergebnisZaehlen(gut);
   hoer.geprueft = true;
 
@@ -3377,7 +3498,10 @@ function zeigeAufgabe() {
     aufg.paar = { gewaehlt: null, fehler: 0 };
     paareFuellen(el('aufgabe-paare-links'), el('aufgabe-paare-rechts'),
       a.paare.map((p) => ({ id: p.id, it: p.links, de: p.rechts })),
-      (b) => paarWahl(aufg.paar, b, '#aufgabe-paare', () => aufgabeErgebnis(a, aufg.paar.fehler === 0, '')));
+      (b) => paarWahl(aufg.paar, b, '#aufgabe-paare', () => {
+        Fehlertagebuch.antwort(tagebuchSache(a), aufg.paar.fehler === 0);
+        aufgabeErgebnis(a, aufg.paar.fehler === 0, '');
+      }));
     el('aufgabe-paare').hidden = false;
   } else if (a.art === 'deutsch') {
     const w = Vokabeln.wort(a.id);
@@ -3421,11 +3545,14 @@ function aufgabePruefen() {
   const gelegt = [...el('aufgabe-ablage').querySelectorAll('.kachel')].map((k) => k.textContent);
   let gut;
   let loesung;
+  let getippt = gelegt;
+  let richtig;
   if (a.art === 'deutsch') {
     if (!gelegt.length) return;
     const w = Vokabeln.wort(a.id);
     gut = Vokabeln.pruefeDeutsch(gelegt, w);
     loesung = Vokabeln.deutschZiel(w.de).join(' ');
+    richtig = loesung;
   } else if (a.art === 'grammatik') {
     const u = a.uebung || Grammatik.kapitel(a.kapitel).uebungen[a.nr];
     if (u.art === 'luecke') {
@@ -3433,18 +3560,30 @@ function aufgabePruefen() {
       if (!text) { el('aufgabe-eingabe').focus(); return; }
       gut = Grammatik.pruefeLuecke(text, u).stufe !== 'falsch';
       loesung = u.satz.replace(/\s*\([^)]*\)\s*$/, '').replace('___', u.loesung);
+      getippt = text;
+      richtig = u.loesung;
       el('aufgabe-eingabe').readOnly = true;
     } else {
       if (!gelegt.length) return;
       gut = Grammatik.pruefeKacheln(gelegt, u).stufe !== 'falsch';
       loesung = u.it;
+      richtig = u.it;
     }
   } else {
     if (!gelegt.length) return;
     gut = Uebungen.pruefeKacheln(gelegt, a.satz.it);
     loesung = a.satz.it;                                    // nur die Antwort, die Aufgabe steht oben
+    richtig = loesung;
   }
+  if (!aufg.geprueft) Fehlertagebuch.antwort(tagebuchSache(a), gut, { getippt, richtig });
   aufgabeErgebnis(a, gut, loesung);
+}
+
+// Wozu gehört eine Aufgabe im Fehlertagebuch? Wort, Grammatik-Kapitel oder nichts (Hören)
+function tagebuchSache(a) {
+  if (a.art === 'deutsch') return { art: 'wort', id: a.id };
+  if (a.art === 'grammatik' || a.art === 'formen') return { art: 'kapitel', id: a.kapitel };
+  return null;
 }
 
 // Ergebnis einer Aufgabe zählen und anzeigen (auch für Paar-Tafeln, art 'formen')
@@ -3752,6 +3891,11 @@ el('begleiter-start').addEventListener('click', () => {
 
 // ---------- Knöpfe ----------
 
+el('knopf-tagebuch').addEventListener('click', () => zeigeTagebuch());
+el('knopf-tb-woerter').addEventListener('click', () => {
+  const ids = tagebuchWoerter();
+  if (ids.length) starteRunde({ ids, wertung: true, zurueck: 'tagebuch' });
+});
 el('knopf-woerter').addEventListener('click', () => { woerterAnsicht.verdeckt = false; woerterAnsicht.filter = 'alle'; zeigeWoerter(); });
 el('leiste').querySelectorAll('[data-reiter]').forEach((knopf) => {
   knopf.addEventListener('click', () => oeffneReiter(knopf.dataset.reiter));

@@ -586,6 +586,12 @@
       </div>
 
       <div class="karte">
+        <p class="karte-titel">Fehlertagebuch</p>
+        <p class="karte-text" id="fs-tagebuch-text"></p>
+        <button class="knopf-klein knopf-klein-voll fs-test-knopf" id="knopf-tagebuch" type="button">Fehlertagebuch ansehen</button>
+      </div>
+
+      <div class="karte">
         <p class="karte-titel">Grammatik wiederholen</p>
         <div class="faecher" id="fs-gram-faecher"></div>
         <p class="karte-text klein" id="fs-gram-text">Geübte Kapitel kommen wie Vokabeln immer wieder – mit neuen Aufgaben. Fach 5 = sitzt lange.</p>
@@ -607,6 +613,39 @@
         <p class="zahl-mittel" id="fs-niveau">–</p>
         <p class="karte-text" id="fs-niveau-text">Noch kein Test gemacht.</p>
         <button class="knopf-klein fs-test-knopf" id="knopf-test" type="button">Niveau-Test machen (ca. 10 Min.)</button>
+      </div>
+    </section>
+
+    <!-- Fehlertagebuch (unter „Mein Stand“): Stolpersteine, Fehler-Arten, was jetzt sitzt -->
+    <section class="screen" id="screen-tagebuch" hidden>
+      <header class="kopf">
+        <h1>Fehlertagebuch</h1>
+      </header>
+      <p class="karte-text" id="tb-leer" hidden>Noch nichts, das immer wieder schiefgeht. Fehler, die nur einmal passieren, sind normal – die stehen hier nicht.</p>
+
+      <div class="karte" id="tb-steine-karte">
+        <p class="karte-titel">Deine Stolpersteine</p>
+        <p class="karte-text klein">Das ist dir an mehreren Tagen schwergefallen.</p>
+        <ul class="tb-liste" id="tb-steine"></ul>
+        <button class="knopf-haupt" id="knopf-tb-woerter" type="button">Diese Wörter üben</button>
+        <p class="karte-text klein" id="tb-junge" hidden>Wörter, die du gerade kennenlernst, kommen in der Lektion von selbst wieder.</p>
+      </div>
+
+      <div class="karte" id="tb-arten-karte">
+        <p class="karte-titel">Welche Fehler oft vorkommen</p>
+        <p class="karte-text klein">In den letzten 30 Tagen.</p>
+        <div id="tb-arten"></div>
+      </div>
+
+      <div class="karte" id="tb-geschafft-karte">
+        <p class="karte-titel">Sitzt jetzt</p>
+        <ul class="tb-liste" id="tb-geschafft"></ul>
+      </div>
+
+      <p class="karte-text klein">Ein Stolperstein ist geschafft, wenn du ihn an 3 Tagen hintereinander richtig hast.</p>
+
+      <div class="knopf-gruppe">
+        <button class="knopf-zurueck" data-zurueck="stand" type="button">Zurück zu Mein Stand</button>
       </div>
     </section>
 
@@ -863,6 +902,7 @@
   <script src="skizzen.js"></script>
   <script src="woerterliste.js"></script>
   <script src="wiederholung.js"></script>
+  <script src="fehlertagebuch.js"></script>
   <script src="formen.js"></script>
   <script src="app.js"></script>
 </body>

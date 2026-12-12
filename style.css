@@ -1307,6 +1307,17 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .kasten-fach-zahl { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 .kasten-fach-faellig { text-align: right; font-size: 14px; color: var(--text-leise); }
 
+/* ---------- Fehlertagebuch (unter „Mein Stand“) ---------- */
+.tb-liste { list-style: none; margin: 8px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tb-liste li { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.tb-name { flex: 1 1 60%; }
+.tb-info { order: 2; flex-basis: 100%; font-size: 14px; color: var(--text-leise); }
+.tb-art { padding: 10px 0; border-top: 1px dashed var(--rand); }
+.tb-art:first-child { border-top: none; padding-top: 4px; }
+.tb-art-name { margin: 0 0 4px; font-weight: 600; }
+.tb-art p.karte-text { margin: 0 0 6px; }
+.tb-beispiel s { color: var(--text-leise); }
+
 /* ---------- Handschrift Caveat (Look „Reiseskizze“) ----------
    Nur Überschriften, Beschriftungen, Knöpfe und Leisten. Caveat wirkt kleiner, daher größer gesetzt.
    Italienische Sätze, Erklärungen, Eingaben, Kacheln und Antworten bleiben in normaler Schrift. */

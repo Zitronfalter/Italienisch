@@ -3,7 +3,7 @@
 //
 // WICHTIG: Bei jeder Änderung an den Dateien die Versionsnummer erhöhen.
 // Dann lädt das iPhone beim nächsten Start die neuen Dateien.
-const VERSION = 'v134';
+const VERSION = 'v135';
 const CACHE = 'italienisch-' + VERSION;
 
 const DATEIEN = [
@@ -66,9 +66,13 @@ const DATEIEN = [
 ];
 
 // Beim Installieren: alle Dateien in den Speicher legen.
+// cache: 'reload' = immer frisch vom Server holen, nie aus dem Browser-Zwischenspeicher
+// (GitHub Pages erlaubt dem Browser 10 Minuten alte Kopien – sonst landen alte Dateien in der neuen Version).
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(DATEIEN)).then(() => self.skipWaiting())
+    caches.open(CACHE)
+      .then((cache) => cache.addAll(DATEIEN.map((d) => new Request(d, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
 });
 

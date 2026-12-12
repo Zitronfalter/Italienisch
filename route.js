@@ -70,5 +70,21 @@ const Route = (() => {
     }).join(' ');
   }
 
-  return { STUFEN, stufen, stufeJetzt, kurzDatum, halte, geschafft, kurve };
+  // Schritte EINER Lektion als Halte (Lektionsseite): wie halte(), aber aus Lektionen.weg(l).
+  //   etappe: Beginn eines Päckchens (Neue Wörter) · ziel: Abschluss (Fahne)
+  function schritte(l) {
+    const w = Lektionen.weg(l);
+    const jetzt = Lektionen.istErledigt(l) ? w.length : Math.min(Lektionen.schrittNr(l), w.length);
+    return w.map((s, i) => ({
+      s,
+      i,
+      zustand: i < jetzt ? 'fertig' : i === jetzt ? 'jetzt' : 'offen',
+      gefahren: i < jetzt,
+      etappe: s.art === 'woerter' && i > 0,
+      ziel: s.art === 'abschluss',
+      x: lage(i),
+    }));
+  }
+
+  return { STUFEN, stufen, stufeJetzt, kurzDatum, halte, geschafft, schritte, kurve };
 })();

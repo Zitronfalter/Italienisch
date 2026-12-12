@@ -70,6 +70,22 @@ test('Kurve: ein Startpunkt und je eine Kurve pro weiterem Punkt', () => {
   assert.strictEqual((d.match(/C/g) || []).length, 2);
 });
 
+test('Schritte einer Lektion: gemacht, jetzt, später; Ziel am Ende', () => {
+  const k = laden();
+  const l = k.Lektionen.finde('l05a');
+  const w = k.Lektionen.weg(l);
+  const leer = k.Route.schritte(l);
+  assert.strictEqual(leer.length, w.length);
+  assert.strictEqual(leer[0].zustand, 'jetzt');
+  assert.ok(leer.slice(1).every((x) => x.zustand === 'offen' && !x.gefahren));
+  assert.ok(leer[leer.length - 1].ziel);
+  assert.ok(leer.filter((x) => x.etappe).every((x) => x.s.art === 'woerter' && x.i > 0));
+  k.Speicher.daten.fortschritt.lektionen = { l05a: { schritt: 3 } };
+  gleich(k.Route.schritte(l).slice(0, 5).map((x) => x.zustand), ['fertig', 'fertig', 'fertig', 'jetzt', 'offen']);
+  k.Speicher.daten.fortschritt.lektionen = { l05a: { schritt: w.length, erledigt: '2026-12-01' } };
+  assert.ok(k.Route.schritte(l).every((x) => x.zustand === 'fertig'));
+});
+
 test('Echte Lektionen: jede Stufe hat Halte, Etappen haben eine Skizze', () => {
   const k = laden();
   for (const s of k.Route.stufen()) {

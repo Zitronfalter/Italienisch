@@ -443,11 +443,11 @@ function zeigeLektionen() {
   route.innerHTML = '';
   for (const h of Route.halte(routeStufe)) route.appendChild(routeHalt(h));
   // erst zeichnen, wenn die Seite sichtbar ist (zeige() läuft gleich danach)
-  requestAnimationFrame(() => routeZeichnen(true));
+  requestAnimationFrame(() => routeZeichnen(route, true));
 }
 
-function routeZeichnen(springen) {
-  const route = el('route');
+// Linie einer Route (Lektionen-Übersicht oder Schritte einer Lektion) aus den gemessenen Punkten
+function routeZeichnen(route, springen) {
   if (!route || !route.offsetParent) return;
   route.querySelector('svg.route-linie')?.remove();
   const r0 = route.getBoundingClientRect();
@@ -477,9 +477,11 @@ function routeZeichnen(springen) {
       ${offen.length > 1 ? `<path class="offen" d="${Route.kurve(offen)}"/>` : ''}
     </g></svg>`;
   route.insertAdjacentHTML('afterbegin', svg);
-  if (springen) {
-    const karte = route.querySelector('.route-fahrkarte');
-    if (karte) karte.scrollIntoView({ block: 'center' });
+  const karte = route.querySelector('.route-fahrkarte');
+  if (springen === true && karte) karte.scrollIntoView({ block: 'center' });
+  // Lektionsseite: nur springen, wenn die Fahrkarte sonst unter dem Bildschirmrand läge
+  if (springen === 'wenn-noetig' && karte && karte.getBoundingClientRect().bottom > window.innerHeight - 90) {
+    karte.scrollIntoView({ block: 'center' });
   }
 }
 
@@ -487,13 +489,82 @@ function routeZeichnen(springen) {
 let routeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(routeTimer);
-  routeTimer = setTimeout(() => routeZeichnen(false), 150);
+  routeTimer = setTimeout(() => document.querySelectorAll('.route').forEach((r) => routeZeichnen(r, false)), 150);
 });
 
 function wortStand(id) {
   const k = Speicher.daten.karten[id];
   if (!k) return 'neu';
   return Vokabeln.istJung(k) ? 'am Kennenlernen' : 'gelernt';
+}
+
+const ROUTE_HAKEN = `<svg viewBox="0 0 50 50" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="25" cy="25" r="20" stroke-width="2"/><path d="M15 26l7 7 13-15" stroke-width="3"/></g></svg>`;
+const ROUTE_FAHNE = `<svg viewBox="0 0 30 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M6 32V3"/><path d="M6 4c6-3 10 3 18 0v13c-8 3-12-3-18 0" fill="var(--akzent)"/></svg>`;
+
+function wegHalt(l, h, anzahl) {
+  const halt = document.createElement('div');
+  halt.className = `route-halt ${h.zustand}` + (h.etappe ? ' etappe' : '') + (h.ziel ? ' ziel' : '')
+    + (h.x < 50 ? ' rechts' : ' links');
+  halt.style.setProperty('--x', h.x + '%');
+  halt.dataset.teil = h.gefahren ? 'g' : 'o';
+
+  if (h.zustand === 'jetzt') {
+    halt.innerHTML = `
+      <span class="route-anker oben"></span>
+      <button type="button" class="karte route-fahrkarte">
+        <span class="route-fahrkarte-innen">
+          <span class="route-fahrkarte-text">
+            <span class="route-oben"></span>
+            <span class="route-titel"></span>
+          </span>
+        </span>
+        <span class="route-abriss"><b></b><span></span></span>
+      </button>
+      <button type="button" class="knopf-los route-weiter">Los geht’s</button>
+      <span class="route-anker unten"></span>`;
+    halt.querySelector('.route-oben').textContent = `Schritt ${h.i + 1} von ${anzahl} · jetzt`;
+    halt.querySelector('.route-titel').textContent = h.s.name;
+    halt.querySelector('.route-abriss b').textContent = h.i + 1;
+    halt.querySelector('.route-abriss span').textContent = 'von ' + anzahl;
+    halt.querySelector('.route-fahrkarte').addEventListener('click', () => starteWegSchritt(l, h.i));
+    halt.querySelector('.route-weiter').addEventListener('click', () => starteWegSchritt(l, h.i));
+    return halt;
+  }
+
+  halt.innerHTML = `
+    <span class="route-punkt">${h.ziel ? ROUTE_FAHNE : ''}</span>
+    <button type="button" class="route-text"><span class="route-name"></span><span class="route-nr"></span></button>`;
+  halt.querySelector('.route-name').textContent = h.s.name;
+  halt.querySelector('.route-nr').textContent = h.zustand === 'fertig' ? `Schritt ${h.i + 1} · nochmal` : `Schritt ${h.i + 1}`;
+  const knopf = halt.querySelector('.route-text');
+  if (h.zustand === 'fertig') knopf.addEventListener('click', () => starteWegSchritt(l, h.i));
+  else knopf.disabled = true;
+  if (h.zustand === 'fertig') {
+    const s = document.createElement('span');
+    s.className = 'route-stempel route-haken';
+    s.innerHTML = ROUTE_HAKEN;
+    halt.appendChild(s);
+  }
+  return halt;
+}
+
+function zeigeLektionsWeg(l) {
+  const box = el('lektion-teile');
+  Skizzen.vergessen(box);
+  box.innerHTML = '';
+  const bild = document.createElement('figure');
+  bild.className = 'skizze-heute route-start';
+  bild.innerHTML = '<div class="skizze-flaeche lektion-skizze route-start-bild" aria-hidden="true"></div>';
+  box.appendChild(bild);
+  if (!Skizzen.einhaengen(bild.querySelector('.route-start-bild'), l, { sofort: true })) bild.remove();
+  const route = document.createElement('div');
+  route.className = 'route route-weg';
+  const halte = Route.schritte(l);
+  for (const h of halte) route.appendChild(wegHalt(l, h, halte.length));
+  box.appendChild(route);
+  requestAnimationFrame(() => routeZeichnen(route, 'wenn-noetig'));
 }
 
 function oeffneLektion(l) {
@@ -503,32 +574,10 @@ function oeffneLektion(l) {
   el('lektion-situation').textContent = l.situation;
   el('begleiter-lektion').hidden = !geschafftZeigen(el('begleiter-lektion'));
 
-  // Der Weg: ✓ gemacht, ● jetzt, ○ später. Gemachte und der aktuelle Schritt lassen sich antippen.
+  // Der Weg als kleine Route (Route.schritte): gemacht = Tusche + Haken (antippen = nochmal),
+  // jetzt = Fahrkarte mit „Los geht's“, später = Bleistift. Oben die Skizze der Lektion.
   if (!Lektionen.istErledigt(l)) Lektionen.naechsterWegSchritt(l);   // fertige Schritte überspringen
-  const w = Lektionen.weg(l);
-  const jetzt = Lektionen.istErledigt(l) ? w.length : Lektionen.schrittNr(l);
-  const liste = el('lektion-teile');
-  liste.innerHTML = '';
-  const ol = document.createElement('ol');
-  ol.className = 'weg-liste';
-  w.forEach((s, i) => {
-    const li = document.createElement('li');
-    const stand = i < jetzt ? 'gemacht' : i === jetzt ? 'jetzt' : 'spaeter';
-    li.className = 'weg-schritt ' + stand;
-    const inhalt = document.createElement(stand === 'spaeter' ? 'span' : 'button');
-    inhalt.className = 'weg-schritt-knopf';
-    inhalt.innerHTML = '<span class="weg-zeichen" aria-hidden="true"></span><span class="weg-name"></span>';
-    inhalt.querySelector('.weg-zeichen').textContent = { gemacht: '✓', jetzt: '●', spaeter: '○' }[stand];
-    inhalt.querySelector('.weg-name').textContent = s.name;
-    if (stand !== 'spaeter') {
-      inhalt.type = 'button';
-      inhalt.setAttribute('aria-label', `${s.name} – ${stand === 'gemacht' ? 'gemacht, nochmal' : 'jetzt dran'}`);
-      inhalt.addEventListener('click', () => starteWegSchritt(l, i));
-    }
-    li.appendChild(inhalt);
-    ol.appendChild(li);
-  });
-  liste.appendChild(ol);
+  zeigeLektionsWeg(l);
   zeigeLektionGrammatik(l);
 
   if (l.art === 'ripasso') {

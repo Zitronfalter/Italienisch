@@ -315,7 +315,8 @@ const Erzeuger = (() => {
   // piace oder piacciono? / mi, ti, gli … – mit Nomen, die man mögen kann (Essen, Hobbys, Tiere …)
   const PIACERE_THEMEN = ['Getränke', 'Kleine Speisen', 'Essen', 'Hobbys', 'Sport', 'Obst und Gemüse', 'Haustiere',
     'Freizeit', 'Restaurant', 'Kunst und Kultur'];
-  const WEM = [['mi', 'mir'], ['ti', 'dir'], ['gli', 'ihm'], ['le', 'ihr'], ['ci', 'uns'], ['vi', 'euch']];
+  // nur mi, ti, gli, le – wie in Regel und Tabelle des Kapitels piacere
+  const WEM = [['mi', 'mir'], ['ti', 'dir'], ['gli', 'ihm'], ['le', 'ihr']];
 
   function piacereAufgabe() {
     const passt = (x) => PIACERE_THEMEN.includes(x.w.thema);

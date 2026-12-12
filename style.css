@@ -776,6 +776,14 @@ button {
   overflow-wrap: anywhere;
 }
 .paar.gewaehlt { border-color: var(--akzent-linie); }
+/* Formen zuordnen: deutsche Bedeutung klein unter dem linken Kärtchen */
+.paar-hilfe {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--text-leise);
+}
+.paar.passt .paar-hilfe { color: inherit; }
 .paar.passt {
   border-color: var(--richtig);
   background: var(--richtig);

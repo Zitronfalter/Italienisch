@@ -27,6 +27,15 @@ const Formen = (() => {
     return Erzeuger.VERBEN.filter((v) => !UNREGELMAESSIG.includes(v) && filter(v));
   }
 
+  // Deutsche Hilfe unter dem linken Kärtchen (seit 12.12.2026, Nicoles Wunsch): Bedeutung aus dem
+  // Wortschatz, nur der erste Teil ohne Klammern („können (möglich sein); dürfen“ → „können“)
+  const DE_EXTRA = { lavarsi: 'sich waschen', chiamarsi: 'heißen', fermarsi: 'anhalten', 'i libri': 'die Bücher', 'le olive': 'die Oliven' };
+  function deutsch(it) {
+    if (DE_EXTRA[it]) return DE_EXTRA[it];
+    const w = WORTSCHATZ.find((x) => x.it === it);
+    return w ? w.de.split(';')[0].replace(/\s*\(.*?\)/g, '').trim() : '';
+  }
+
   // Paare „Person + Verb“ → Form, z. B. „noi + dormire“ → „dormiamo“
   // zeit: id aus Konjugation (presente, passato, …); hilfsverb: nur Verben mit diesem Hilfsverb
   function verbPaare(verben, zeit, hilfsverb) {
@@ -38,7 +47,7 @@ const Formen = (() => {
       if (!z) continue;
       for (const [person, form] of z.zeilen) {
         if (!form) continue;
-        liste.push({ links: `${person.replace(' / ', '/')} + ${inf}`, rechts: form, gruppe: inf });
+        liste.push({ links: `${person.replace(' / ', '/')} + ${inf}`, rechts: form, gruppe: inf, hilfe: deutsch(inf) });
       }
     }
     return liste;
@@ -51,7 +60,9 @@ const Formen = (() => {
   };
   const POSS_NOMEN = [['il', 'libro', 0], ['la', 'casa', 1], ['i', 'libri', 2], ['le', 'scarpe', 3], ['il', 'telefono', 0], ['la', 'borsa', 1]];
 
-  const WEM = { 'a me': 'mi', 'a te': 'ti', 'a lui': 'gli', 'a lei': 'le', 'a noi': 'ci', 'a voi': 'vi' };
+  // nur die Pronomen aus dem Kapitel piacere (mi, ti, gli, le) – ci/vi lernt Nicole dort noch nicht
+  const WEM = { 'a me': 'mi', 'a te': 'ti', 'a lui': 'gli', 'a lei': 'le' };
+  const WEM_DE = { 'a me': 'mir', 'a te': 'dir', 'a lui': 'ihm', 'a lei': 'ihr' };
   const PIACERE_DING = [['il caffè', 'piace'], ['la pizza', 'piace'], ['il mare', 'piace'], ['i libri', 'piacciono'], ['le olive', 'piacciono'], ['gli spaghetti', 'piacciono']];
 
   const DIREKT_OBJEKT = [['il pane', 'lo'], ['il vino', 'lo'], ['la pizza', 'la'], ['la torta', 'la'], ['i biscotti', 'li'], ['i pomodori', 'li'], ['le mele', 'le'], ['le patate', 'le'], ['un po’ di pane', 'ne'], ['tre mele', 'ne']];
@@ -99,7 +110,7 @@ const Formen = (() => {
       POSS_NOMEN.map(([art, nomen, i]) => ({ links: `${person} + ${art} ${nomen}`, rechts: `${art} ${formen[i]}` }))),
 
     piacere: () => Object.entries(WEM).flatMap(([wem, kurz]) =>
-      PIACERE_DING.map(([ding, form]) => ({ links: `${wem} + ${ding}`, rechts: `${kurz} ${form}` }))),
+      PIACERE_DING.map(([ding, form]) => ({ links: `${wem} + ${ding}`, rechts: `${kurz} ${form}`, hilfe: `${WEM_DE[wem]} + ${deutsch(ding)}` }))),
 
     'pronomi-diretti': () => DIREKT_VERB.flatMap((verb) =>
       DIREKT_OBJEKT.map(([ding, pron]) => ({ links: `${verb} + ${ding}`, rechts: pron }))),
@@ -108,19 +119,19 @@ const Formen = (() => {
       INDIREKT_EMPF.map(([wem, pron]) => ({ links: `${verb} + ${wem}`, rechts: pron }))),
 
     'si-impersonale': () => SI_VERB.flatMap((verb) =>
-      SI_DING.map(([ding, spalte]) => ({ links: `${verb} + ${ding}`, rechts: `si ${lui(verb, spalte)}`, gruppe: verb }))),
+      SI_DING.map(([ding, spalte]) => ({ links: `${verb} + ${ding}`, rechts: `si ${lui(verb, spalte)}`, gruppe: verb, hilfe: deutsch(verb) }))),
 
     'pronomi-combinati': () => Object.entries(KOMB_WEM).flatMap(([wem, vorn]) =>
       KOMB_WAS.map((was) => ({ links: `${wem} + ${was}`, rechts: vorn + was }))),
 
     'imperativo-pronomi': () => IMP_VERB.flatMap((inf) => {
       const tu = Konjugation.verb(inf).zeiten.find((z) => z.id === 'imperativo').zeilen[0][1];
-      return IMP_PRON.map((pron) => ({ links: `${tu}! + ${pron}`, rechts: tu + pron + '!', gruppe: inf }));
+      return IMP_PRON.map((pron) => ({ links: `${tu}! + ${pron}`, rechts: tu + pron + '!', gruppe: inf, hilfe: deutsch(inf) }));
     }),
 
     gerundio: () => Erzeuger.VERBEN.map((inf) => Konjugation.verb(inf))
       .filter((v) => v && v.sicher && v.gerundio)
-      .map((v) => ({ links: v.inf, rechts: v.gerundio })),
+      .map((v) => ({ links: v.inf, rechts: v.gerundio, hilfe: deutsch(v.inf) })),
 
     'verben-are': () => verbPaare(regelmaessig(ARE), 'presente'),
     'verben-ere-ire': () => verbPaare(regelmaessig(ERE_IRE), 'presente'),
@@ -171,7 +182,7 @@ const Formen = (() => {
     return liste.filter((p) => genommen.has(p.gruppe));
   }
 
-  // n Paare, links und rechts jeweils ohne Doppelte; [{ id, links, rechts }]
+  // n Paare, links und rechts jeweils ohne Doppelte; [{ id, links, rechts, hilfe? }]
   function paare(kapitelId, n = PAARE) {
     const liste = [];
     const links = new Set();
@@ -180,7 +191,7 @@ const Formen = (() => {
       if (links.has(p.links) || rechts.has(p.rechts)) continue;
       links.add(p.links);
       rechts.add(p.rechts);
-      liste.push({ id: String(liste.length), links: p.links, rechts: p.rechts });
+      liste.push({ id: String(liste.length), links: p.links, rechts: p.rechts, ...(p.hilfe ? { hilfe: p.hilfe } : {}) });
       if (liste.length === n) break;
     }
     return liste;

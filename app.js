@@ -2553,7 +2553,7 @@ function zeigeFormen() {
   el('formen-rueck').hidden = true;
   el('knopf-formen').hidden = true;
   paareFuellen(el('formen-links'), el('formen-rechts'),
-    r.paare.map((p) => ({ id: p.id, it: p.links, de: p.rechts })), formenTippen);
+    r.paare.map((p) => ({ id: p.id, it: p.links, de: p.rechts, hilfe: p.hilfe })), formenTippen);
 }
 
 // Grammatik-Paare: erst eine Seite wählen, dann das passende auf der anderen.
@@ -3301,13 +3301,20 @@ function zeigeHoerAufgabe() {
 }
 
 // Wortpaare (Runde und Hören): links Italienisch, rechts Deutsch, beide Seiten gemischt.
-// paare: [{ id, it, de }]; tippen(knopf) wird beim Antippen aufgerufen
+// paare: [{ id, it, de, hilfe? }]; tippen(knopf) wird beim Antippen aufgerufen
+// hilfe: kleine deutsche Zeile unter dem linken Kärtchen (Formen zuordnen)
 function paareFuellen(links, rechts, paare, tippen) {
-  const knopf = (text, id, seite) => {
+  const knopf = (text, id, seite, hilfe) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'paar';
     b.textContent = text;
+    if (hilfe) {
+      const k = document.createElement('small');
+      k.className = 'paar-hilfe';
+      k.textContent = hilfe;
+      b.appendChild(k);
+    }
     b.dataset.id = id;
     b.dataset.seite = seite;
     b.addEventListener('click', () => tippen(b));
@@ -3315,7 +3322,7 @@ function paareFuellen(links, rechts, paare, tippen) {
   };
   links.innerHTML = '';
   rechts.innerHTML = '';
-  mischen(paare).forEach((p) => links.appendChild(knopf(p.it, p.id, 'it')));
+  mischen(paare).forEach((p) => links.appendChild(knopf(p.it, p.id, 'it', p.hilfe)));
   mischen(paare).forEach((p) => rechts.appendChild(knopf(p.de, p.id, 'de')));
 }
 
@@ -3517,7 +3524,7 @@ function zeigeAufgabe() {
     el('knopf-aufgabe').hidden = true;
     aufg.paar = { gewaehlt: null, fehler: 0 };
     paareFuellen(el('aufgabe-paare-links'), el('aufgabe-paare-rechts'),
-      a.paare.map((p) => ({ id: p.id, it: p.links, de: p.rechts })),
+      a.paare.map((p) => ({ id: p.id, it: p.links, de: p.rechts, hilfe: p.hilfe })),
       (b) => paarWahl(aufg.paar, b, '#aufgabe-paare', () => {
         Fehlertagebuch.antwort(tagebuchSache(a), aufg.paar.fehler === 0);
         aufgabeErgebnis(a, aufg.paar.fehler === 0, '');

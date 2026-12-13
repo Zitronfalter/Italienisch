@@ -1039,7 +1039,7 @@ button.weg-schritt-knopf { cursor: pointer; }
   bottom: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 6px calc(env(safe-area-inset-right) + 4px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 4px);
   background: var(--flaeche);
   border-top: 1px solid var(--rand);

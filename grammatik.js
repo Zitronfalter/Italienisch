@@ -411,6 +411,15 @@ const KAPITEL = [
       { art: 'kacheln', de: 'Was hast du gemacht?', it: 'Che cosa hai fatto?', extra: ['ha', 'fare'] },
       { art: 'luecke', de: 'Ihr habt viel gearbeitet.', satz: 'Avete ___ molto. (lavorare)', loesung: 'lavorato' },
       { art: 'kacheln', de: 'Sie haben einen Film gesehen. (Mehrzahl)', it: 'Hanno visto un film', extra: ['sono', 'vedere'] },
+      // 13.12.2026: 8 → 16
+      { art: 'luecke', de: 'Anna hat ein Buch geschrieben.', satz: 'Anna ha ___ un libro. (scrivere)', loesung: 'scritto' },
+      { art: 'luecke', de: 'Was hast du gestern gemacht?', satz: 'Che cosa hai ___ ieri? (fare)', loesung: 'fatto' },
+      { art: 'luecke', de: 'Im Restaurant haben wir Fisch gegessen.', satz: 'Al ristorante ___ mangiato il pesce.', loesung: 'abbiamo' },
+      { art: 'kacheln', de: 'Was hat Marco gesagt?', it: 'Che cosa ha detto Marco?', extra: ['dice', 'è'] },
+      { art: 'luecke', de: 'Am Sonntag haben sie den Zug genommen.', satz: 'Domenica hanno ___ il treno. (prendere)', loesung: 'preso' },
+      { art: 'luecke', de: 'Hast du die Pasta gekocht?', satz: 'Hai ___ la pasta? (cucinare)', loesung: 'cucinato' },
+      { art: 'kacheln', de: 'Letzte Woche habe ich viel gearbeitet.', it: 'La settimana scorsa ho lavorato molto', extra: ['lavoro', 'sono'] },
+      { art: 'luecke', de: 'Hast du mit Anna gesprochen?', satz: 'Tu ___ parlato con Anna?', loesung: 'hai' },
     ],
   },
 
@@ -441,6 +450,15 @@ const KAPITEL = [
       { art: 'kacheln', de: 'Wir sind ans Meer gefahren.', it: 'Siamo andati al mare', extra: ['abbiamo', 'andato'] },
       { art: 'luecke', de: 'Sofia ist zu Hause geblieben.', satz: 'Sofia è ___ a casa. (restare)', loesung: 'restata' },
       { art: 'kacheln', de: 'Wir sind spät angekommen. (Männer)', it: 'Siamo arrivati tardi', extra: ['abbiamo', 'arrivato'] },
+      // 13.12.2026: 8 → 16
+      { art: 'luecke', de: 'Ich (Frau) bin gestern ins Museum gegangen.', satz: 'Ieri sono ___ al museo. (andare)', loesung: 'andata' },
+      { art: 'luecke', de: 'Marco ist in die Kirche hineingegangen.', satz: 'Marco è ___ in chiesa. (entrare)', loesung: 'entrato' },
+      { art: 'kacheln', de: 'Seid ihr mit dem Flugzeug abgereist? (Männer)', it: 'Siete partiti in aereo?', extra: ['avete', 'partito'] },
+      { art: 'luecke', de: 'Anna und Sofia sind mit dem Auto angekommen.', satz: 'Anna e Sofia sono ___ in macchina. (arrivare)', loesung: 'arrivate' },
+      { art: 'luecke', de: 'Die Freunde sind spät nach Hause gekommen.', satz: 'Gli amici ___ tornati tardi a casa. (essere)', loesung: 'sono' },
+      { art: 'kacheln', de: 'Luca ist an den See gefahren.', it: 'Luca è andato al lago', extra: ['ha', 'andata'] },
+      { art: 'luecke', de: 'Seid ihr lange am Meer geblieben? (Männer)', satz: 'Siete ___ molto al mare? (restare)', loesung: 'restati' },
+      { art: 'luecke', de: 'Du (Frau) bist um acht Uhr ausgegangen.', satz: 'Sei ___ alle otto. (uscire)', loesung: 'uscita' },
     ],
   },
 

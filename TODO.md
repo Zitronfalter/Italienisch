@@ -9,6 +9,7 @@
 
 ## 🟢 Jetzt ansehen (Neues zuerst)
 
+- [ ] **Mehr Übungen zur Vergangenheit** (Lektion 33 „Il fine settimana scorso“ und 37 „In vacanza“, wenn du dort bist): Die Kapitel „ho mangiato“ und „sono andata“ haben jetzt je 16 statt 8 Übungen. Klingt ein Satz komisch? Dann aufschreiben und Claude sagen.
 - [ ] **Neue Symbole unter „Üben“ ansehen** (App zweimal öffnen): Statt der bunten Quadrate jetzt kleine Briefmarken in hellem Ocker mit Tusche-Zeichnung (Karteikasten, Buch, Notizheft, Puzzle, Radio, Lupe, Reiseführer). Erkennst du alles gut auf dem iPhone? Gefällt dir ein Bild nicht? Dann Claude sagen.
 - [ ] **Neue Startseite ansehen** (App zweimal öffnen): Die Seite „Heute“ ist weg – die App startet direkt mit deiner Reiseroute „Il mio viaggio“. Oben der Knopf „Leise“ und der Tipp, unter der Fahrkarte steht, was heute zuerst kommt (z. B. fällige Vokabeln), und der Knopf „Los“ bzw. „Weitermachen“. Unten sind nur noch 4 Reiter. Das große Bild der Lektion ist weg, das kleine steht auf der Fahrkarte. Passt das so? Fehlt dir etwas von der alten Seite?
 - [ ] **Reiseroute ansehen** (App zweimal öffnen, wenn sie online ist): Reiter „Lektionen“ zeigt jetzt „Il mio viaggio“ – deine Lektionen als Strecke, fertige mit Stempel „fatto“, deine Lektion 18 als Fahrkarte mit „Weiter“. Ein Halt antippen öffnet die Lektion, oben wechselst du die Stufe. Fragen: Gefällt dir das auf dem iPhone? Ist alles gut lesbar? Fehlt dir die alte Liste? Auch in jeder Lektion sind die Schritte jetzt eine Strecke mit Fahrkarte „Los geht’s“ und Fahne am Ziel – passt das?

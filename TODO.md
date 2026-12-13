@@ -9,10 +9,8 @@
 
 ## 🟢 Jetzt ansehen (Neues zuerst)
 
+- [ ] **Diktat mit Kacheln ausprobieren** (App zweimal öffnen): Unter Üben → Hören & Üben steht beim Diktat neben „Anhören“ und „Langsam“ jetzt der Knopf „Kacheln“. Ist der Satz schwer zu verstehen, tippst du darauf und legst ihn aus Wörtern statt ihn zu schreiben – zählt ganz normal. Hilft das? Ist der Knopf gut zu finden?
 - [ ] **Mehr Übungen zur Vergangenheit** (Lektion 33 „Il fine settimana scorso“ und 37 „In vacanza“, wenn du dort bist): Die Kapitel „ho mangiato“ und „sono andata“ haben jetzt je 16 statt 8 Übungen. Klingt ein Satz komisch? Dann aufschreiben und Claude sagen.
-- [ ] **Neue Symbole unter „Üben“ ansehen** (App zweimal öffnen): Statt der bunten Quadrate jetzt kleine Briefmarken in hellem Ocker mit Tusche-Zeichnung (Karteikasten, Buch, Notizheft, Puzzle, Radio, Lupe, Reiseführer). Erkennst du alles gut auf dem iPhone? Gefällt dir ein Bild nicht? Dann Claude sagen.
-- [ ] **Neue Startseite ansehen** (App zweimal öffnen): Die Seite „Heute“ ist weg – die App startet direkt mit deiner Reiseroute „Il mio viaggio“. Oben der Knopf „Leise“ und der Tipp, unter der Fahrkarte steht, was heute zuerst kommt (z. B. fällige Vokabeln), und der Knopf „Los“ bzw. „Weitermachen“. Unten sind nur noch 4 Reiter. Das große Bild der Lektion ist weg, das kleine steht auf der Fahrkarte. Passt das so? Fehlt dir etwas von der alten Seite?
-- [ ] **Reiseroute ansehen** (App zweimal öffnen, wenn sie online ist): Reiter „Lektionen“ zeigt jetzt „Il mio viaggio“ – deine Lektionen als Strecke, fertige mit Stempel „fatto“, deine Lektion 18 als Fahrkarte mit „Weiter“. Ein Halt antippen öffnet die Lektion, oben wechselst du die Stufe. Fragen: Gefällt dir das auf dem iPhone? Ist alles gut lesbar? Fehlt dir die alte Liste? Auch in jeder Lektion sind die Schritte jetzt eine Strecke mit Fahrkarte „Los geht’s“ und Fahne am Ziel – passt das?
 - [ ] **Neue Sätze in Lektion 21–30 ansehen** (Bruschetta bis Tagesablauf, jeweils wenn du dort bist): je 5 Sätze zu jedem neuen Wort. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **„Formen zuordnen“ und Lücken ansehen:** Links steht jetzt klein die deutsche Bedeutung (z. B. „wollen“), und es kommen nur noch Wörter, die du schon kennst. Bei Lücken steht die Bedeutung in der Klammer: „(prendere = nehmen)“. Hilft das?
 - [ ] **Lücken als Kacheln ausprobieren:** Bei Kapiteln, die noch nicht sitzen, wählst du die Form jetzt aus Kacheln statt sie zu tippen. Später (ab Fach 2 im Grammatik-Kasten) wird wieder geschrieben. Passt der Wechsel so, oder lieber früher/später schreiben?
@@ -87,6 +85,9 @@
 
 ## ✔️ Erledigt
 
+- [x] **Symbole unter „Üben“ (Briefmarken):** 13.12.2026 – gut.
+- [x] **Neue Startseite:** 13.12.2026 – gut. Frage: Wo sind die Tipps? → stehen oben als Notiz, antippen = nächster Tipp.
+- [x] **Reiseroute „Il mio viaggio“:** 13.12.2026 – gut.
 - [x] **Silben bauen ausprobieren:** 02.12.2026 – hilft.
 - [x] **Neue Wörter in Sätzen ausprobieren:** 30.11.2026 – Treppe, Abstand und Weiter-Tempo passen; Sätze pro Wort eher zu wenige → ab Lektion 12 jetzt 5 Sätze pro Wort.
 - [x] **Vorlesen im Stumm-Modus testen:** 29.11.2026 – geht nicht. Safari schaltet die Vorlese-Stimme im Stumm-Modus immer ab. Zum Üben mit Ton den Stummschalter ausmachen; leise üben geht mit dem Knopf „Leise“.

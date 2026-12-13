@@ -784,11 +784,11 @@ button {
   color: var(--text-leise);
 }
 .paar.passt .paar-hilfe { color: inherit; }
+/* Gefundenes Paar: heller Ton der Knopf-Farbe (gewählt = volle Knopf-Farbe) */
 .paar.passt {
-  border-color: var(--richtig);
-  background: var(--richtig);
-  color: var(--richtig-text);
-  opacity: 0.55;
+  background: color-mix(in srgb, var(--akzent) 35%, var(--flaeche));
+  color: var(--text);
+  opacity: 0.75;
   pointer-events: none;
 }
 .paar.daneben { border-color: var(--fehler); }
@@ -1417,7 +1417,8 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .paar.gewaehlt { background: var(--akzent); color: var(--akzent-text); }
 /* Langes Drücken soll keinen Text markieren, sondern nur antippen */
 .antwort, .paar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.antwort.richtig, .paar.passt, .wortcheck-wahl button.gewaehlt { --rahmen: var(--richtig); }
+.antwort.richtig, .wortcheck-wahl button.gewaehlt { --rahmen: var(--richtig); }
+.paar.passt { --rahmen: var(--akzent-linie); }
 .antwort.falsch, .paar.daneben, .karte.frage.daneben { --rahmen: var(--fehler); }
 .knopf-plus:disabled { --rahmen: var(--rand); }
 .kachel.benutzt { --rahmen: transparent; }

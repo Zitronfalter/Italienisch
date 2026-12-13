@@ -1237,7 +1237,7 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .heute-karte[hidden],
 .heute-karte .karte-text[hidden] { display: none; }
 
-/* ---------- Frei üben: farbige Symbole wie in den iPhone-Einstellungen ---------- */
+/* ---------- Frei üben: Symbole (seit 13.12.2026 als Briefmarken, siehe unten) ---------- */
 .ueben-karte { padding-left: 80px; padding-right: 44px; min-height: 84px; justify-content: center; }
 .ueben-symbol {
   position: absolute;
@@ -1605,3 +1605,23 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .route-hinweis [hidden],
 #knopf-los[hidden] { display: none; }
 #screen-lektionen > #knopf-los { display: block; width: 62%; margin: 0 auto 20px; font-family: var(--hand); font-size: 24px; }
+
+/* ---------- Frei üben: Symbole als Briefmarken (13.12.2026, Entwurf 12 Variante C) ----------
+   Gezackter Rand (Maske), helles Ocker-Papier aus --akzent, dünner Tusche-Rahmen innen,
+   Zeichnung in Tusche mit leichtem Zittern (Filter #tusche-zittern in index.html). */
+.ueben-symbol.briefmarke {
+  width: 50px; height: 56px; border-radius: 0;
+  background: color-mix(in srgb, var(--akzent) 45%, var(--flaeche));
+  -webkit-mask: radial-gradient(circle, transparent 2.2px, #000 2.6px) -3.5px -3.5px / 7px 7px,
+                linear-gradient(#000, #000) center / calc(100% - 7px) calc(100% - 7px) no-repeat;
+          mask: radial-gradient(circle, transparent 2.2px, #000 2.6px) -3.5px -3.5px / 7px 7px,
+                linear-gradient(#000, #000) center / calc(100% - 7px) calc(100% - 7px) no-repeat;
+  transform: translateY(-50%) rotate(var(--dreh, -3deg));
+}
+#screen-ueben .ueben-karte:nth-of-type(2n) .briefmarke,
+.ueben-paar .ueben-karte:nth-child(2) .briefmarke { --dreh: 2.5deg; }
+.ueben-symbol.briefmarke::after { content: ''; position: absolute; inset: 7px; border: 1px solid var(--text); opacity: .55; }
+.ueben-symbol.briefmarke svg { width: 30px; height: 30px; stroke: var(--text); stroke-width: 1.7; filter: url(#tusche-zittern); }
+.ueben-symbol.briefmarke svg text { fill: var(--text); stroke: none; font-family: var(--hand); font-weight: 600; }
+.ueben-klein .ueben-symbol.briefmarke { width: 40px; height: 46px; }
+.ueben-klein .ueben-symbol.briefmarke svg { width: 24px; height: 24px; }

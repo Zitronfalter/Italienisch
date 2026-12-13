@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf 12: Symbole unter „Üben“</title>
+<!-- Nutzt die echten Farben, Rahmen und Schrift der App (nur zum Anschauen, nicht in der App) -->
+<script>
+  // Hintergrund-Wahl nur für diese Seite (nichts wird gespeichert)
+  var Speicher = { daten: { einstellungen: { hintergrund: { art: 'papier' } } } };
+</script>
+<script src="../../../hintergrund.js"></script>
+<link rel="stylesheet" href="../../../style.css">
+<style>
+  html, body { height: auto; overflow: auto; overscroll-behavior: auto; }
+  body { padding: 24px 16px 60px; }
+  .oben { max-width: 1260px; margin: 0 auto 18px; font-family: var(--serif); font-size: 17px; }
+  .oben h1 { font-family: var(--hand); font-size: 40px; margin: 0 0 6px; }
+  .grund-wahl { display: flex; gap: 10px; margin: 12px 0; }
+  .grund-wahl .knopf-klein[aria-pressed="true"] { background: var(--akzent); color: var(--akzent-text); }
+  .reihe { max-width: 1260px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+  .spalte { flex: none; width: 393px; }
+  .spalte h2 { font-family: var(--hand); font-size: 30px; margin: 0; }
+  .spalte p.idee { font-family: var(--serif); font-size: 16px; margin: 2px 0 12px; min-height: 66px; }
+  .handy { width: 393px; border-radius: 40px; border: 10px solid #1f1c18; overflow: hidden;
+           background-color: var(--hintergrund); background-image: var(--struktur); }
+  .handy-inhalt { padding: 34px 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .handy-inhalt h3 { font-family: var(--hand); font-size: 38px; margin: 0; line-height: 1; }
+  .handy .karte { position: relative; }
+
+  /* gemeinsame Strichführung: Tusche, leicht zittrig */
+  .ueben-symbol svg { filter: url(#zittern); stroke: var(--text); stroke-width: 1.7; }
+  .ueben-symbol svg text { fill: var(--text); stroke: none; font-family: var(--hand); font-weight: 600; }
+
+  /* A – Tusche pur: keine Fläche, nur die Zeichnung, etwas größer */
+  .var-a .ueben-symbol { background: none; border-radius: 0; }
+  .var-a .ueben-symbol svg { width: 40px; height: 40px; }
+  .var-a .ueben-klein .ueben-symbol svg { width: 30px; height: 30px; }
+
+  /* B – Ocker-Fleck: ein unregelmäßiger Aquarell-Klecks hinter der Zeichnung */
+  .var-b .ueben-symbol { background: none; border-radius: 0; }
+  .var-b .ueben-symbol::before {
+    content: ''; position: absolute; inset: 2px;
+    background: color-mix(in srgb, var(--akzent) 80%, transparent);
+    border-radius: 46% 54% 40% 60% / 58% 42% 58% 42%;
+    transform: rotate(var(--dreh, -8deg));
+    filter: url(#klecks);
+  }
+  .var-b .ueben-karte:nth-of-type(2n) .ueben-symbol::before { --dreh: 14deg; border-radius: 58% 42% 55% 45% / 45% 58% 42% 55%; }
+  .var-b .ueben-symbol svg { position: relative; width: 34px; height: 34px; transform: translate(3px, -2px); }
+  .var-b .ueben-klein .ueben-symbol svg { width: 26px; height: 26px; }
+
+  /* C – Briefmarke: gezackter Rand, helles Ocker-Papier, dünner Tusche-Rahmen innen */
+  .var-c .ueben-symbol {
+    width: 50px; height: 56px; border-radius: 0;
+    background: color-mix(in srgb, var(--akzent) 45%, var(--flaeche));
+    -webkit-mask: radial-gradient(circle, transparent 2.2px, #000 2.6px) -3.5px -3.5px / 7px 7px,
+                  linear-gradient(#000, #000) center / calc(100% - 7px) calc(100% - 7px) no-repeat;
+            mask: radial-gradient(circle, transparent 2.2px, #000 2.6px) -3.5px -3.5px / 7px 7px,
+                  linear-gradient(#000, #000) center / calc(100% - 7px) calc(100% - 7px) no-repeat;
+    transform: translateY(-50%) rotate(var(--dreh, -3deg));
+  }
+  .var-c .ueben-karte:nth-of-type(2n) .ueben-symbol { --dreh: 2.5deg; }
+  .var-c .ueben-symbol::after {
+    content: ''; position: absolute; inset: 7px; border: 1px solid var(--text); opacity: .55;
+  }
+  .var-c .ueben-symbol svg { width: 30px; height: 30px; }
+  .var-c .ueben-klein .ueben-symbol { width: 40px; height: 46px; }
+  .var-c .ueben-klein .ueben-symbol svg { width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="zittern"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.2"/></filter>
+  <filter id="klecks"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+</svg>
+
+<div class="oben">
+  <h1>Entwurf 12: Symbole unter „Üben“</h1>
+  Heute sind die Symbole bunte Quadrate wie in den iPhone-Einstellungen. Das passt nicht zur Reiseskizze.
+  Hier drei Ideen. Alle haben neue Motive aus der Reise (Karteikasten, Buch, Notizheft, Puzzle, altes Radio, Lupe, Reiseführer),
+  in Tusche gezeichnet und jeweils nur in <b>einer</b> Farbe.
+  <div class="grund-wahl">
+    <button class="knopf-klein" type="button" data-grund="papier" aria-pressed="true">Papier</button>
+    <button class="knopf-klein" type="button" data-grund="pappe" aria-pressed="false">Pappe</button>
+  </div>
+</div>
+
+<div class="reihe">
+  <div class="spalte var-a">
+    <h2>A · Tusche pur</h2>
+    <p class="idee">Keine Fläche, nur die Zeichnung in Tusche – wie in ein Reiseheft gekritzelt. Am ruhigsten.</p>
+    <div class="handy"><div class="handy-inhalt"></div></div>
+  </div>
+  <div class="spalte var-b">
+    <h2>B · Ocker-Klecks</h2>
+    <p class="idee">Die Zeichnung sitzt auf einem Aquarell-Klecks in Ocker, wie bei den Reiseskizzen. Alle gleich gefärbt.</p>
+    <div class="handy"><div class="handy-inhalt"></div></div>
+  </div>
+  <div class="spalte var-c">
+    <h2>C · Briefmarke</h2>
+    <p class="idee">Jedes Symbol ist eine kleine Briefmarke mit gezacktem Rand, leicht schief aufgeklebt. Alle in hellem Ocker.</p>
+    <div class="handy"><div class="handy-inhalt"></div></div>
+  </div>
+</div>
+
+<script>
+  // Neue Motive (24 × 24, Strich)
+  const MOTIVE = {
+    kasten: '<path d="M3.5 11h17v8.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1zM6.5 11V6l4.5-.6.4 5.6M11.8 11l1-6.3 5 .7-.6 5.6M10 15.2h4"/>',
+    lesen: '<path d="M12 7C10 5.5 6.8 5 3.5 5.5v13c3.3-.5 6.5 0 8.5 1.5 2-1.5 5.2-2 8.5-1.5v-13C17.2 5 14 5.5 12 7zM12 7v13M6 9.5h3.5M6 12.5h3.5M14.5 9.5H18M14.5 12.5H18"/>',
+    grammatik: '<path d="M6.5 3.5h12v17h-12zM4.5 6.5h3M4.5 10h3M4.5 13.5h3M4.5 17h3"/><text x="12.6" y="15.2" font-size="9" text-anchor="middle">Aa</text>',
+    formen: '<path d="M3 6.5h7v3a1.8 1.8 0 1 1 0 3.6v4.4H3zM14 6.5h7v11h-7v-4.4a1.8 1.8 0 1 0 0-3.6z"/>',
+    hoeren: '<path d="M3.5 9.5h17v10h-17zM7 9.5l9.5-5M14.5 13h3.5M14.5 16h3.5"/><circle cx="9" cy="14.5" r="2.6"/>',
+    woerterbuch: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><text x="10.5" y="13.3" font-size="8" text-anchor="middle">a</text>',
+    nachschlagen: '<path d="M6 3.5h12v17H6zM13 3.5v6l1.7-1.3 1.7 1.3v-6M8.5 13.5h7M8.5 16.5h5"/>',
+  };
+  const KARTEN = [
+    ['kasten', 'Vokabelkasten', '588 Wörter · 0 fällig'],
+    ['lesen', 'Lesen', '158 Texte und Rezepte'],
+    ['grammatik', 'Grammatik', '38 Kapitel mit Übungen'],
+    ['formen', 'Formen zuordnen', 'a + il = al – Grammatik-Paare'],
+    ['hoeren', 'Hören & Üben', 'Wortpaare, Diktat, Sätze legen'],
+  ];
+  const svg = (m) => `<span class="ueben-symbol" aria-hidden="true"><svg viewBox="0 0 24 24">${MOTIVE[m]}</svg></span>`;
+  document.querySelectorAll('.handy-inhalt').forEach((h) => {
+    h.innerHTML = '<h3>Frei üben</h3>'
+      + KARTEN.map(([m, t, z]) => `<button class="karte karte-knopf ueben-karte" type="button">${svg(m)}
+          <span class="karte-titel">${t}</span><span class="karte-text">${z}</span><span class="pfeil" aria-hidden="true">›</span></button>`).join('')
+      + `<div class="ueben-paar">
+          <button class="karte karte-knopf ueben-karte ueben-klein" type="button">${svg('woerterbuch')}<span class="karte-titel">Wörterbuch</span></button>
+          <button class="karte karte-knopf ueben-karte ueben-klein" type="button">${svg('nachschlagen')}<span class="karte-titel">Nach&shy;schlagen</span></button>
+        </div>`;
+  });
+  document.querySelectorAll('[data-grund]').forEach((k) => k.addEventListener('click', () => {
+    Speicher.daten.einstellungen.hintergrund.art = k.dataset.grund;
+    Hintergrund.anwenden();
+    document.querySelectorAll('[data-grund]').forEach((x) => x.setAttribute('aria-pressed', String(x === k)));
+  }));
+</script>
+</body>
+</html>

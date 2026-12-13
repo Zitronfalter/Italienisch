@@ -69,7 +69,7 @@ Allgemeine Regeln (Deutsch, knapp, keine Kosten, Commit nur auf Nicoles Wort …
 - Trefferquote: `Vokabeln.ergebnisZaehlen(gut)` bei jeder Antwort → `fortschritt.tage`; `trefferQuote()` (7 Tage, ab 20 Antworten) steuert das Festigen.
 - Richtig gelöst → `autoWeiter()` (Vokabeln) bzw. Timer in `aufgabePruefen` geht von selbst weiter.
 - Hören (`Uebungen.runde`) ohne Lektion nimmt die aktuelle Lektion als Grenze: nur Sätze aus Kapiteln/Texten bis dahin und ohne Wörter späterer Lektionen (`bekanntBis`). Erzeuger nimmt bei wenig bekannten Wörtern die frühesten aus dem Lernweg.
-- `uebungen.js` – Hören & Üben: Wortpaare, Diktat, Hören+Kacheln; Hörsätze aus Grammatik-Übungen (mit Deutsch) und Lesetexten (ohne «»-Dialoge). Runde: Text → Grammatik → Hören im Wechsel.
+- `uebungen.js` – Hören & Üben: Wortpaare, Diktat, Hören+Kacheln; Hörsätze aus Grammatik-Übungen (mit Deutsch) und Lesetexten (ohne «»-Dialoge). Runde: Text → Grammatik → Hören im Wechsel. Diktat: Knopf „Kacheln“ (`#knopf-hoeren-kacheln`, `diktatAlsKacheln()` in `app.js`, seit 13.12.2026) macht aus der Aufgabe eine Kachel-Aufgabe, wenn die Stimme schwer zu verstehen ist (zählt wie Kacheln).
 - `sw.js` – Service Worker (offline)
 - `archiv/` (seit 06.12.2026) – Erledigtes, das nicht verloren gehen soll (fertige Baupläne, Optik-Entwürfe 1–9, Limo); wird nicht geladen, nicht in `DATEIEN`. Inhalt in `archiv/LIESMICH.md`. Neue Baupläne nach dem Umsetzen dorthin (`archiv/plaene/`), Entwürfe (`docs/superpowers/specs/`) bleiben.
 - `werkzeuge/server.js` – Test-Server nur für den eigenen Rechner

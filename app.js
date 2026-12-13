@@ -3460,6 +3460,8 @@ function zeigeHoerAufgabe() {
   el('hoer-kacheln').hidden = a.art !== 'kacheln';
   el('paare').hidden = a.art !== 'paare';
   el('hoer-knoepfe').hidden = a.art === 'paare' || !Lesen.kannSprechen;
+  // Diktat schwer zu verstehen? Mit „Kacheln“ statt tippen legen
+  el('knopf-hoeren-kacheln').hidden = a.art !== 'diktat';
   // Leise: statt zu hören den deutschen Satz zeigen
   const alsText = !Lesen.kannSprechen && a.art !== 'paare' && Boolean(a.satz && a.satz.de);
   el('hoeren-deutsch').hidden = !alsText;
@@ -3655,7 +3657,25 @@ el('diktat-form').addEventListener('submit', (e) => {
   e.preventDefault();
   hoer.geprueft ? hoerWeiter() : hoerPruefen();
 });
+// Diktat → Kacheln: Stimme schwer zu verstehen, dann den Satz aus Wörtern legen (zählt wie Kacheln)
+function diktatAlsKacheln() {
+  const a = hoer.aufgaben[hoer.nr];
+  if (!a || a.art !== 'diktat' || hoer.geprueft) return;
+  a.art = 'kacheln';
+  a.kacheln = Uebungen.kacheln(a.satz.it);
+  stelleMerken('hoeren');
+  el('diktat-eingabe').blur();
+  el('diktat-form').hidden = true;
+  el('hoer-kacheln').hidden = false;
+  el('knopf-hoeren-kacheln').hidden = true;
+  el('hoeren-art').textContent = el('hoeren-deutsch').hidden
+    ? 'Hör zu und leg den Satz mit den Wörtern.'
+    : 'Leg den Satz auf Italienisch.';
+  Kacheln.fuellen(el('hoer-vorrat'), el('hoer-ablage'), a.kacheln, () => hoer.geprueft);
+}
+
 el('knopf-hoeren-play').addEventListener('click', () => hoerVorlesen(false));
+el('knopf-hoeren-kacheln').addEventListener('click', diktatAlsKacheln);
 el('knopf-hoeren-langsam').addEventListener('click', () => hoerVorlesen(true));
 el('knopf-hoeren-beenden').addEventListener('click', () => {
   vorlesenStopp();

@@ -3,7 +3,7 @@
 //
 // WICHTIG: Bei jeder Änderung an den Dateien die Versionsnummer erhöhen.
 // Dann lädt das iPhone beim nächsten Start die neuen Dateien.
-const VERSION = 'v141';
+const VERSION = 'v142';
 const CACHE = 'italienisch-' + VERSION;
 
 const DATEIEN = [

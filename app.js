@@ -3,7 +3,6 @@
 // Zu welchem Reiter der Leiste unten gehört ein Bildschirm?
 // Nicht aufgeführt (Runde, Übung, Lesen, Test …) = Leiste ausgeblendet.
 const REITER_VON = {
-  start: 'heute',
   lektionen: 'lektionen', lektion: 'lektionen',
   ueben: 'ueben', kasten: 'ueben', texte: 'ueben', grammatik: 'ueben', kapitel: 'ueben', woerterbuch: 'ueben', nachschlagen: 'ueben',
   fortschritt: 'stand', woerter: 'stand', tagebuch: 'stand',
@@ -51,8 +50,7 @@ document.getElementById('knopf-oben-zurueck').addEventListener('click', () => {
 
 // Einen Reiter der Leiste öffnen
 function oeffneReiter(reiter) {
-  if (reiter === 'lektionen') { zeigeLektionen(); zeige('lektionen'); }
-  else if (reiter === 'ueben') {
+  if (reiter === 'ueben') {
     zeigeLesenStand(); zeigeGrammatikStand(); zeigeHoerenStand(); zeigeKastenStand();
     Begleiter.zeigen(el('begleiter-ueben'), Begleiter.uebenNachricht());
     zeige('ueben');
@@ -62,7 +60,7 @@ function oeffneReiter(reiter) {
   else zeigeStart();
 }
 
-// „Leise“: Knopf auf Heute und Schalter in den Einstellungen zeigen denselben Stand
+// „Leise“: Knopf auf der Startseite (Reiseroute) und Schalter in den Einstellungen zeigen denselben Stand
 function zeigeLeise() {
   const an = Lesen.leise();
   el('einst-leise').checked = an;
@@ -123,13 +121,6 @@ function fuelleAussehen() {
   el('einst-waerme').value = w[art].waerme;
   el('einst-grund-jetzt').textContent = (w.art === 'auto' ? 'iPhone hell = Papier, dunkel = Pappe. ' : '')
     + 'Gerade: ' + (art === 'pappe' ? 'Pappe' : 'Papier') + ' – die Regler gelten dafür.';
-}
-
-// Gruß passend zur Tageszeit
-function setzeGruss() {
-  const stunde = new Date().getHours();
-  const gruss = stunde < 17 ? 'Buongiorno!' : 'Buonasera!';
-  document.getElementById('gruss').textContent = gruss;
 }
 
 // ---------- Sichern & Laden ----------
@@ -384,8 +375,14 @@ function routeHalt(h) {
         </span>
         <span class="route-abriss"><b></b><span></span></span>
       </button>
-      <button type="button" class="knopf-los route-weiter">Weiter</button>
+      <div class="route-hinweis" hidden>
+        <p class="karte-text route-heute"></p>
+        <p class="karte-text route-stelle"></p>
+        <button class="knopf-leise route-verwerfen" type="button">Lieber neu anfangen</button>
+      </div>
+      <button type="button" class="knopf-los route-weiter">Los</button>
       <span class="route-anker unten"></span>`;
+    startHinweisZeigen(halt);
     halt.querySelector('.route-oben').textContent = `${lektionName(h.l)} · jetzt`;
     halt.querySelector('.route-titel').textContent = h.l.titel;
     halt.querySelector('.route-fahrkarte-text').appendChild(wegZeile(h.l));
@@ -442,6 +439,10 @@ function zeigeLektionen() {
   Skizzen.vergessen(route);
   route.innerHTML = '';
   for (const h of Route.halte(routeStufe)) route.appendChild(routeHalt(h));
+  // Keine Fahrkarte auf der Route (z. B. alles geschafft): „Los“ unter der Route
+  const ohneKarte = !route.querySelector('.route-fahrkarte') && routeStufe === Route.stufeJetzt();
+  el('knopf-los').hidden = !ohneKarte;
+  if (ohneKarte) el('knopf-los').textContent = gemerkteStelle() ? 'Weitermachen' : 'Los';
   // erst zeichnen, wenn die Seite sichtbar ist (zeige() läuft gleich danach)
   requestAnimationFrame(() => routeZeichnen(route, true));
 }
@@ -906,8 +907,8 @@ function zeigeFestigenEnde() {
 
 // ---------- Startseite ----------
 
-function zeigeStart() {
-  zeigeLeise();
+// Was „Los“ heute macht – steht unter der Fahrkarte der Reiseroute
+function startHinweis() {
   const r = Vokabeln.rundeZusammenstellen();
   const { wiederholen } = r;
   // Mit offener Lektion kommen neue Wörter über die Schritte
@@ -919,33 +920,37 @@ function zeigeStart() {
   if (jung.length) teile.push(`${jung.length} zum Kennenlernen`);
   if (neu.length) teile.push(`${neu.length} neue ${neu.length === 1 ? 'Wort' : 'Wörter'}`);
   const n = naechsterSchritt();
-  // Der nächste Weg-Schritt steht schon in der Lektionskarte – hier nicht noch einmal
+  // Der nächste Weg-Schritt steht schon auf der Fahrkarte – hier nicht noch einmal
   const nZeigen = n && n.art !== 'weg';
-  const heuteText = ((teile.length
-    ? teile.join(', ') + '.'
+  const text = ((teile.length
+    ? 'Heute zuerst: ' + teile.join(', ') + '.'
     : mitWeg ? '' : 'Keine Vokabeln fällig.')
     + (nZeigen ? ` ${teile.length ? 'Danach' : 'Als Nächstes'}: ${n.name}` : '')).trim();
-  el('heute-text').textContent = heuteText;
-  el('heute-text').hidden = !heuteText;
-  // „Jetzt dran“: nur die aktuelle Lektion (alle anderen im Reiter „Lektionen“)
-  const jetzt = Lektionen.aktuelle();
-  const jetztDran = el('jetzt-dran');
-  jetztDran.innerHTML = '';
-  if (jetzt) jetztDran.appendChild(lektionKnopf(jetzt, 'jetzt', false, true));
-  // Reiseskizze zur aktuellen Lektion
-  const skizze = jetzt ? Skizzen.einhaengen(el('skizze-heute-bild'), jetzt, { sofort: true }) : null;
-  el('skizze-heute').hidden = !skizze;
-  el('skizze-heute-titel').textContent = skizze ? skizze.bild : '';
+  return { text, stelle: gemerkteStelle() };
+}
+
+function startHinweisZeigen(halt) {
+  const { text, stelle } = startHinweis();
+  const box = halt.querySelector('.route-hinweis');
+  box.hidden = !text && !stelle;
+  halt.querySelector('.route-heute').textContent = text;
+  halt.querySelector('.route-heute').hidden = !text;
+  const st = halt.querySelector('.route-stelle');
+  st.hidden = !stelle;
+  st.innerHTML = stelle ? '<strong>Du warst gerade hier:</strong> ' : '';
+  if (stelle) st.append(stelleBeschreibung(stelle));
+  halt.querySelector('.route-verwerfen').hidden = !stelle;
+  halt.querySelector('.route-verwerfen').addEventListener('click', () => { stelleVergessen(); zeigeStart(); });
+  halt.querySelector('.route-weiter').textContent = stelle ? 'Weitermachen' : 'Los';
+}
+
+// Startseite = Reiseroute „Il mio viaggio“ (seit 13.12.2026; vorher eigene Seite „Heute“)
+function zeigeStart() {
+  zeigeLeise();
   if (!geschafftZeigen(el('begleiter-start'))) Begleiter.zeigen(el('begleiter-start'), Begleiter.startNachricht());
   lekt.offen = null;
-  // Gemerkte Stelle: „Weitermachen“ statt „Los“
-  const stelle = gemerkteStelle();
-  el('weiter-karte').hidden = !stelle;
-  if (stelle) el('weiter-text').textContent = stelleBeschreibung(stelle);
-  // Kasten „Heute“ nur, wenn er etwas Eigenes zu sagen hat
-  el('heute-karte').hidden = !heuteText && !stelle;
-  el('knopf-los').textContent = stelle ? 'Weitermachen' : 'Los';
-  zeige('start');
+  zeigeLektionen();
+  zeige('lektionen');
 }
 
 // ---------- Vokabel-Abfrage ----------
@@ -4120,10 +4125,6 @@ window.addEventListener('scroll', () => {
   }, 2000);
 }, { passive: true });
 
-el('knopf-weiter-verwerfen').addEventListener('click', () => {
-  stelleVergessen();
-  zeigeStart();
-});
 
 // ---------- Begleiter ----------
 
@@ -4150,7 +4151,7 @@ document.getElementById('knopf-los').addEventListener('click', losKlick);
 document.getElementById('knopf-daten').addEventListener('click', oeffneDaten);
 // „Zurück“: data-zurueck="ueben" / "stand" führt zu diesem Reiter, leer = Startseite
 document.querySelectorAll('[data-zurueck]').forEach((knopf) => {
-  knopf.addEventListener('click', () => oeffneReiter(knopf.dataset.zurueck || 'heute'));
+  knopf.addEventListener('click', () => oeffneReiter(knopf.dataset.zurueck || 'lektionen'));
 });
 
 
@@ -4180,7 +4181,6 @@ if (typeof MutationObserver !== 'undefined') {
   }
 }
 
-setzeGruss();
 Vokabeln.kennenUebergang();        // einmalig: Wörter, die nach alter Regel (4) fertig waren, bleiben fertig
 Lektionen.uebergang();
 Vokabeln.duolingoUebernehmen();     // einmalig: Duolingo-Wörter als bekannt in den Karteikasten

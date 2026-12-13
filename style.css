@@ -1593,3 +1593,15 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .route-halt.ziel .route-punkt { width: 30px; height: 34px; border: none; border-radius: 0; background: none; color: var(--text); }
 .route-halt.ziel.offen .route-punkt { color: var(--text-leise); }
 .route-halt.ziel .route-name { font-size: 20px; }
+
+/* ---------- Startseite = Reiseroute (seit 13.12.2026) ---------- */
+#screen-lektionen .begleiter-blase { font-size: 15px; }
+#screen-lektionen .begleiter { margin: -6px 0 10px; }
+.route-hinweis { width: 82%; margin: 12px auto 0; text-align: center; }
+.route-hinweis .karte-text { margin: 0 0 4px; color: var(--text-leise); }
+.route-hinweis .route-stelle { color: var(--text); }
+.route-hinweis .knopf-leise { margin: 0 auto; }
+.route-hinweis[hidden],
+.route-hinweis [hidden],
+#knopf-los[hidden] { display: none; }
+#screen-lektionen > #knopf-los { display: block; width: 62%; margin: 0 auto 20px; font-family: var(--hand); font-size: 24px; }

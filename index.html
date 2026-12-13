@@ -24,39 +24,6 @@
 <body>
   <main id="app">
 
-    <!-- Startseite -->
-    <section class="screen screen-heute" id="screen-start">
-      <header class="kopf kopf-mit-knopf">
-        <h1 id="gruss">Buongiorno!</h1>
-        <button class="knopf-klein" id="knopf-leise" type="button" aria-pressed="false">Leise</button>
-      </header>
-
-      <!-- Reiseskizze der aktuellen Lektion (skizzen.js) -->
-      <figure class="skizze-heute" id="skizze-heute" hidden>
-        <div class="skizze-flaeche" id="skizze-heute-bild"></div>
-        <figcaption id="skizze-heute-titel" lang="it"></figcaption>
-      </figure>
-
-      <button class="begleiter" id="begleiter-start" type="button" aria-label="Begleiter: nächster Tipp">
-        <span class="begleiter-bild"></span>
-        <span class="begleiter-blase"><span class="begleiter-text"></span></span>
-      </button>
-
-      <!-- aktuelle Lektion (die Reihenfolge macht die App) -->
-      <div class="lektionen-liste" id="jetzt-dran"></div>
-
-      <div class="karte heute-karte" id="heute-karte">
-        <p class="karte-titel">Heute</p>
-        <p class="karte-text" id="heute-text">Etwa 10 Minuten: erst fällige Vokabeln, dann der nächste Teil deiner Lektion.</p>
-        <div class="weiter-teil" id="weiter-karte" hidden>
-          <p class="karte-text"><strong>Du warst gerade hier:</strong> <span id="weiter-text"></span></p>
-          <button class="knopf-leise" id="knopf-weiter-verwerfen" type="button">Lieber neu anfangen</button>
-        </div>
-      </div>
-
-      <button class="knopf-los knopf-los-unten" id="knopf-los" type="button">Los</button>
-    </section>
-
     <!-- Reiter „Üben“ -->
     <section class="screen" id="screen-ueben" hidden>
       <header class="kopf">
@@ -133,16 +100,26 @@
     </section>
 
     <!-- Reiter „Lektionen“ -->
+    <!-- Startseite = Reiseroute (seit 13.12.2026; die Seite „Heute“ ist darin aufgegangen) -->
     <section class="screen" id="screen-lektionen" hidden>
-      <header class="kopf">
+      <header class="kopf kopf-mit-knopf">
         <h1>Il mio viaggio</h1>
+        <button class="knopf-klein" id="knopf-leise" type="button" aria-pressed="false">Leise</button>
       </header>
+
+      <button class="begleiter" id="begleiter-start" type="button" aria-label="Begleiter: nächster Tipp">
+        <span class="begleiter-bild"></span>
+        <span class="begleiter-blase"><span class="begleiter-text"></span></span>
+      </button>
+
       <!-- Reiseroute (route.js, gezeichnet von zeigeLektionen in app.js) -->
       <div class="route-kopf">
         <div class="route-stufen" id="route-stufen" role="group" aria-label="Stufe"></div>
         <p class="route-stand" id="route-stand"></p>
       </div>
       <div class="route" id="route"></div>
+      <!-- nur, wenn keine Fahrkarte auf der Route steht (alles geschafft) -->
+      <button class="knopf-los" id="knopf-los" type="button" hidden>Los</button>
     </section>
 
     <!-- Eine Lektion -->
@@ -817,17 +794,13 @@
 
   <!-- Leiste unten: die fünf Reiter -->
   <nav class="leiste" id="leiste" aria-label="Hauptmenü" hidden>
-    <button type="button" data-reiter="heute">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7v8.5a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z"/></svg>
-      <span>Heute</span>
+    <button type="button" data-reiter="lektionen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11.5M9 8.5h6"/></svg>
+      <span>Lektionen</span>
     </button>
     <button type="button" data-reiter="ueben">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h6.5V11H4.5zM13 4.5h6.5V11H13zM4.5 13H11v6.5H4.5zM13 13h6.5v6.5H13z"/></svg>
       <span>Üben</span>
-    </button>
-    <button type="button" data-reiter="lektionen">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11.5M9 8.5h6"/></svg>
-      <span>Lektionen</span>
     </button>
     <button type="button" data-reiter="stand">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 20V13M10 20V8.5M15.5 20v-6M21 20V4.5M3 20.5h19"/></svg>

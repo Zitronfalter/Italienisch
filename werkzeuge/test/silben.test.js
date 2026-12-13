@@ -47,3 +47,23 @@ test('kacheln: alle Silben des Worts plus 2–3 falsche, die nicht dazugehören'
     assert.ok(rest.every((s) => !ziel.includes(s)), `${w.it}: ${rest}`);
   }
 });
+
+test('teilen: Doppel-Mitlaut vor weiterem Mitlaut (pull-man, nicht pul-lman)', () => {
+  assert.strictEqual(teilen('il pullman'), 'il · pull · man');
+  assert.strictEqual(teilen('quattro'), 'quat · tro');
+  assert.strictEqual(teilen("l'occhio"), "l' · oc · chio");
+});
+
+test('geeignet: keine Fremdwörter und Abkürzungen; jede Kachel hat einen Selbstlaut', () => {
+  for (const it of ['la password', "l'hobby", 'q.b.', 'la ZTL', 'il check-in', "l'overbooking"]) {
+    assert.strictEqual(k.Silben.geeignet({ it }), false, it);
+  }
+  for (const w of k.WORTSCHATZ.filter(k.Silben.geeignet)) {
+    for (const x of k.Silben.teilen(w.it)) {
+      assert.ok(x.endsWith("'") || /[aeiouàèéìíòóùú]/.test(x), `${w.it}: ${x}`);
+    }
+    for (let i = 0; i < 3; i++) {
+      for (const x of k.Silben.kacheln(w).kacheln) assert.ok(/[aeiouàèéìíòóùú]/.test(x) || x.endsWith("'"), `${w.it}: ${x}`);
+    }
+  }
+});

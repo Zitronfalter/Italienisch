@@ -28,8 +28,10 @@ const Silben = (() => {
   // Wie viele Mitlaute der Gruppe gehen zur nächsten Silbe?
   function nachVorn(g) {
     if (g.length <= 1) return g.length;
-    if (g[0] === g[1]) return g.length - 1;                 // mam-ma, cioc-co, oc-chio
-    for (let n = Math.min(3, g.length); n > 1; n--) if (anfang(g.slice(g.length - n))) return n;
+    // Doppel-Mitlaut wird geteilt (mam-ma, oc-chio, quat-tro); der Rest muss trotzdem
+    // eine Silbe beginnen dürfen: pull-man, nicht pul-lman
+    const hoechstens = g[0] === g[1] ? g.length - 1 : g.length;
+    for (let n = Math.min(3, hoechstens); n > 1; n--) if (anfang(g.slice(g.length - n))) return n;
     return 1;
   }
 
@@ -78,9 +80,13 @@ const Silben = (() => {
     return teile;
   }
 
-  // Passt das Wort für diese Übung? (keine Schrägstriche oder Klammern wie „il/la …“)
+  // Passt das Wort für diese Übung? Nicht bei Schrägstrichen oder Klammern („il/la …“),
+  // Abkürzungen (q.b., ZTL) und englischen Wörtern mit w, k, y, j (password, hobby):
+  // deren Silben folgen nicht den italienischen Regeln.
   function geeignet(w) {
-    return Boolean(w && w.it) && !/[/()…]/.test(w.it) && teilen(w.it).length >= 2;
+    if (!w || !w.it || /[/()….\-]/.test(w.it) || /[wkyj]/i.test(w.it) || /[A-Z]{2}/.test(w.it)) return false;
+    const t = teilen(w.it);
+    return t.length >= 2 && t.every((x) => x.endsWith("'") || SELBSTLAUT.test(x));
   }
 
   function sauber(t) { return klein(t).replace(ZEICHEN, '').replace(/\s+/g, ''); }
@@ -103,7 +109,7 @@ const Silben = (() => {
     const andere = vorrat.filter((x) => x.it !== w.it);
     for (const x of [...mischen(gleich), ...mischen(andere)]) {
       if (falsche.length >= anzahl) break;
-      if (/[/()…]/.test(x.it)) continue;
+      if (!geeignet(x)) continue;
       const s = mischen(teilen(x.it).filter((t) => !ARTIKEL.has(t) && !nicht.has(t)))[0];
       if (!s) continue;
       nicht.add(s);

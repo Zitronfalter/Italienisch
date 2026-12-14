@@ -2307,6 +2307,123 @@ const WORTSCHATZ_THEMEN = [
     ['la placca', 'das Backblech'],
   ]},
 
+  { thema: 'Mehr Wörter: Pläne', stufe: 'B1', woerter: [
+    ['pianificare', 'planen'],
+    ['il tentativo', 'der Versuch'],
+    ['tentare', 'versuchen'],
+    ['il passo', 'der Schritt'],
+    ['il risultato', 'das Ergebnis'],
+    ['a lungo termine', 'langfristig'],
+  ]},
+
+  { thema: 'Mehr Wörter: Lebenspläne', stufe: 'B1', woerter: [
+    ['mettere da parte', 'zurücklegen (Geld sparen)'],
+    ['stabile', 'stabil; fest'],
+    ['divorziare', 'sich scheiden lassen'],
+    ['mettere radici', 'Wurzeln schlagen; sesshaft werden'],
+  ]},
+
+  { thema: 'Mehr Wörter: Studium', stufe: 'B1', woerter: [
+    ['il corso di laurea', 'der Studiengang'],
+    ['imparare a memoria', 'auswendig lernen'],
+    ['gli appunti', 'die Notizen (Mitschrift)'],
+    ['la media', 'der Durchschnitt'],
+    ['bocciare', 'durchfallen lassen (essere bocciato = durchfallen)'],
+    ['superare', 'bestehen (Prüfung); überwinden'],
+  ]},
+
+  { thema: 'Mehr Wörter: Leben im Ausland', stufe: 'B1', woerter: [
+    ["l'immigrato", 'der Einwanderer'],
+    ['la lingua madre', 'die Muttersprache'],
+    ['la patria', 'die Heimat; das Vaterland'],
+    ["il paese d'origine", 'das Herkunftsland'],
+    ['accogliere', 'aufnehmen; empfangen'],
+    ['integrarsi', 'sich integrieren'],
+    ['il rientro', 'die Rückkehr (nach Hause)'],
+  ]},
+
+  { thema: 'Mehr Wörter: Wünsche', stufe: 'B1', woerter: [
+    ['la fantasia', 'die Fantasie'],
+    ['fantastico', 'fantastisch'],
+    ['avverarsi', 'wahr werden (Traum)'],
+    ['esaudire', 'erfüllen (einen Wunsch)'],
+    ['la meraviglia', 'das Wunder; das Staunen'],
+    ['la barca a vela', 'das Segelboot'],
+    ['girare il mondo', 'die Welt bereisen'],
+    ['fare fortuna', 'reich werden; sein Glück machen'],
+  ]},
+
+  { thema: 'Mehr Wörter: Traumhaus', stufe: 'B1', woerter: [
+    ['il soffitto', 'die Zimmerdecke'],
+    ['il pavimento', 'der Fußboden'],
+    ['la parete', 'die Wand'],
+    ["l'inquilino", 'der Mieter'],
+    ['la camera degli ospiti', 'das Gästezimmer'],
+    ['la soffitta', 'der Dachboden'],
+    ['il tetto', 'das Dach'],
+  ]},
+
+  { thema: 'Mehr Wörter: Höflich bitten', stufe: 'B1', woerter: [
+    ['il permesso', 'die Erlaubnis'],
+    ['il rispetto', 'der Respekt'],
+    ['il ringraziamento', 'der Dank'],
+    ['interrompere', 'unterbrechen'],
+    ['il disturbo', 'die Störung'],
+    ['fare un favore', 'einen Gefallen tun'],
+    ['grato', 'dankbar'],
+    ['insistere', 'darauf bestehen; nicht lockerlassen'],
+  ]},
+
+  { thema: 'Mehr Wörter: Geld', stufe: 'B1', woerter: [
+    ['i contanti', 'das Bargeld'],
+    ['il saldo', 'der Kontostand'],
+    ['la busta paga', 'die Gehaltsabrechnung'],
+    ["l'assegno", 'der Scheck'],
+    ['indebitarsi', 'sich verschulden'],
+    ['fare i conti', 'abrechnen; nachrechnen'],
+  ]},
+
+  { thema: 'Mehr Wörter: Am Telefon', stufe: 'B1', woerter: [
+    ['caricare', 'aufladen; laden'],
+    ['spento', 'ausgeschaltet; aus'],
+    ['acceso', 'eingeschaltet; an'],
+    ['lasciare un messaggio', 'eine Nachricht hinterlassen'],
+    ['il credito', 'das Guthaben'],
+    ['il messaggino', 'die Kurznachricht (SMS)'],
+    ['irraggiungibile', 'nicht erreichbar'],
+    ['cade la linea', 'die Verbindung bricht ab'],
+  ]},
+
+  { thema: 'Mehr Wörter: Telefonieren', stufe: 'B1', woerter: [
+    ['il messaggio vocale', 'die Sprachnachricht'],
+    ['la suoneria', 'der Klingelton'],
+    ['il contatto', 'der Kontakt'],
+    ['la rubrica', 'das Adressbuch (im Handy)'],
+    ['bloccare', 'sperren; blockieren'],
+    ['gli auricolari', 'die Kopfhörer (im Ohr)'],
+    ['il volume', 'die Lautstärke'],
+    ['silenzioso', 'lautlos; leise'],
+  ]},
+
+  { thema: 'Mehr Wörter: Im Büro', stufe: 'B1', woerter: [
+    ['urgente', 'dringend'],
+    ['la pausa pranzo', 'die Mittagspause'],
+    ['il verbale', 'das Protokoll'],
+    ['il collaboratore', 'der Mitarbeiter'],
+    ["l'ordine del giorno", 'die Tagesordnung'],
+    ['delegare', 'delegieren; übertragen'],
+    ['la trasferta', 'die Dienstreise'],
+  ]},
+
+  { thema: 'Mehr Wörter: Freizeit', stufe: 'B1', woerter: [
+    ['il divertimento', 'der Spaß; das Vergnügen'],
+    ['il videogioco', 'das Videospiel'],
+    ['sdraiarsi', 'sich hinlegen'],
+    ['oziare', 'faulenzen'],
+    ['la noia', 'die Langeweile'],
+    ['distrarsi', 'sich ablenken'],
+  ]},
+
   // ==================== B2 ====================
   { thema: 'Lektion 29: Träume', stufe: 'B2', woerter: [
     ['la lotteria', 'die Lotterie'],

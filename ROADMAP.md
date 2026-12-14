@@ -90,7 +90,7 @@
 | **Reiseroute als Startseite (13.12.)** | Die Seite „Heute“ ist weg: Die App startet direkt mit „Il mio viaggio“. Leise-Knopf und Tipp oben, unter der Fahrkarte steht, was heute zuerst kommt, Knopf „Los“/„Weitermachen“. Leiste unten mit 4 Reitern. Dazu: Silben-Kacheln richtig getrennt (pull · man), keine englischen Wörter mehr beim Silben-Bauen. Symbole unter „Üben“ als Briefmarken in Ocker (Entwurf 12). Vergangenheit (ho mangiato / sono andata): je 16 statt 8 Übungen | ✅ – wartet auf Nicoles Blick |
 | **Kleinigkeiten (13./14.12.)** | Diktat: Knopf „Kacheln“, wenn die Stimme schwer zu verstehen ist. Wortpaare: gefundene Paare in hellem Ton der Knopf-Farbe. Keine Lücken mit Befehlsform vor Lektion 42. Sätze für Lektion 31 und 32 – ganz A1 hat Beispielsätze | ✅ |
 | **Sprechen (14.12.)** | Üben → „Sprechen“ (nur dort, nie in den Lektionen): Sätze nachsprechen oder einen deutschen Satz auf Italienisch sagen. Safari schreibt mit (Spracherkennung, Stimme geht dafür an Apple), die App zeigt, welche Wörter verstanden wurden. Ohne Erkennung: Mikrofon der Tastatur. Ohne Wertung | ✅ – wartet auf Nicoles Blick |
-| **Mehr Wörter für B1/B2** | Ziel ca. 4 000 Wörter: neue kurze Wort-Lektionen und mehr Wörter in den vorhandenen B1/B2-Lektionen | ⏳ |
+| **Mehr Wörter für B1/B2** | Ziel ca. 4 000 Wörter: neue kurze Wort-Lektionen und mehr Wörter in den vorhandenen B1/B2-Lektionen. Etappe 1 (14.12.): 81 Wörter in Lektion 19–21 und ihren kurzen Lektionen (B1) – jetzt 2 441 Wörter | ⏳ |
 
 Konzept: [docs/superpowers/specs/2026-11-14-lektionen-design.md](docs/superpowers/specs/2026-11-14-lektionen-design.md)
 

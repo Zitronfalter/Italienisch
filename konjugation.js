@@ -148,7 +148,7 @@ const Konjugation = (() => {
     'stupire', 'suggerire', 'trasferire', 'riferire', 'inserire', 'gestire', 'condire', 'definire', 'diminuire',
     'distribuire', 'contribuire', 'istruire', 'punire', 'reagire', 'agire', 'sostituire', 'arrossire', 'favorire',
     'tradire', 'unire', 'riunire', 'zittire', 'chiarire', 'arricchire', 'impallidire', 'svanire', 'fiorire',
-    'proibire', 'esaurire', 'abolire', 'approfondire', 'interferire', 'gradire', 'infastidire', 'innervosire',
+    'proibire', 'esaurire', 'esaudire', 'abolire', 'approfondire', 'interferire', 'gradire', 'infastidire', 'innervosire',
     'ammonire', 'custodire', 'rapire', 'sbalordire', 'scolpire', 'smarrire', 'stabilire',
     'starnutire', 'tossire', 'ingrandire', 'demolire', 'insaporire', 'arrostire', 'ferire', 'applaudire',
     'imbiondire', 'smentire', 'concepire', 'differire', 'percepire', 'attribuire',

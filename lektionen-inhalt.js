@@ -228,7 +228,7 @@ var LEKTIONEN = [
     woerter: [
       'il futuro', 'il corso', 'cambiare', 'sperare', "l'università", 'decidere', "l'appartamento", 'trasferirsi',
       "l'estero", 'organizzare', 'studiare', 'la lingua', 'cercare', 'trovare', 'il mese', 'settembre', 'forse',
-      'insieme', 'pensare', 'difficile', 'facile', 'la vita',
+      'insieme', 'pensare', 'difficile', 'facile', 'la vita', 'pianificare', 'il tentativo', 'tentare', 'il passo', 'il risultato', 'a lungo termine',
     ],
     kapitel: ['futuro'],
     texte: ['progetti'],
@@ -237,7 +237,7 @@ var LEKTIONEN = [
     id: 'l20', nr: 20, titel: 'Una casa al mare', situation: 'Wünsche und Träume, höflich bitten', stufe: 'B1', art: 'lektion',
     woerter: [
       'il sogno', 'il desiderio', 'desiderare', 'ricco', 'tranquillo', 'il silenzio', 'il cielo', 'la barca', 'magari',
-      'invece', 'smettere', 'preferire', 'aiutare', 'i soldi', 'la finestra', 'la cucina', 'dare', 'sapere', 'senza', 'usare',
+      'invece', 'smettere', 'preferire', 'aiutare', 'i soldi', 'la finestra', 'la cucina', 'dare', 'sapere', 'senza', 'usare', 'la fantasia', 'fantastico', 'avverarsi', 'esaudire', 'la meraviglia', 'la barca a vela', 'girare il mondo', 'fare fortuna',
     ],
     kapitel: ['condizionale'],
     texte: ['desideri'],
@@ -254,7 +254,7 @@ var LEKTIONEN = [
     woerter: [
       'stare', 'il messaggio', 'la riunione', 'richiamare', 'il numero', 'ripetere', 'la chiamata', 'disturbare',
       'il cellulare', 'chiamare', 'rispondere', 'aspettare', 'adesso', 'pronto', 'mandare', 'scrivere', 'la parola',
-      'capire', 'scusa', 'va bene',
+      'capire', 'scusa', 'va bene', 'caricare', 'spento', 'acceso', 'lasciare un messaggio', 'il credito', 'il messaggino', 'irraggiungibile', 'cade la linea',
     ],
     kapitel: ['gerundio'],
     texte: ['telefono'],

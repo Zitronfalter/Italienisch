@@ -98,6 +98,25 @@ Konzept: [docs/superpowers/specs/2026-11-14-lektionen-design.md](docs/superpower
 
 ---
 
+## 🎯 Ziel: wirklich B2 (Plan vom 14.12.2026)
+
+Nicoles Ziel: am Ende echtes B2 können (ohne Zertifikat). Reihenfolge:
+
+| Nr. | Was | Warum | Stand |
+|---|---|---|:---:|
+| 1 | **Wörter fertig machen:** Etappe 4–6 für die B2-Lektionen, dann neue kurze Wort-Lektionen mit Texten | B2 braucht ca. 4 000 Wörter (jetzt 2 589) | ⏳ |
+| 2 | **Beispielsätze für A2–B2** (5 Sätze pro neuem Wort, wie in A1) | Wörter sitzen erst im Satz | ⬜ |
+| 3 | **Mehr Grammatik-Übungen** in den späten Kapiteln (Befehlsform, lo/la, congiuntivo …): 8 → 16–20 | Die schweren Kapitel haben die wenigsten Übungen | ⬜ |
+| 4 | **Längere, echte Lesetexte B2** (Zeitungsartikel, Meinungstexte, Erzählungen) | B2 = auch lange Texte verstehen | ⬜ |
+| 5 | **Schreiben üben:** kurze freie Aufgaben (Beschwerde, Meinung …) mit Musterlösung und Checkliste zum Selbstprüfen | B2 = eigene Texte schreiben | ⬜ – erst ab B1 nötig |
+| 6 | **Sprechen für B2:** Meinung sagen, Bild beschreiben, erzählen – mit Musterantworten (unter „Üben“) | Nachsprechen reicht nur bis etwa B1 | ⬜ – erst ab B1 nötig |
+
+**Außerhalb der App (kostenlos):** echte Stimmen hören (RaiPlay, Podcasts, Serien mit italienischen Untertiteln) und echte Gespräche (Tandem-Partner, z. B. über Tandem-Apps oder die VHS) – ohne beides kein echtes B2.
+
+**Nach B2:** C1 lernt man vor allem mit echten Büchern, Nachrichten und Gesprächen – da hilft eine App kaum noch.
+
+---
+
 ## 💡 Ideen für später
 
 - 📰 Mehr Zeitungstexte für B2

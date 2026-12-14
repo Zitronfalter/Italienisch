@@ -205,10 +205,16 @@ const Lesen = (() => {
       .sort((a, b) => guete(b) - guete(a));
   }
 
+  // Wahl „Stimme aus den iPhone-Einstellungen“: keine Stimme vorgeben, nur die Sprache.
+  // Dann nimmt das Gerät vielleicht seine eingestellte italienische Stimme (Safari meldet
+  // der App oft nur eine Stimme, z. B. Alice, obwohl mehr geladen sind).
+  const STIMME_GERAET = 'geraet';
+
   function stimmeSuchen() {
     const liste = italienischeStimmen();
     const gewuenscht = (Speicher.daten.einstellungen || {}).stimme;
-    stimme = liste.find((s) => s.name === gewuenscht) || liste[0] || null;
+    stimme = gewuenscht === STIMME_GERAET ? null
+      : liste.find((s) => s.name === gewuenscht) || liste[0] || null;
   }
   if (kannSprechen) {
     stimmeSuchen();
@@ -225,6 +231,7 @@ const Lesen = (() => {
 
   function stimmeName(art = '') {
     if (art) return (Speicher.daten.einstellungen || {})['stimme' + art] || '';
+    if ((Speicher.daten.einstellungen || {}).stimme === STIMME_GERAET) return STIMME_GERAET;
     return stimme ? stimme.name : '';
   }
 
@@ -367,7 +374,7 @@ const Lesen = (() => {
 
   function hatItalienischeStimme() {
     if (!stimme) stimmeSuchen();
-    return Boolean(stimme);
+    return Boolean(stimme) || (stimmeName() === STIMME_GERAET && italienischeStimmen().length > 0);
   }
 
   function stopp() {
@@ -416,7 +423,7 @@ const Lesen = (() => {
     set kannSprechen(wert) { geraetKann = Boolean(wert); },
     leise, leiseSetzen,
     sprich, stopp, wennStill, hatItalienischeStimme, teile, satzMit,
-    italienischeStimmen, stimmeWaehlen, stimmeName, tempo, tempoWaehlen, tempoStufe, geschlecht,
+    italienischeStimmen, STIMME_GERAET, stimmeWaehlen, stimmeName, tempo, tempoWaehlen, tempoStufe, geschlecht,
     stand, ergebnisSpeichern, anzahlVerstanden,
   };
 })();

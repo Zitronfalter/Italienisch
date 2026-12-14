@@ -40,3 +40,11 @@ test('tempo: alte Werte bleiben gültig, Standard 0.85', () => {
   k.Lesen.tempoWaehlen(0.7);
   assert.strictEqual(k.Lesen.tempo(), 0.7);
 });
+
+test('Stimme aus den iPhone-Einstellungen: wird gemerkt, normale Stimme danach wieder wählbar', () => {
+  k.Lesen.stimmeWaehlen(k.Lesen.STIMME_GERAET);
+  assert.strictEqual(k.Lesen.stimmeName(), k.Lesen.STIMME_GERAET);
+  assert.strictEqual(k.Speicher.daten.einstellungen.stimme, 'geraet');
+  k.Lesen.stimmeWaehlen('');
+  assert.notStrictEqual(k.Lesen.stimmeName(), k.Lesen.STIMME_GERAET);
+});

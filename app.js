@@ -2181,7 +2181,7 @@ function zeigeVorleseHinweis() {
   const h = el('vorlese-hinweis');
   h.textContent = Lesen.hatItalienischeStimme()
     ? 'Nichts zu hören? Schalte den Stumm-Modus aus (Glocke im Kontrollzentrum) und dreh die Lautstärke hoch.'
-    : 'Keine italienische Stimme gefunden. Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Italienisch → eine Stimme laden. Und: Stumm-Modus aus, Lautstärke hoch.';
+    : 'Keine italienische Stimme gefunden. In den iPhone-Einstellungen oben „Stimmen“ suchen → Italienisch → eine Stimme laden. Und: Stumm-Modus aus, Lautstärke hoch.';
   h.hidden = false;
 }
 Lesen.wennStill(zeigeVorleseHinweis);
@@ -2208,10 +2208,16 @@ function fuelleStimmWahl() {
       o.textContent = s.name;
       wahl.appendChild(o);
     }
+    if (!art) {
+      const o = document.createElement('option');
+      o.value = Lesen.STIMME_GERAET;
+      o.textContent = 'Stimme aus den iPhone-Einstellungen';
+      wahl.appendChild(o);
+    }
     wahl.value = Lesen.stimmeName(art);
   });
-  // Stimmen-Auswahl nur zeigen, wenn es mehr als eine italienische Stimme gibt
-  document.querySelectorAll('[data-stimmen-teil]').forEach((x) => { x.hidden = stimmen.length < 2; });
+  // Stimmen-Auswahl zeigen, sobald es eine italienische Stimme gibt (dazu kommt immer „aus den iPhone-Einstellungen“)
+  document.querySelectorAll('[data-stimmen-teil]').forEach((x) => { x.hidden = stimmen.length < 1; });
 }
 // Aussehen (Hintergrund, Regler)
 el('einst-grund').addEventListener('change', (e) => {

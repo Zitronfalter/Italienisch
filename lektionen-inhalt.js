@@ -348,7 +348,7 @@ var LEKTIONEN = [
     id: 'l29', nr: 29, titel: 'Se vincessi un milione…', situation: 'Träumen: Was wäre, wenn …', stufe: 'B2', art: 'lektion',
     woerter: [
       'la lotteria', 'vincere', 'il milione', 'regalare', 'la villa', 'girare', 'povero', 'la differenza', 'la felicità',
-      'immaginare', 'fortunato', 'la fortuna', 'il lusso', 'semplice', 'davvero', 'il posto', 'quasi', 'niente', 'stesso',
+      'immaginare', 'fortunato', 'la fortuna', 'il lusso', 'semplice', 'davvero', 'il posto', 'quasi', 'niente', 'stesso', 'realizzare un sogno', 'sperperare', 'il sogno nel cassetto', 'spensierato', 'benestante', 'la sicurezza economica',
     ],
     kapitel: ['congiuntivo-imperfetto'],
     texte: ['lotteria'],
@@ -357,7 +357,7 @@ var LEKTIONEN = [
     id: 'l30', nr: 30, titel: 'Un viaggio sfortunato', situation: 'Was man hätte tun sollen', stufe: 'B2', art: 'lektion',
     woerter: [
       'sfortunato', 'lo sciopero', 'cancellare', 'il volo', 'la coincidenza', 'il bagaglio', 'la coda', 'avvisare',
-      'arrabbiato', 'peccato', 'scegliere', 'il consiglio', 'la colpa', 'nessuno', 'luglio', 'marzo',
+      'arrabbiato', 'peccato', 'scegliere', 'il consiglio', 'la colpa', 'nessuno', 'luglio', 'marzo', 'il contrattempo', 'stressante', 'bloccato', "l'odissea", 'il disservizio',
     ],
     kapitel: ['condizionale-passato'],
     texte: ['viaggio-sfortunato'],
@@ -367,7 +367,7 @@ var LEKTIONEN = [
     woerter: [
       'il furto', 'il ladro', 'rubare', 'la gioielleria', 'il testimone', 'notare', 'scappare', "l'indagine",
       'il vicino di casa', 'la telecamera', 'il gioiello', "l'allarme", 'arrestare', 'probabilmente', 'il quartiere',
-      'disperato',
+      'disperato', 'il sospetto', 'sospettare', 'la fuga', 'il movente', "l'impronta digitale", 'la scena del crimine', 'il colpo',
     ],
     kapitel: ['congiuntivo-passato'],
     texte: ['furto'],

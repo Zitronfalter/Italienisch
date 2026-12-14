@@ -3204,6 +3204,126 @@ const WORTSCHATZ_THEMEN = [
     ['la costanza', 'die Ausdauer; die Beständigkeit'],
   ]},
 
+  { thema: 'Mehr Wörter: Träume und Geld', stufe: 'B2', woerter: [
+    ['realizzare un sogno', 'einen Traum verwirklichen'],
+    ['sperperare', 'verprassen; verschwenden'],
+    ['il sogno nel cassetto', 'der heimliche Traum'],
+    ['spensierato', 'sorglos'],
+    ['benestante', 'wohlhabend'],
+    ['la sicurezza economica', 'die finanzielle Sicherheit'],
+  ]},
+
+  { thema: 'Mehr Wörter: Glücksspiel', stufe: 'B2', woerter: [
+    ['la vincita', 'der Gewinn (im Spiel)'],
+    ['il montepremi', 'der Jackpot; die Gewinnsumme'],
+    ['la schedina', 'der Tippschein'],
+    ["il gioco d'azzardo", 'das Glücksspiel'],
+    ['tentare la fortuna', 'sein Glück versuchen'],
+    ['la dipendenza', 'die Sucht; die Abhängigkeit'],
+  ]},
+
+  { thema: 'Mehr Wörter: Charakter', stufe: 'B2', woerter: [
+    ['presuntuoso', 'überheblich'],
+    ['permaloso', 'leicht beleidigt'],
+    ['impulsivo', 'impulsiv'],
+    ['riservato', 'zurückhaltend'],
+    ['estroverso', 'offen; extrovertiert'],
+    ['introverso', 'verschlossen; introvertiert'],
+    ['leale', 'treu; loyal'],
+    ['ipocrita', 'heuchlerisch'],
+    ['invidioso', 'neidisch'],
+  ]},
+
+  { thema: 'Mehr Wörter: Helfen und Gesellschaft', stufe: 'B2', woerter: [
+    ["l'emarginazione", 'die Ausgrenzung'],
+    ['i diritti umani', 'die Menschenrechte'],
+    ['la raccolta fondi', 'die Spendensammlung'],
+    ['il senzatetto', 'der Obdachlose'],
+    ['il rifugiato', 'der Flüchtling'],
+    ["l'accoglienza", 'die Aufnahme; der Empfang'],
+    ['contribuire', 'beitragen'],
+    ['impegnarsi', 'sich engagieren; sich bemühen'],
+  ]},
+
+  { thema: 'Mehr Wörter: Reisepech', stufe: 'B2', woerter: [
+    ['il contrattempo', 'der Zwischenfall'],
+    ['stressante', 'stressig'],
+    ['bloccato', 'festsitzend; blockiert'],
+    ["l'odissea", 'die Odyssee'],
+    ['il disservizio', 'die Panne (beim Service)'],
+  ]},
+
+  { thema: 'Mehr Wörter: Fliegen', stufe: 'B2', woerter: [
+    ['il bagaglio a mano', 'das Handgepäck'],
+    ["l'atterraggio", 'die Landung'],
+    ['il decollo', 'der Abflug; der Start (Flugzeug)'],
+    ['atterrare', 'landen'],
+    ['decollare', 'starten (Flugzeug)'],
+    ['la turbolenza', 'die Turbulenz'],
+    ['il terminal', 'das Terminal'],
+  ]},
+
+  { thema: 'Mehr Wörter: Fehler und Verzeihen', stufe: 'B2', woerter: [
+    ['il perdono', 'die Vergebung'],
+    ['rimediare', 'wiedergutmachen'],
+    ['il senno di poi', 'die Klugheit im Nachhinein'],
+    ['pentito', 'reumütig'],
+    ['imparare dagli errori', 'aus Fehlern lernen'],
+    ['chiedere scusa', 'um Entschuldigung bitten'],
+  ]},
+
+  { thema: 'Mehr Wörter: Auf der Straße', stufe: 'B2', woerter: [
+    ['sorpassare', 'überholen'],
+    ['il sorpasso', 'das Überholen'],
+    ['la corsia', 'die Fahrspur'],
+    ['il tamponamento', 'der Auffahrunfall'],
+    ['la segnaletica', 'die Beschilderung'],
+    ['la carreggiata', 'die Fahrbahn'],
+    ['il serbatoio', 'der Tank'],
+    ['la spia', 'die Warnleuchte'],
+  ]},
+
+  { thema: 'Mehr Wörter: Ermittlung', stufe: 'B2', woerter: [
+    ['il sospetto', 'der Verdacht'],
+    ['sospettare', 'verdächtigen'],
+    ['la fuga', 'die Flucht'],
+    ['il movente', 'das Tatmotiv'],
+    ["l'impronta digitale", 'der Fingerabdruck'],
+    ['la scena del crimine', 'der Tatort'],
+    ['il colpo', 'der Coup; der Schlag'],
+  ]},
+
+  { thema: 'Mehr Wörter: Vor Gericht', stufe: 'B2', woerter: [
+    ['il processo', 'der Prozess (vor Gericht)'],
+    ['il giudice', 'der Richter'],
+    ['il tribunale', 'das Gericht'],
+    ['condannare', 'verurteilen'],
+    ['la condanna', 'die Verurteilung; die Strafe'],
+    ['il carcere', 'das Gefängnis'],
+    ["l'accusa", 'die Anklage; der Vorwurf'],
+    ['accusare', 'beschuldigen; anklagen'],
+    ['innocente', 'unschuldig'],
+  ]},
+
+  { thema: 'Mehr Wörter: Schmuck', stufe: 'B2', woerter: [
+    ['lo smeraldo', 'der Smaragd'],
+    ['la spilla', 'die Brosche'],
+    ['il ciondolo', 'der Anhänger (Schmuck)'],
+    ['il lucchetto', 'das Vorhängeschloss'],
+    ["l'antifurto", 'die Diebstahlsicherung'],
+  ]},
+
+  { thema: 'Mehr Wörter: Zeitung und Presse', stufe: 'B2', woerter: [
+    ["l'inviato", 'der Korrespondent'],
+    ['la prima pagina', 'die Titelseite'],
+    ["l'editoriale", 'der Leitartikel'],
+    ['la tiratura', 'die Auflage (Zeitung)'],
+    ['la smentita', 'das Dementi'],
+    ['la censura', 'die Zensur'],
+    ['la libertà di stampa', 'die Pressefreiheit'],
+    ['la conferenza stampa', 'die Pressekonferenz'],
+  ]},
+
 ];
 
 // ---------- Ab hier: Liste für die App bauen ----------

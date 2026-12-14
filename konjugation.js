@@ -156,7 +156,7 @@ const Konjugation = (() => {
   // Regelmäßige -ere-Verben, die wir kennen (sonst Hinweis: „kann Ausnahmen haben“)
   const ERE_REGEL = [
     'credere', 'vendere', 'rivendere', 'ricevere', 'ripetere', 'temere', 'battere', 'combattere', 'sbattere',
-    'abbattere', 'cedere', 'procedere', 'precedere', 'godere', 'premere', 'spremere', 'riflettere', 'potere',
+    'abbattere', 'cedere', 'accedere', 'procedere', 'precedere', 'godere', 'premere', 'spremere', 'riflettere', 'potere',
     'splendere', 'risplendere', 'esistere', 'insistere', 'resistere', 'assistere', 'consistere', 'persistere',
     'dipendere', 'appendere', 'sospendere', 'spendere', 'attendere', 'intendere', 'pretendere', 'stendere',
     'estendere', 'tendere', 'prendere', 'riprendere', 'sorprendere', 'comprendere', 'apprendere', 'rendere',

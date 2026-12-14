@@ -301,7 +301,7 @@ var LEKTIONEN = [
     woerter: [
       "l'opinione", 'il turista', 'il turismo', 'giusto', 'il centro', 'la tassa', 'proteggere', "l'ambiente",
       'necessario', 'sembrare', 'il motivo', 'la soluzione', 'credere', 'la gente', 'vero', 'sbagliato', 'la situazione',
-      'tutti', 'chi',
+      'tutti', 'chi', 'il turismo di massa', 'rovinare', 'limitare', 'il numero chiuso', 'negativo', 'positivo', 'esagerare', 'insomma',
     ],
     kapitel: ['congiuntivo'],
     texte: ['venezia'],
@@ -311,7 +311,7 @@ var LEKTIONEN = [
     woerter: [
       'il quadro', 'il teatro', 'costruire', 'scoprire', 'il secolo', 'antico', 'il pubblico', 'il visitatore',
       'la polizia', 'la mostra', "l'artista", 'famoso', 'restaurare', "l'articolo", 'la storia', 'il giornale', 'aprire',
-      'chiudere', 'durante', 'il mondo', 'dietro',
+      'chiudere', 'durante', 'il mondo', 'dietro', 'il dipinto', 'esporre', 'la scoperta',
     ],
     kapitel: ['passivo'],
     texte: ['quadro'],
@@ -320,7 +320,7 @@ var LEKTIONEN = [
     id: 'l27', nr: 27, titel: 'Una gita in montagna', situation: 'Einen Ausflug planen', stufe: 'B1', art: 'lektion',
     woerter: [
       'la gita', 'il bosco', 'il sentiero', 'lo zaino', "l'ombrello", 'le previsioni', 'la cima', 'la vista', 'il rifugio',
-      'pericoloso', 'sicuro', 'il temporale', 'camminare', 'correre', 'sopra', 'sotto', 'tra', 'fuori', 'grigio',
+      'pericoloso', 'sicuro', 'il temporale', 'camminare', 'correre', 'sopra', 'sotto', 'tra', 'fuori', 'grigio', 'la fatica', 'il dislivello',
     ],
     kapitel: ['periodo-reale'],
     texte: ['gita'],
@@ -330,7 +330,7 @@ var LEKTIONEN = [
     woerter: [
       'il reclamo', 'funzionare', 'rotto', 'il rimborso', 'il cliente', 'il direttore', 'la garanzia', 'purtroppo',
       'controllare', 'la caffettiera', 'lo scontrino', 'la carta di credito', 'economico', 'spendere', 'aperto', 'chiuso',
-      'il sacchetto', 'il supermercato',
+      'il sacchetto', 'il supermercato', 'il disagio',
     ],
     kapitel: ['imperativo-pronomi'],
     texte: ['reclamo'],

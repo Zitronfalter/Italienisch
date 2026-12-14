@@ -2533,6 +2533,132 @@ const WORTSCHATZ_THEMEN = [
     ['la scelta di vita', 'die Lebensentscheidung'],
   ]},
 
+  { thema: 'Mehr Wörter: Meinung', stufe: 'B1', woerter: [
+    ['il turismo di massa', 'der Massentourismus'],
+    ['rovinare', 'ruinieren; kaputtmachen'],
+    ['limitare', 'begrenzen'],
+    ['il numero chiuso', 'die Zugangsbeschränkung'],
+    ['negativo', 'negativ'],
+    ['positivo', 'positiv'],
+    ['esagerare', 'übertreiben'],
+    ['insomma', 'kurz gesagt; also'],
+  ]},
+
+  { thema: 'Mehr Wörter: Venedig und Tourismus', stufe: 'B1', woerter: [
+    ["l'acqua alta", 'das Hochwasser (in Venedig)'],
+    ['la basilica', 'die Basilika'],
+    ['fare la coda', 'Schlange stehen'],
+  ]},
+
+  { thema: 'Mehr Wörter: Meinungen', stufe: 'B1', woerter: [
+    ['negare', 'leugnen; verneinen'],
+    ['il parere', 'die Ansicht'],
+    ['condividere', 'teilen (auch eine Meinung)'],
+    ['obiettare', 'einwenden'],
+    ['il compromesso', 'der Kompromiss'],
+    ['ragionevole', 'vernünftig'],
+    ['assurdo', 'absurd'],
+    ['evidente', 'offensichtlich'],
+  ]},
+
+  { thema: 'Mehr Wörter: Gesellschaft und Politik', stufe: 'B1', woerter: [
+    ["l'elettore", 'der Wähler'],
+    ['lo Stato', 'der Staat'],
+    ['le tasse', 'die Steuern'],
+    ['la riforma', 'die Reform'],
+    ['la minoranza', 'die Minderheit'],
+    ['la Costituzione', 'die Verfassung'],
+    ["l'opposizione", 'die Opposition'],
+    ['il presidente', 'der Präsident'],
+  ]},
+
+  { thema: 'Mehr Wörter: Kultur und Zeitung', stufe: 'B1', woerter: [
+    ['il dipinto', 'das Gemälde'],
+    ['esporre', 'ausstellen'],
+    ['la scoperta', 'die Entdeckung'],
+  ]},
+
+  { thema: 'Mehr Wörter: Kunstwerke', stufe: 'B1', woerter: [
+    ['lo scultore', 'der Bildhauer'],
+    ['il ritratto', 'das Porträt'],
+    ['lo stile', 'der Stil'],
+    ['il Barocco', 'der Barock'],
+    ['ammirare', 'bewundern'],
+    ['geniale', 'genial'],
+  ]},
+
+  { thema: 'Mehr Wörter: Geschichte', stufe: 'B1', woerter: [
+    ["l'unità d'Italia", 'die Einigung Italiens'],
+    ['le rovine', 'die Ruinen'],
+  ]},
+
+  { thema: 'Mehr Wörter: Sammeln und Wert', stufe: 'B1', woerter: [
+    ['collezionare', 'sammeln'],
+    ['il mercatino delle pulci', 'der Flohmarkt'],
+    ["l'antiquario", 'der Antiquitätenhändler'],
+    ['il pezzo unico', 'das Einzelstück'],
+    ['la stima', 'die Schätzung; die Wertschätzung'],
+    ["vendere all'asta", 'versteigern'],
+  ]},
+
+  { thema: 'Mehr Wörter: Ausflug', stufe: 'B1', woerter: [
+    ['la fatica', 'die Anstrengung; die Mühe'],
+    ['il dislivello', 'der Höhenunterschied'],
+  ]},
+
+  { thema: 'Mehr Wörter: Sicher wandern', stufe: 'B1', woerter: [
+    ['scivolare', 'ausrutschen'],
+    ['il fischietto', 'die Trillerpfeife'],
+  ]},
+
+  { thema: 'Mehr Wörter: Wilde Tiere', stufe: 'B1', woerter: [
+    ['il cinghiale', 'das Wildschwein'],
+    ['il gufo', 'die Eule'],
+    ['la lepre', 'der Hase'],
+    ['la vipera', 'die Viper; die Kreuzotter'],
+    ['il riccio', 'der Igel'],
+    ['il cerbiatto', 'das Rehkitz'],
+    ['la tana', 'der Bau (eines Tiers)'],
+    ['le tracce', 'die Spuren'],
+  ]},
+
+  { thema: 'Mehr Wörter: Pläne und Risiken', stufe: 'B1', woerter: [
+    ['nel caso', 'für den Fall, dass'],
+    ['il piano B', 'der Plan B'],
+    ['prevedibile', 'vorhersehbar'],
+    ['incerto', 'unsicher; ungewiss'],
+    ['coprirsi', 'sich warm anziehen; sich zudecken'],
+    ['bagnato', 'nass'],
+    ['asciutto', 'trocken'],
+  ]},
+
+  { thema: 'Mehr Wörter: Reklamation', stufe: 'B1', woerter: [
+    ['il disagio', 'die Unannehmlichkeit'],
+  ]},
+
+  { thema: 'Mehr Wörter: Reklamieren', stufe: 'B1', woerter: [
+    ['il tecnico', 'der Techniker'],
+    ['il manuale', 'die Bedienungsanleitung'],
+    ['il pezzo di ricambio', 'das Ersatzteil'],
+    ['scaduto', 'abgelaufen'],
+  ]},
+
+  { thema: 'Mehr Wörter: Online einkaufen', stufe: 'B1', woerter: [
+    ['le spese di spedizione', 'die Versandkosten'],
+    ['tracciare', 'verfolgen (eine Sendung)'],
+    ['registrarsi', 'sich registrieren'],
+    ['accedere', 'sich anmelden; Zugang haben'],
+    ['la consegna a domicilio', 'die Lieferung nach Hause'],
+    ['il codice sconto', 'der Rabattcode'],
+  ]},
+
+  { thema: 'Mehr Wörter: Auf dem Amt', stufe: 'B1', woerter: [
+    ['il numero di attesa', 'die Wartenummer'],
+    ['il bollettino', 'der Einzahlungsschein'],
+    ['il certificato di residenza', 'die Meldebescheinigung'],
+    ['il pacco in giacenza', 'das Paket zum Abholen'],
+  ]},
+
   // ==================== B2 ====================
   { thema: 'Lektion 29: Träume', stufe: 'B2', woerter: [
     ['la lotteria', 'die Lotterie'],

@@ -141,12 +141,47 @@ const Saetze = (() => {
     return n % 2 === 0 ? 'luecke' : 'it';
   }
 
+  // Befehlsform („Attraversa la piazza!“ = „Geh über den Platz!“): Satz beginnt mit der Verbform,
+  // der deutsche Satz ist keine Frage und hat vorn kein Subjekt (ich, du, wir …).
+  // „-iamo“ (Parliamo!) zählt nicht: klingt wie „wir sprechen“, das kennt man schon.
+  const SUBJEKTE = new Set(['ich', 'du', 'er', 'sie', 'es', 'wir', 'ihr', 'man']);
+  function istBefehl(s, wort) {
+    if (!/(are|ere|ire|rsi)$/.test(ohneArtikel(wort))) return false;
+    const form = formIm(s, wort).toLowerCase();
+    // vorn darf ein Anruf mit Komma stehen: „Ciao, divertiti!“
+    const it = s.it.toLowerCase();
+    const vornForm = it.startsWith(form) || it.replace(/^[^\s,]+,\s*/, '').startsWith(form);
+    if (form.endsWith('iamo') || !vornForm) return false;
+    const de = s.de.trim();
+    if (de.endsWith('?')) return false;
+    const vorn = de.split(/[\s,]+/).slice(0, 2).map((w) => w.toLowerCase());
+    return !vorn.some((w) => SUBJEKTE.has(w));
+  }
+
+  // Befehlsform schon gelernt? Ab der Lektion mit dem Kapitel „imperativ“ (oder Kapitel schon geübt)
+  function befehlBekannt() {
+    if ((Speicher.daten.fortschritt.grammatik || {}).imperativ) return true;
+    const alle = Lektionen.alle();
+    const jetzt = Lektionen.aktuelle();
+    const ab = alle.findIndex((l) => (l.kapitel || []).includes('imperativ'));
+    return Boolean(jetzt) && ab >= 0 && alle.indexOf(jetzt) >= ab;
+  }
+
   function aufgabe(id, st, optionen = {}) {
     const t = eintraege().get(id);
     if (!t) return null;
-    const s = satzWaehlen(id, t.eintrag, st);
+    let s = satzWaehlen(id, t.eintrag, st);
+    let modus = modusFuer(id, st);
+    // Lücke nur mit Formen, die man kennt: vor dem Kapitel Befehlsform lieber ein anderer Satz,
+    // gibt es keinen, den Satz mit Kacheln legen statt tippen
+    if (modus === 'luecke' && istBefehl(s, t.eintrag.wort) && !befehlBekannt()) {
+      const andere = t.eintrag.saetze.filter((x) => !istBefehl(x, t.eintrag.wort));
+      const frei = andere.filter((x) => x.it !== zuletzt.get(id)
+        && !Wiederholung.heuteGeloest({ art: 'satz', satz: x }));
+      if (andere.length) s = mischen(frei.length ? frei : andere)[0];
+      else modus = 'it';
+    }
     zuletzt.set(id, s.it);
-    const modus = modusFuer(id, st);
     const saetze = vorrat(t.lektion);
     const satz = { it: s.it, de: s.de, form: formIm(s, t.eintrag.wort) };
     if (s.auch) satz.auch = s.auch;
@@ -326,7 +361,7 @@ const Saetze = (() => {
   }
 
   return {
-    reihenfolge, hat, stufe, aufgabe, aufgabenFuerJunge, rundenAufgaben, festigenAufgaben, aktualisieren, stufeGeschafft, hinweis, lueckenSatz, pruefe, pruefeLuecke,
+    reihenfolge, hat, stufe, aufgabe, istBefehl, befehlBekannt, aufgabenFuerJunge, rundenAufgaben, festigenAufgaben, aktualisieren, stufeGeschafft, hinweis, lueckenSatz, pruefe, pruefeLuecke,
     fundstelle, satzKacheln, deVarianten,
   };
 })();

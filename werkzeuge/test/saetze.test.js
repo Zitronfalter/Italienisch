@@ -285,3 +285,22 @@ test('Hinweis: Nomen auf -are/-ere verraten nichts, reflexive Verben in Grundfor
   assert.strictEqual(k.Saetze.hinweis(luecke('allenarsi', 'mi alleno')), 'allenarsi');
   assert.strictEqual(k.Saetze.hinweis(luecke('vestirsi', 'mi vesto')), 'vestirsi');
 });
+
+test('Befehlsform: erkannt, vor dem Kapitel „imperativ“ keine Lücke damit', () => {
+  const k = laden();
+  const s = (it, de, form) => ({ it, de, form });
+  assert.strictEqual(k.Saetze.istBefehl(s('Attraversa la piazza e vai dritto.', 'Geh über den Platz und dann geradeaus.', 'attraversa'), 'attraversare'), true);
+  assert.strictEqual(k.Saetze.istBefehl(s('Ciao, divertiti!', 'Tschüss, viel Spaß!', 'divertiti'), 'divertirsi'), true);
+  assert.strictEqual(k.Saetze.istBefehl(s('Attraverso il parco.', 'Ich gehe durch den Park.', 'attraverso'), 'attraversare'), false);
+  assert.strictEqual(k.Saetze.istBefehl(s('Parli tedesco?', 'Sprichst du Deutsch?', 'parli'), 'parlare'), false);
+  assert.strictEqual(k.Saetze.istBefehl(s('Parliamo italiano!', 'Lass uns Italienisch sprechen!', 'parliamo'), 'parlare'), false);
+  assert.strictEqual(k.Saetze.befehlBekannt(), false);
+  const id = karte(k, 'attraversare', 3);
+  for (let i = 0; i < 30; i++) {
+    const a = k.Saetze.aufgabe(id, 3);
+    if (a.modus === 'luecke') assert.ok(!a.satz.it.startsWith('Attraversa '), a.satz.it);
+  }
+  // Kapitel geübt → Befehlsform darf in die Lücke
+  k.Speicher.daten.fortschritt.grammatik = { imperativ: { geloest: [0] } };
+  assert.strictEqual(k.Saetze.befehlBekannt(), true);
+});

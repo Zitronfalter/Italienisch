@@ -744,6 +744,10 @@ button {
   margin-top: 4px;
 }
 .hoer-knoepfe[hidden] { display: none; }
+/* Sprechen: Mikrofon-Knopf über dem Feld; hört gerade zu = heller Ton der Knopf-Farbe */
+.knopf-mikro { margin-bottom: 12px; }
+.knopf-mikro[hidden] { display: none; }
+.knopf-mikro.hoert { background: color-mix(in srgb, var(--akzent) 35%, var(--flaeche)); color: var(--text); }
 /* Falsch oder vertippt: wie mit dem Stift korrigiert – Wellenlinie darunter */
 .wort-falsch {
   text-decoration: underline wavy var(--fehler);

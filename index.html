@@ -65,12 +65,16 @@
         <span class="pfeil" aria-hidden="true">›</span>
       </button>
 
-      <button class="karte karte-knopf ueben-karte" id="knopf-hoeren-start" type="button">
-        <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 9.5h17v10h-17zM7 9.5l9.5-5M14.5 13h3.5M14.5 16h3.5"/><circle cx="9" cy="14.5" r="2.6"/></svg></span>
-        <span class="karte-titel">Hören &amp; Üben</span>
-        <span class="karte-text" id="hoeren-stand-start">Wortpaare, Diktat, Sätze legen</span>
-        <span class="pfeil" aria-hidden="true">›</span>
-      </button>
+      <div class="ueben-paar">
+        <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-hoeren-start" type="button">
+          <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 9.5h17v10h-17zM7 9.5l9.5-5M14.5 13h3.5M14.5 16h3.5"/><circle cx="9" cy="14.5" r="2.6"/></svg></span>
+          <span class="karte-titel">Hören &amp; Üben</span>
+        </button>
+        <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-sprechen-start" type="button">
+          <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M8.5 20.5h7"/></svg></span>
+          <span class="karte-titel">Sprechen</span>
+        </button>
+      </div>
 
       <div class="ueben-paar">
         <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-woerterbuch" type="button">
@@ -526,6 +530,42 @@
       </div>
     </section>
 
+    <!-- Sprechen (nur unter „Üben“, sprechen.js) -->
+    <section class="screen" id="screen-sprechen" hidden>
+      <header class="kopf kopf-zeile">
+        <h2 class="kopf-klein" id="sprechen-titel">Sprechen</h2>
+        <span class="stand" id="sprechen-stand"></span>
+      </header>
+
+      <div class="karte frage-karte">
+        <p class="frage-art" id="sprechen-art"></p>
+        <p class="frage-wort frage-satz" id="sprechen-satz"></p>
+        <div class="hoer-knoepfe" id="sprechen-hoer">
+          <button class="knopf-klein" id="knopf-sprechen-play" type="button">Anhören</button>
+          <button class="knopf-klein" id="knopf-sprechen-langsam" type="button">Langsam</button>
+        </div>
+      </div>
+
+      <button class="knopf-zweit knopf-mikro" id="knopf-mikro" type="button">Sprechen</button>
+      <form class="eingabe" id="sprechen-form" autocomplete="off">
+        <input class="eingabe-feld" id="sprechen-eingabe" type="text" lang="it"
+               autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false"
+               enterkeyhint="done" placeholder="Hier steht, was erkannt wurde" aria-label="Gesagter Satz">
+      </form>
+      <p class="hinweis" id="sprechen-hinweis" hidden></p>
+
+      <div class="rueckmeldung" id="sprechen-rueck" role="status" hidden>
+        <p class="rueck-titel" id="sprechen-rueck-titel"></p>
+        <p class="rueck-text" id="sprechen-rueck-text"></p>
+      </div>
+
+      <div class="knopf-gruppe">
+        <button class="knopf-haupt" id="knopf-sprechen" type="button">Prüfen</button>
+        <button class="knopf-zweit" id="knopf-sprechen-nochmal" type="button" hidden>Nochmal sprechen</button>
+        <button class="knopf-zurueck" id="knopf-sprechen-beenden" type="button" data-zurueck="ueben">Übung beenden</button>
+      </div>
+    </section>
+
     <!-- Wörterbuch -->
     <section class="screen" id="screen-woerterbuch" hidden>
       <header class="kopf">
@@ -882,6 +922,7 @@
   <script src="wiederholung.js"></script>
   <script src="fehlertagebuch.js"></script>
   <script src="formen.js"></script>
+  <script src="sprechen.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

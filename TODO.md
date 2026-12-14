@@ -9,6 +9,7 @@
 
 ## 🟢 Jetzt ansehen (Neues zuerst)
 
+- [ ] **Sprechen ausprobieren** (App zweimal öffnen, dann Üben → „Sprechen“ neben „Hören & Üben“): Tipp auf „Sprechen“, sag den Satz, die App zeigt, was sie verstanden hat. Beim ersten Mal fragt Safari, ob es das Mikrofon benutzen darf – erlauben. Klappt die Erkennung auch in der App vom Home-Bildschirm? Wenn nicht: ins Feld tippen und das Mikrofon der Tastatur nutzen (dafür die italienische Tastatur einschalten: Einstellungen → Allgemein → Tastatur → Tastaturen). Bitte sagen, was klappt.
 - [ ] **Neue Sätze in Lektion 31 und 32 ansehen** („Cosa mi metto?“ und „Che lavoro fai?“, wenn du dort bist): je 5 Sätze zu jedem neuen Wort – damit hat ganz A1 Beispielsätze. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Diktat mit Kacheln ausprobieren** (App zweimal öffnen): Unter Üben → Hören & Üben steht beim Diktat neben „Anhören“ und „Langsam“ jetzt der Knopf „Kacheln“. Ist der Satz schwer zu verstehen, tippst du darauf und legst ihn aus Wörtern statt ihn zu schreiben – zählt ganz normal. Hilft das? Ist der Knopf gut zu finden?
 - [ ] **Mehr Übungen zur Vergangenheit** (Lektion 33 „Il fine settimana scorso“ und 37 „In vacanza“, wenn du dort bist): Die Kapitel „ho mangiato“ und „sono andata“ haben jetzt je 16 statt 8 Übungen. Klingt ein Satz komisch? Dann aufschreiben und Claude sagen.

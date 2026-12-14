@@ -3417,12 +3417,8 @@ el('knopf-test-ende').addEventListener('click', () => (test.fertig ? zeigeStart(
 
 const hoer = { aufgaben: [], nr: 0, richtig: 0, geprueft: false, fertig: false, gewaehlt: null, fehler: 0, lektion: null };
 
-function zeigeHoerenStand() {
-  const n = Uebungen.anzahlRunden();
-  el('hoeren-stand-start').textContent = n
-    ? `${n} ${n === 1 ? 'Runde' : 'Runden'} geübt`
-    : 'Wortpaare, Diktat, Sätze legen';
-}
+// Seit 14.12.2026 steht „Hören & Üben“ als kleine Karte neben „Sprechen“ – ohne Untertitel
+function zeigeHoerenStand() {}
 
 // optionen.lektion: Hör-Runde für diese Lektion (Ergebnis zählt für die Lektion)
 function starteHoeren(optionen = {}) {
@@ -3683,6 +3679,170 @@ el('knopf-hoeren-beenden').addEventListener('click', () => {
   else oeffneReiter('ueben');
 });
 el('knopf-hoeren-start').addEventListener('click', () => starteHoeren());
+
+// ---------- Sprechen (nur unter „Üben“, ohne Wertung) ----------
+// Safari schreibt über die Spracherkennung mit (it-IT); ohne Erkennung diktiert man über das
+// Mikrofon der Tastatur ins Feld. Verglichen wird mit Sprechen.vergleiche (Wort für Wort).
+
+const sprech = { aufgaben: [], nr: 0, gut: 0, geprueft: false, fertig: false, erkennung: null };
+
+function starteSprechen() {
+  const aufgaben = Sprechen.runde();
+  Object.assign(sprech, { aufgaben, nr: 0, gut: 0, fertig: false });
+  zeige('sprechen');
+  el('sprechen-titel').textContent = 'Sprechen';
+  if (!aufgaben.length) {
+    el('sprechen-art').textContent = 'Noch keine Sätze – mach erst eine Lektion.';
+    for (const id of ['sprechen-satz', 'sprechen-hoer', 'knopf-mikro', 'sprechen-form', 'knopf-sprechen']) el(id).hidden = true;
+    return;
+  }
+  zeigeSprechAufgabe();
+}
+
+function zeigeSprechAufgabe() {
+  const a = sprech.aufgaben[sprech.nr];
+  sprech.geprueft = false;
+  el('sprechen-stand').textContent = `${sprech.nr + 1} von ${sprech.aufgaben.length}`;
+  const nach = a.art === 'nach';
+  el('sprechen-art').textContent = nach ? 'Hör zu und sprich nach.' : 'Sag es auf Italienisch.';
+  el('sprechen-satz').textContent = nach ? a.satz.it : a.satz.de;
+  el('sprechen-satz').lang = nach ? 'it' : 'de';
+  el('sprechen-satz').hidden = false;
+  el('sprechen-hoer').hidden = !nach || !Lesen.kannSprechen;
+  el('knopf-mikro').hidden = !Sprechen.erkennungDa();
+  el('knopf-mikro').textContent = 'Sprechen';
+  el('sprechen-form').hidden = false;
+  const feld = el('sprechen-eingabe');
+  feld.value = '';
+  feld.readOnly = false;
+  // Ohne Erkennung: Tipp zum Tastatur-Mikrofon
+  el('sprechen-hinweis').textContent = 'Tipp ins Feld und nutze das Mikrofon der Tastatur (italienische Tastatur).';
+  el('sprechen-hinweis').hidden = Sprechen.erkennungDa();
+  el('sprechen-rueck').hidden = true;
+  el('knopf-sprechen').textContent = 'Prüfen';
+  el('knopf-sprechen').hidden = false;
+  el('knopf-sprechen-nochmal').hidden = true;
+  if (nach && Lesen.kannSprechen) sprechVorlesen(false);
+}
+
+function sprechVorlesen(langsam) {
+  const a = sprech.aufgaben[sprech.nr];
+  if (!a) return;
+  vorlesenStopp();
+  Lesen.sprich(a.satz.it, null, { langsam });
+}
+
+function erkennungStopp() {
+  if (sprech.erkennung) {
+    try { sprech.erkennung.abort(); } catch (e) { /* schon beendet */ }
+    sprech.erkennung = null;
+  }
+  el('knopf-mikro').textContent = 'Sprechen';
+  el('knopf-mikro').classList.remove('hoert');
+}
+
+// Mikrofon-Knopf: zuhören, Erkanntes ins Feld schreiben; nochmal tippen = fertig
+function mikroKlick() {
+  if (sprech.erkennung) { sprech.erkennung.stop(); return; }
+  if (sprech.geprueft) return;
+  vorlesenStopp();
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const r = new SR();
+  r.lang = 'it-IT';
+  r.interimResults = true;
+  r.continuous = false;
+  r.onresult = (e) => {
+    el('sprechen-eingabe').value = [...e.results].map((x) => x[0].transcript).join(' ').trim();
+  };
+  r.onerror = (e) => {
+    const nicht = e.error === 'not-allowed' || e.error === 'service-not-allowed';
+    el('sprechen-hinweis').textContent = nicht
+      ? 'Das Mikrofon ist nicht erlaubt. Du kannst stattdessen ins Feld tippen und das Mikrofon der Tastatur nutzen.'
+      : e.error === 'no-speech' ? 'Ich habe nichts gehört. Tipp auf „Sprechen“ und versuch es noch einmal.'
+        : 'Das hat nicht geklappt. Versuch es noch einmal oder nutze das Mikrofon der Tastatur.';
+    el('sprechen-hinweis').hidden = false;
+  };
+  r.onend = () => {
+    sprech.erkennung = null;
+    erkennungStopp();
+    if (el('sprechen-eingabe').value.trim()) sprechPruefen();
+  };
+  sprech.erkennung = r;
+  el('sprechen-hinweis').hidden = true;
+  el('knopf-mikro').textContent = 'Ich höre zu … (fertig)';
+  el('knopf-mikro').classList.add('hoert');
+  try { r.start(); } catch (e) { erkennungStopp(); }
+}
+
+function sprechPruefen() {
+  const a = sprech.aufgaben[sprech.nr];
+  const gesagt = el('sprechen-eingabe').value.trim();
+  if (!gesagt) { if (!Sprechen.erkennungDa()) el('sprechen-eingabe').focus(); return; }
+  erkennungStopp();
+  const r = Sprechen.vergleiche(gesagt, a.satz.it);
+  const gut = r.stufe !== 'falsch';
+  sprech.geprueft = true;
+  if (gut) sprech.gut += 1;
+  el('sprechen-eingabe').readOnly = true;
+  el('sprechen-eingabe').blur();
+  el('knopf-mikro').hidden = true;
+  el('sprechen-rueck').classList.toggle('falsch', !gut);
+  el('sprechen-rueck-titel').textContent = r.stufe === 'richtig' ? 'Gut verstanden.'
+    : r.stufe === 'fast' ? 'Fast alles verstanden.' : 'Noch nicht ganz.';
+  // Satz zeigen, nicht erkannte Wörter markiert (Wellenlinie wie beim Diktat)
+  const text = el('sprechen-rueck-text');
+  text.innerHTML = '';
+  const satz = document.createElement('strong');
+  satz.lang = 'it';
+  a.satz.it.split(' ').forEach((w, i) => {
+    if (i) satz.append(' ');
+    if (r.falscheStellen.includes(i)) {
+      const m = document.createElement('span');
+      m.className = 'wort-falsch';
+      m.textContent = w;
+      satz.append(m);
+    } else satz.append(w);
+  });
+  text.append(satz);
+  if (a.art === 'uebersetzen' || r.stufe !== 'richtig') text.append(document.createElement('br'), a.satz.de || '');
+  if (r.falscheStellen.length) text.append(document.createElement('br'), 'Unterstrichen: nicht verstanden – manchmal verhört sich auch das iPhone.');
+  text.hidden = false;
+  el('sprechen-rueck').hidden = false;
+  el('knopf-sprechen').textContent = 'Weiter';
+  el('knopf-sprechen-nochmal').hidden = false;
+  if (a.art === 'uebersetzen' && Lesen.kannSprechen) sprechVorlesen(false);
+}
+
+function sprechWeiter() {
+  sprech.nr += 1;
+  if (sprech.nr < sprech.aufgaben.length) { zeigeSprechAufgabe(); return; }
+  vorlesenStopp();
+  sprech.fertig = true;
+  el('sprechen-titel').textContent = 'Fertig';
+  el('sprechen-stand').textContent = '';
+  el('sprechen-art').textContent = `${sprech.gut} von ${sprech.aufgaben.length} gut verstanden`;
+  for (const id of ['sprechen-satz', 'sprechen-hoer', 'knopf-mikro', 'sprechen-form', 'sprechen-hinweis', 'sprechen-rueck', 'knopf-sprechen-nochmal']) el(id).hidden = true;
+  el('knopf-sprechen').textContent = 'Noch eine Runde';
+}
+
+el('knopf-sprechen-start').addEventListener('click', starteSprechen);
+el('knopf-mikro').addEventListener('click', mikroKlick);
+el('knopf-sprechen-play').addEventListener('click', () => sprechVorlesen(false));
+el('knopf-sprechen-langsam').addEventListener('click', () => sprechVorlesen(true));
+el('knopf-sprechen').addEventListener('click', () => {
+  if (sprech.fertig) { starteSprechen(); return; }
+  if (sprech.erkennung) { sprech.erkennung.stop(); return; }
+  sprech.geprueft ? sprechWeiter() : sprechPruefen();
+});
+el('sprechen-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  sprech.geprueft ? sprechWeiter() : sprechPruefen();
+});
+el('knopf-sprechen-nochmal').addEventListener('click', () => {
+  sprech.gut -= sprech.geprueft && !el('sprechen-rueck').classList.contains('falsch') ? 1 : 0;
+  zeigeSprechAufgabe();
+});
+el('knopf-sprechen-beenden').addEventListener('click', () => { erkennungStopp(); vorlesenStopp(); });
 
 // ---------- Aufgabenrunde („Kann ich schon“, Wiederholung) ----------
 //

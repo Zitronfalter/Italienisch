@@ -9,6 +9,7 @@
 
 ## 🟢 Jetzt ansehen (Neues zuerst)
 
+- [ ] **Neue Sätze in Lektion 31 und 32 ansehen** („Cosa mi metto?“ und „Che lavoro fai?“, wenn du dort bist): je 5 Sätze zu jedem neuen Wort – damit hat ganz A1 Beispielsätze. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Diktat mit Kacheln ausprobieren** (App zweimal öffnen): Unter Üben → Hören & Üben steht beim Diktat neben „Anhören“ und „Langsam“ jetzt der Knopf „Kacheln“. Ist der Satz schwer zu verstehen, tippst du darauf und legst ihn aus Wörtern statt ihn zu schreiben – zählt ganz normal. Hilft das? Ist der Knopf gut zu finden?
 - [ ] **Mehr Übungen zur Vergangenheit** (Lektion 33 „Il fine settimana scorso“ und 37 „In vacanza“, wenn du dort bist): Die Kapitel „ho mangiato“ und „sono andata“ haben jetzt je 16 statt 8 Übungen. Klingt ein Satz komisch? Dann aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 21–30 ansehen** (Bruschetta bis Tagesablauf, jeweils wenn du dort bist): je 5 Sätze zu jedem neuen Wort. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.

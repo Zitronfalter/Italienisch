@@ -3053,3 +3053,211 @@ SAETZE.l08a = [
     { it: 'La sera ci addormentiamo tardi.', de: 'Abends schlafen wir spät ein.', form: 'ci addormentiamo', auch: ['Wir schlafen abends spät ein.'], formen: { addormentiamo: 'addormentarsi' } },
   ] },
 ];
+
+SAETZE.l08b = [
+  // Päckchen 1
+  { wort: 'la maglietta', saetze: [
+    { it: 'Ho una maglietta nuova.', de: 'Ich habe ein neues T-Shirt.' },
+    { it: 'La maglietta è troppo piccola.', de: 'Das T-Shirt ist zu klein.' },
+    { it: 'D’estate porto sempre una maglietta.', de: 'Im Sommer trage ich immer ein T-Shirt.', auch: ['Ich trage im Sommer immer ein T-Shirt.'], formen: { porto: 'portare' } },
+    { it: 'Quanto costa questa maglietta?', de: 'Wie viel kostet dieses T-Shirt?' },
+    { it: 'Compro due magliette.', de: 'Ich kaufe zwei T-Shirts.', form: 'magliette' },
+  ] },
+  { wort: 'i pantaloni', saetze: [
+    { it: 'Questi pantaloni sono belli.', de: 'Diese Hose ist schön.' },
+    { it: 'Cerco dei pantaloni per l’estate.', de: 'Ich suche eine Hose für den Sommer.' },
+    { it: 'I pantaloni sono troppo lunghi.', de: 'Die Hose ist zu lang.' },
+    { it: 'Oggi Marco porta i pantaloni lunghi.', de: 'Heute trägt Marco eine lange Hose.', auch: ['Marco trägt heute eine lange Hose.'], formen: { porta: 'portare' } },
+    { it: 'Quanto costano i pantaloni?', de: 'Wie viel kostet die Hose?' },
+  ] },
+  { wort: 'la gonna', saetze: [
+    { it: 'Anna ha una gonna nuova.', de: 'Anna hat einen neuen Rock.' },
+    { it: 'La gonna è lunga.', de: 'Der Rock ist lang.' },
+    { it: 'Oggi porto la gonna.', de: 'Heute trage ich den Rock.', auch: ['Ich trage heute den Rock.'], formen: { porto: 'portare' } },
+    { it: 'Questa gonna è bella.', de: 'Dieser Rock ist schön.' },
+    { it: 'Cerco una gonna lunga.', de: 'Ich suche einen langen Rock.' },
+  ] },
+  { wort: 'la camicia', saetze: [
+    { it: 'Oggi Marco porta una camicia bianca.', de: 'Heute trägt Marco ein weißes Hemd.', auch: ['Marco trägt heute ein weißes Hemd.'], formen: { porta: 'portare' } },
+    { it: 'La camicia è nell’armadio.', de: 'Das Hemd ist im Schrank.' },
+    { it: 'Questa camicia è troppo grande.', de: 'Dieses Hemd ist zu groß.' },
+    { it: 'Compro una camicia per la festa.', de: 'Ich kaufe ein Hemd für die Feier.' },
+    { it: 'Anna ha due camicie nuove.', de: 'Anna hat zwei neue Blusen.', form: 'camicie', formen: { nuove: 'nuovo' } },
+  ] },
+  { wort: 'le scarpe', saetze: [
+    { it: 'Le scarpe sono nuove.', de: 'Die Schuhe sind neu.', formen: { nuove: 'nuovo' } },
+    { it: 'Queste scarpe sono troppo piccole.', de: 'Diese Schuhe sind zu klein.', formen: { piccole: 'piccolo' } },
+    { it: 'Quanto costano le scarpe?', de: 'Wie viel kosten die Schuhe?' },
+    { it: 'Le scarpe sono sotto il letto.', de: 'Die Schuhe sind unter dem Bett.' },
+    { it: 'Anna ha molte scarpe.', de: 'Anna hat viele Schuhe.', form: 'scarpe' },
+  ] },
+  // Päckchen 2
+  { wort: 'nero', saetze: [
+    { it: 'Ho una maglietta nera.', de: 'Ich habe ein schwarzes T-Shirt.', form: 'nera' },
+    { it: 'Il gatto è nero.', de: 'Die Katze ist schwarz.' },
+    { it: 'Mio fratello porta pantaloni neri.', de: 'Mein Bruder trägt eine schwarze Hose.', form: 'neri', formen: { porta: 'portare' } },
+    { it: 'Bevo il caffè nero.', de: 'Ich trinke den Kaffee schwarz.', formen: { bevo: 'bere' } },
+    { it: 'Le scarpe nere sono belle.', de: 'Die schwarzen Schuhe sind schön.', form: 'nere', formen: { nere: 'nero', belle: 'bello' } },
+  ] },
+  { wort: 'blu', saetze: [
+    { it: 'La gonna è blu.', de: 'Der Rock ist blau.' },
+    { it: 'La porta è blu.', de: 'Die Tür ist blau.' },
+    { it: 'Cerco una camicia blu.', de: 'Ich suche ein blaues Hemd.' },
+    { it: 'Ho scarpe blu.', de: 'Ich habe blaue Schuhe.' },
+    { it: 'Anna ha una maglietta blu.', de: 'Anna hat ein blaues T-Shirt.' },
+  ] },
+  { wort: 'giallo', saetze: [
+    { it: 'Il limone è giallo.', de: 'Die Zitrone ist gelb.' },
+    { it: 'Anna porta una gonna gialla.', de: 'Anna trägt einen gelben Rock.', form: 'gialla', formen: { porta: 'portare' } },
+    { it: 'Ho una maglietta gialla.', de: 'Ich habe ein gelbes T-Shirt.', form: 'gialla' },
+    { it: 'Il sole è giallo.', de: 'Die Sonne ist gelb.' },
+    { it: 'Compro due magliette gialle.', de: 'Ich kaufe zwei gelbe T-Shirts.', form: 'gialle', formen: { gialle: 'giallo' } },
+  ] },
+  { wort: 'marrone', saetze: [
+    { it: 'Le scarpe sono marroni.', de: 'Die Schuhe sind braun.', form: 'marroni' },
+    { it: 'Il cane è marrone.', de: 'Der Hund ist braun.' },
+    { it: 'Ho una gonna marrone.', de: 'Ich habe einen braunen Rock.' },
+    { it: 'Cerco pantaloni marroni.', de: 'Ich suche eine braune Hose.', form: 'marroni' },
+    { it: 'Il tavolo è marrone.', de: 'Der Tisch ist braun.' },
+  ] },
+  { wort: 'mettersi', saetze: [
+    { it: 'Mi metto la maglietta nera.', de: 'Ich ziehe das schwarze T-Shirt an.', form: 'mi metto', formen: { metto: 'mettersi' } },
+    { it: 'Ti metti la gonna o i pantaloni?', de: 'Ziehst du den Rock oder die Hose an?', form: 'ti metti', formen: { metti: 'mettersi' } },
+    { it: 'Anna si mette le scarpe.', de: 'Anna zieht die Schuhe an.', form: 'si mette', formen: { mette: 'mettersi' } },
+    { it: 'Oggi mi metto la camicia blu.', de: 'Heute ziehe ich das blaue Hemd an.', form: 'mi metto', auch: ['Ich ziehe heute das blaue Hemd an.'], formen: { metto: 'mettersi' } },
+    { it: 'Cosa mi metto?', de: 'Was ziehe ich an?', form: 'mi metto', formen: { metto: 'mettersi' } },
+  ] },
+  // Päckchen 3
+  { wort: 'il vestito', saetze: [
+    { it: 'Anna ha un vestito rosso.', de: 'Anna hat ein rotes Kleid.' },
+    { it: 'Il vestito è troppo lungo.', de: 'Das Kleid ist zu lang.' },
+    { it: 'Per la festa Marco si mette il vestito.', de: 'Für die Feier zieht Marco den Anzug an.', auch: ['Marco zieht für die Feier den Anzug an.'], formen: { mette: 'mettersi' } },
+    { it: 'Questo vestito è molto bello.', de: 'Dieses Kleid ist sehr schön.' },
+    { it: 'Quanto costa il vestito blu?', de: 'Wie viel kostet das blaue Kleid?' },
+  ] },
+  { wort: 'la giacca', saetze: [
+    { it: 'Fa freddo: mi metto la giacca.', de: 'Es ist kalt: Ich ziehe die Jacke an.', formen: { metto: 'mettersi' } },
+    { it: 'La giacca è nera.', de: 'Die Jacke ist schwarz.' },
+    { it: 'Dov’è la mia giacca?', de: 'Wo ist meine Jacke?' },
+    { it: 'Mio padre ha una giacca marrone.', de: 'Mein Vater hat eine braune Jacke.' },
+    { it: 'Cerco una giacca per l’inverno.', de: 'Ich suche eine Jacke für den Winter.' },
+  ] },
+  { wort: 'il cappotto', saetze: [
+    { it: 'D’inverno porto il cappotto.', de: 'Im Winter trage ich den Mantel.', auch: ['Ich trage im Winter den Mantel.'], formen: { porto: 'portare' } },
+    { it: 'Il cappotto è lungo e nero.', de: 'Der Mantel ist lang und schwarz.' },
+    { it: 'Ti metti il cappotto?', de: 'Ziehst du den Mantel an?', formen: { metti: 'mettersi' } },
+    { it: 'Questo cappotto è caro.', de: 'Dieser Mantel ist teuer.' },
+    { it: 'Il cappotto è nell’armadio.', de: 'Der Mantel ist im Schrank.' },
+  ] },
+  { wort: 'il maglione', saetze: [
+    { it: 'Ho freddo: mi metto il maglione.', de: 'Mir ist kalt: Ich ziehe den Pullover an.', formen: { metto: 'mettersi' } },
+    { it: 'Il maglione è troppo grande.', de: 'Der Pullover ist zu groß.' },
+    { it: 'Anna porta un maglione giallo.', de: 'Anna trägt einen gelben Pullover.', formen: { porta: 'portare' } },
+    { it: 'Compro un maglione blu.', de: 'Ich kaufe einen blauen Pullover.' },
+    { it: 'Questo maglione costa cinquanta euro.', de: 'Dieser Pullover kostet fünfzig Euro.' },
+  ] },
+  { wort: 'la taglia', saetze: [
+    { it: 'Che taglia porti?', de: 'Welche Größe trägst du?', formen: { porti: 'portare' } },
+    { it: 'Porto la taglia quaranta.', de: 'Ich trage Größe vierzig.', formen: { porto: 'portare' } },
+    { it: 'Ha una taglia più grande?', de: 'Haben Sie eine größere Größe?' },
+    { it: 'Questa taglia è troppo piccola.', de: 'Diese Größe ist zu klein.' },
+    { it: 'Che taglia è questa giacca?', de: 'Welche Größe hat diese Jacke?' },
+  ] },
+];
+
+SAETZE.l08c = [
+  // Päckchen 1
+  { wort: 'che lavoro fai?', saetze: [
+    { it: 'E tu, che lavoro fai?', de: 'Und du, was machst du beruflich?' },
+    { it: 'Ciao Marco, che lavoro fai?', de: 'Hallo Marco, was machst du beruflich?' },
+    { it: 'Che lavoro fai a Milano?', de: 'Was machst du beruflich in Mailand?' },
+    { it: 'Che lavoro fa Anna?', de: 'Was macht Anna beruflich?', form: 'che lavoro fa' },
+    { it: 'Che lavoro fate?', de: 'Was macht ihr beruflich?', form: 'che lavoro fate' },
+  ] },
+  { wort: "l'impiegato", saetze: [
+    { it: 'Mio fratello è impiegato in banca.', de: 'Mein Bruder ist Angestellter in einer Bank.', form: 'impiegato' },
+    { it: 'Sono impiegata.', de: 'Ich bin Angestellte.', form: 'impiegata' },
+    { it: 'L’impiegato lavora in ufficio.', de: 'Der Angestellte arbeitet im Büro.' },
+    { it: 'Anna è impiegata alla posta.', de: 'Anna ist Angestellte bei der Post.', form: 'impiegata' },
+    { it: 'Gli impiegati arrivano alle nove.', de: 'Die Angestellten kommen um neun an.', form: 'impiegati' },
+  ] },
+  { wort: "l'insegnante", saetze: [
+    { it: 'Sono insegnante.', de: 'Ich bin Lehrerin.', form: 'insegnante' },
+    { it: 'L’insegnante parla italiano.', de: 'Die Lehrerin spricht Italienisch.' },
+    { it: 'Mio padre è insegnante.', de: 'Mein Vater ist Lehrer.', form: 'insegnante' },
+    { it: 'L’insegnante di Anna è simpatica.', de: 'Annas Lehrerin ist nett.' },
+    { it: 'Gli insegnanti lavorano a scuola.', de: 'Die Lehrer arbeiten in der Schule.', form: 'insegnanti' },
+  ] },
+  { wort: "l'infermiera", saetze: [
+    { it: 'Anna è infermiera.', de: 'Anna ist Krankenschwester.', form: 'infermiera' },
+    { it: 'L’infermiera lavora in ospedale.', de: 'Die Krankenschwester arbeitet im Krankenhaus.' },
+    { it: 'Mia sorella fa l’infermiera.', de: 'Meine Schwester ist Krankenschwester.' },
+    { it: 'L’infermiera è molto gentile.', de: 'Die Krankenschwester ist sehr freundlich.' },
+    { it: 'Le infermiere lavorano anche di notte.', de: 'Die Krankenschwestern arbeiten auch nachts.', form: 'infermiere' },
+  ] },
+  { wort: 'il commesso', saetze: [
+    { it: 'Il commesso è gentile.', de: 'Der Verkäufer ist freundlich.' },
+    { it: 'Mio figlio fa il commesso in un negozio.', de: 'Mein Sohn ist Verkäufer in einem Geschäft.' },
+    { it: 'La commessa parla inglese.', de: 'Die Verkäuferin spricht Englisch.', form: 'commessa' },
+    { it: 'Il commesso cerca una giacca per me.', de: 'Der Verkäufer sucht eine Jacke für mich.' },
+    { it: 'Il commesso ha la mia taglia.', de: 'Der Verkäufer hat meine Größe.' },
+  ] },
+  // Päckchen 2
+  { wort: "l'operaio", saetze: [
+    { it: 'Mio padre è operaio.', de: 'Mein Vater ist Arbeiter.', form: 'operaio' },
+    { it: 'L’operaio lavora in fabbrica.', de: 'Der Arbeiter arbeitet in der Fabrik.' },
+    { it: 'Gli operai cominciano alle sei.', de: 'Die Arbeiter fangen um sechs an.', form: 'operai', formen: { operai: 'operaio' } },
+    { it: 'Mio zio fa l’operaio.', de: 'Mein Onkel ist Arbeiter.' },
+    { it: 'L’operaio è stanco.', de: 'Der Arbeiter ist müde.' },
+  ] },
+  { wort: "l'avvocato", saetze: [
+    { it: 'Mia madre è avvocato.', de: 'Meine Mutter ist Anwältin.', form: 'avvocato' },
+    { it: 'L’avvocato lavora molto.', de: 'Der Anwalt arbeitet viel.' },
+    { it: 'Ho bisogno di un avvocato.', de: 'Ich brauche einen Anwalt.', form: 'avvocato' },
+    { it: 'L’ufficio dell’avvocato è in centro.', de: 'Das Büro des Anwalts ist im Zentrum.', form: 'avvocato' },
+    { it: 'Mia figlia vuole fare l’avvocato.', de: 'Meine Tochter will Anwältin werden.', formen: { vuole: 'volere' } },
+  ] },
+  { wort: 'il parrucchiere', saetze: [
+    { it: 'Vado dal parrucchiere.', de: 'Ich gehe zum Friseur.' },
+    { it: 'Il parrucchiere apre alle nove.', de: 'Der Friseur öffnet um neun.' },
+    { it: 'Anna fa la parrucchiera.', de: 'Anna ist Friseurin.', form: 'parrucchiera', formen: { parrucchiera: 'parrucchiere' } },
+    { it: 'Il mio parrucchiere è molto bravo.', de: 'Mein Friseur ist sehr gut.' },
+    { it: 'Domani vado dal parrucchiere.', de: 'Morgen gehe ich zum Friseur.', auch: ['Ich gehe morgen zum Friseur.'] },
+  ] },
+  { wort: 'la studentessa', saetze: [
+    { it: 'Sono una studentessa.', de: 'Ich bin Studentin.' },
+    { it: 'Anna è studentessa a Bologna.', de: 'Anna ist Studentin in Bologna.', form: 'studentessa' },
+    { it: 'La studentessa studia italiano.', de: 'Die Studentin lernt Italienisch.' },
+    { it: 'Le studentesse sono in classe.', de: 'Die Schülerinnen sind in der Klasse.', form: 'studentesse' },
+    { it: 'La studentessa abita con due amiche.', de: 'Die Studentin wohnt mit zwei Freundinnen.' },
+  ] },
+  // Päckchen 3
+  { wort: 'il pensionato', saetze: [
+    { it: 'Mio nonno è pensionato.', de: 'Mein Opa ist Rentner.', form: 'pensionato' },
+    { it: 'Il pensionato beve un caffè al bar.', de: 'Der Rentner trinkt einen Kaffee in der Bar.', formen: { beve: 'bere' } },
+    { it: 'Sono pensionata e viaggio molto.', de: 'Ich bin Rentnerin und reise viel.', form: 'pensionata' },
+    { it: 'I pensionati giocano a carte.', de: 'Die Rentner spielen Karten.', form: 'pensionati' },
+    { it: 'Il pensionato ha tempo.', de: 'Der Rentner hat Zeit.' },
+  ] },
+  { wort: 'il turno', saetze: [
+    { it: 'Oggi ho il turno di notte.', de: 'Heute habe ich Nachtschicht.', auch: ['Ich habe heute Nachtschicht.'] },
+    { it: 'Il turno comincia alle sei.', de: 'Die Schicht fängt um sechs an.' },
+    { it: 'Anna lavora a turni.', de: 'Anna arbeitet in Schichten.', form: 'turni' },
+    { it: 'Il mio turno finisce alle due.', de: 'Meine Schicht endet um zwei.' },
+    { it: 'Domani ho il turno di mattina.', de: 'Morgen habe ich Frühschicht.', auch: ['Ich habe morgen Frühschicht.'] },
+  ] },
+  { wort: 'guadagnare', saetze: [
+    { it: 'Guadagno poco.', de: 'Ich verdiene wenig.', form: 'guadagno', formen: { guadagno: 'guadagnare' } },
+    { it: 'L’avvocato guadagna molto.', de: 'Der Anwalt verdient viel.', form: 'guadagna', formen: { guadagna: 'guadagnare' } },
+    { it: 'Quanto guadagni?', de: 'Wie viel verdienst du?', form: 'guadagni', formen: { guadagni: 'guadagnare' } },
+    { it: 'Voglio guadagnare di più.', de: 'Ich will mehr verdienen.', formen: { voglio: 'volere' } },
+    { it: 'Guadagniamo abbastanza.', de: 'Wir verdienen genug.', form: 'guadagniamo', formen: { guadagniamo: 'guadagnare' } },
+  ] },
+  { wort: 'il mestiere', saetze: [
+    { it: 'Il mio mestiere è bello.', de: 'Mein Beruf ist schön.' },
+    { it: 'Che mestiere fai?', de: 'Welchen Beruf hast du?' },
+    { it: 'Mio figlio impara un mestiere.', de: 'Mein Sohn lernt ein Handwerk.', formen: { impara: 'imparare' } },
+    { it: 'Fare l’insegnante è un bel mestiere.', de: 'Lehrerin ist ein schöner Beruf.' },
+    { it: 'Mio padre ama il suo mestiere.', de: 'Mein Vater liebt seinen Beruf.', formen: { ama: 'amare' } },
+  ] },
+];

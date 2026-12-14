@@ -264,7 +264,7 @@ var LEKTIONEN = [
     woerter: [
       'la lettera', 'prestare', 'restituire', 'la foto', 'il pacco', 'spedire', 'ricevere', "l'abbraccio", 'la mail',
       'la collana', 'dimenticare', 'la borsa', "l'indirizzo", 'caro', 'a presto', 'la risposta', 'la domanda', 'lasciare',
-      'la cosa', 'perché', 'mille',
+      'la cosa', 'perché', 'mille', 'la cassetta delle lettere', "l'indirizzo email", 'la chiocciola', 'il postino',
     ],
     kapitel: ['pronomi-combinati'],
     texte: ['email'],
@@ -274,7 +274,7 @@ var LEKTIONEN = [
     woerter: [
       'la carota', 'il sedano', 'la carne macinata', 'il ragù', 'ci vuole', 'il segreto', 'la pazienza', 'la salsa',
       'il riso', 'il brodo', 'il coperchio', 'il litro', 'il pizzico', 'il cucchiaino', 'sbucciare', 'mezzo', 'abbastanza',
-      'poco', 'rosso', 'friggere',
+      'poco', 'rosso', 'friggere', 'tramandare',
     ],
     kapitel: ['ci-ne'],
     texte: ['ragu-nonna'],
@@ -284,7 +284,7 @@ var LEKTIONEN = [
     woerter: [
       'il colloquio', "l'ufficio", "l'azienda", 'il capo', 'il collega', "l'esperienza", 'nervoso', 'lo stipendio',
       'il contratto', 'il curriculum', 'preparare', 'conoscere', 'la donna', "l'uomo", 'la signora', 'il signore', 'bravo',
-      'ultimo', 'già', 'la fermata',
+      'ultimo', 'già', 'la fermata', 'il lavoratore', 'lo stipendio lordo', 'netto', 'motivato', 'il punto debole',
     ],
     kapitel: ['trapassato'],
     texte: ['colloquio'],

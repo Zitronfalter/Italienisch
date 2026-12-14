@@ -2424,6 +2424,115 @@ const WORTSCHATZ_THEMEN = [
     ['distrarsi', 'sich ablenken'],
   ]},
 
+  { thema: 'Mehr Wörter: Post', stufe: 'B1', woerter: [
+    ['la cassetta delle lettere', 'der Briefkasten'],
+    ["l'indirizzo email", 'die E-Mail-Adresse'],
+    ['la chiocciola', 'das At-Zeichen (@)'],
+    ['il postino', 'der Briefträger'],
+  ]},
+
+  { thema: 'Mehr Wörter: Mails und Briefe', stufe: 'B1', woerter: [
+    ['egregio', 'sehr geehrter (sehr förmlich)'],
+    ['in allegato', 'im Anhang'],
+    ['la bozza', 'der Entwurf'],
+    ['rispondere a tutti', 'allen antworten'],
+    ['la casella di posta', 'das Postfach'],
+    ["l'intestazione", 'der Briefkopf'],
+    ['cordialmente', 'herzlich (Gruß am Briefende)'],
+    ['il riscontro', 'die Rückmeldung'],
+  ]},
+
+  { thema: 'Mehr Wörter: Geben und leihen', stufe: 'B1', woerter: [
+    ['scambiare', 'tauschen'],
+    ['lo scambio', 'der Tausch'],
+    ['ricordarsi', 'sich erinnern; daran denken'],
+    ['sorprendere', 'überraschen'],
+    ['lo scontrino regalo', 'der Geschenkbon'],
+  ]},
+
+  { thema: 'Mehr Wörter: Freundschaft und Liebe', stufe: 'B1', woerter: [
+    ['innamorato', 'verliebt'],
+    ['il bacio', 'der Kuss'],
+    ['baciare', 'küssen'],
+    ['abbracciare', 'umarmen'],
+    ['il primo appuntamento', 'das erste Date'],
+  ]},
+
+  { thema: 'Mehr Wörter: Kochen bei der Nonna', stufe: 'B1', woerter: [
+    ['tramandare', 'weitergeben (an die nächste Generation)'],
+  ]},
+
+  { thema: 'Mehr Wörter: Mengen beim Kochen', stufe: 'B1', woerter: [
+    ['il mezzo litro', 'der halbe Liter'],
+    ['la bilancia', 'die Waage'],
+    ['dimezzare', 'halbieren'],
+    ['raddoppiare', 'verdoppeln'],
+    ['scarso', 'knapp; spärlich'],
+    ['il cucchiaio raso', 'der gestrichene Löffel'],
+    ['abbondare', 'reichlich nehmen'],
+  ]},
+
+  { thema: 'Mehr Wörter: Große Familie', stufe: 'B1', woerter: [
+    ['il figlio unico', 'das Einzelkind'],
+    ['il pranzo di famiglia', 'das Familienessen'],
+    ['il battesimo', 'die Taufe'],
+    ['il patrigno', 'der Stiefvater'],
+  ]},
+
+  { thema: 'Mehr Wörter: Fisch und Fleisch', stufe: 'B1', woerter: [
+    ['la sogliola', 'die Seezunge'],
+    ['le cozze', 'die Miesmuscheln'],
+    ['la sardina', 'die Sardine'],
+    ['il pesce spada', 'der Schwertfisch'],
+    ['fresco di giornata', 'tagesfrisch'],
+    ['la lisca', 'die Gräte'],
+    ['pulire il pesce', 'den Fisch ausnehmen'],
+    ['il macellaio', 'der Metzger'],
+  ]},
+
+  { thema: 'Mehr Wörter: Ofen und Geräte', stufe: 'B1', woerter: [
+    ['sfornare', 'aus dem Ofen nehmen'],
+    ['imburrare', 'mit Butter einfetten'],
+    ['infarinare', 'mit Mehl bestäuben'],
+    ['il frullatore', 'der Mixer'],
+  ]},
+
+  { thema: 'Mehr Wörter: Arbeit', stufe: 'B1', woerter: [
+    ['il lavoratore', 'der Arbeitnehmer; der Werktätige'],
+    ['lo stipendio lordo', 'das Bruttogehalt'],
+    ['netto', 'netto (nach Abzügen)'],
+    ['motivato', 'motiviert'],
+    ['il punto debole', 'die Schwäche'],
+  ]},
+
+  { thema: 'Mehr Wörter: Bewerbung', stufe: 'B1', woerter: [
+    ["l'offerta di lavoro", 'das Stellenangebot'],
+    ['inviare', 'senden; abschicken'],
+    ['la referenza', 'die Referenz'],
+    ['il contratto a tempo determinato', 'der befristete Vertrag'],
+    ['il contratto a tempo indeterminato', 'der unbefristete Vertrag'],
+    ["il centro per l'impiego", 'das Arbeitsamt'],
+    ['adatto', 'geeignet'],
+    ['il candidato', 'der Bewerber; der Kandidat'],
+  ]},
+
+  { thema: 'Mehr Wörter: In der Firma', stufe: 'B1', woerter: [
+    ["l'amministratore delegato", 'der Geschäftsführer'],
+    ['la filiale', 'die Filiale'],
+    ['la fabbrica', 'die Fabrik'],
+    ['esportare', 'exportieren'],
+    ['importare', 'importieren'],
+    ['scioperare', 'streiken'],
+  ]},
+
+  { thema: 'Mehr Wörter: Lebenslauf', stufe: 'B1', woerter: [
+    ['la nascita', 'die Geburt'],
+    ['il pensionamento', 'der Ruhestand; die Pensionierung'],
+    ['andare in pensione', 'in Rente gehen'],
+    ['ricominciare', 'neu anfangen'],
+    ['la scelta di vita', 'die Lebensentscheidung'],
+  ]},
+
   // ==================== B2 ====================
   { thema: 'Lektion 29: Träume', stufe: 'B2', woerter: [
     ['la lotteria', 'die Lotterie'],

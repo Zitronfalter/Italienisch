@@ -1648,6 +1648,10 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 /* ---------- Startseite = Reiseroute (seit 13.12.2026) ---------- */
 #screen-lektionen .begleiter-blase { font-size: 15px; }
 #screen-lektionen .begleiter { margin: -6px 0 10px; }
+.sicher-erinnerung { margin: 8px 0 0; text-align: center; }
+.sicher-erinnerung .karte-text { margin: 0 0 4px; color: var(--text-leise); }
+.sicher-erinnerung .knopf-leise { margin: 0 auto; }
+.sicher-erinnerung[hidden] { display: none; }
 .route-hinweis { width: 82%; margin: 12px auto 0; text-align: center; }
 .route-hinweis .karte-text { margin: 0 0 4px; color: var(--text-leise); }
 .route-hinweis .route-stelle { color: var(--text); }

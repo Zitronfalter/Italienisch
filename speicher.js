@@ -91,6 +91,16 @@ const Speicher = (() => {
     return 'heruntergeladen';
   }
 
+  // Erinnerung ans Sichern: erst, wenn es einen Lernstand gibt, dann alle ERINNERN_TAGE.
+  // Liefert die Tage seit der letzten Sicherung (null = noch nie) oder false = nicht erinnern.
+  const ERINNERN_TAGE = 7;
+  function sicherungFaellig(jetzt = new Date()) {
+    if (!Object.keys(daten.karten || {}).length) return false;
+    if (!daten.zuletztGesichert) return null;
+    const tage = Math.floor((jetzt - new Date(daten.zuletztGesichert)) / 86400000);
+    return tage >= ERINNERN_TAGE ? tage : false;
+  }
+
   // Laden: Sicherungsdatei prüfen und den Stand ersetzen.
   async function ausDateiLaden(datei) {
     const text = await datei.text();
@@ -116,5 +126,7 @@ const Speicher = (() => {
     sichern,
     ausDateiLaden,
     dauerhaftAnfragen,
+    sicherungFaellig,
+    ERINNERN_TAGE,
   };
 })();

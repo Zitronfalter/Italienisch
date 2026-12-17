@@ -156,6 +156,21 @@ document.getElementById('knopf-sichern').addEventListener('click', async () => {
   else meldung('Sichern abgebrochen.');
 });
 
+// Leise Erinnerung auf der Startseite: noch nie oder vor mehr als 7 Tagen gesichert
+function zeigeSicherErinnerung() {
+  const tage = Speicher.sicherungFaellig();
+  el('sicher-erinnerung').hidden = tage === false;
+  if (tage === false) return;
+  el('sicher-erinnerung-text').textContent = tage === null
+    ? 'Dein Lernstand liegt nur auf diesem iPhone. Sichere ihn ab und zu in iCloud Drive.'
+    : `Letzte Sicherung vor ${tage} Tagen.`;
+}
+
+document.getElementById('knopf-sicher-erinnerung').addEventListener('click', async () => {
+  const ergebnis = await Speicher.sichern();
+  if (ergebnis !== 'abgebrochen') el('sicher-erinnerung').hidden = true;
+});
+
 const dateiFeld = document.getElementById('datei-laden');
 document.getElementById('knopf-laden').addEventListener('click', () => dateiFeld.click());
 
@@ -950,6 +965,7 @@ function startHinweisZeigen(halt) {
 // Startseite = Reiseroute „Il mio viaggio“ (seit 13.12.2026; vorher eigene Seite „Heute“)
 function zeigeStart() {
   zeigeLeise();
+  zeigeSicherErinnerung();
   if (!geschafftZeigen(el('begleiter-start'))) Begleiter.zeigen(el('begleiter-start'), Begleiter.startNachricht());
   lekt.offen = null;
   zeigeLektionen();

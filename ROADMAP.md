@@ -1,6 +1,6 @@
 # 🇮🇹 Roadmap – Italienisch-App
 
-> **Stand:** 11 von 11 Schritten fertig – jetzt kommen Verbesserungen dazu (zuletzt 13.12.2026)
+> **Stand:** 11 von 11 Schritten fertig – jetzt kommen Verbesserungen dazu (zuletzt 17.12.2026)
 > `██████████████████████` 100 %
 >
 > Ein Schritt ist fertig, wenn er im Browser in iPhone-Größe funktioniert.
@@ -81,6 +81,7 @@
 | **„Weiß ich nicht“ mit richtiger Antwort (06.12.)** | Steht schon die richtige Antwort im Feld und du tippst aus Versehen „Weiß ich nicht“, zählt sie als richtig | ✅ |
 | **Grammatik am Anfang der Lektion** | Beim ersten Schritt einer Lektion kommt zuerst die Seite „Darum geht es“ mit Regel und Tabelle der Grammatik (bei kurzen Wort-Lektionen die Regel, die dort geübt wird), dann „Los geht’s“. Nur einmal pro Lektion; danach steht die Regel weiter auf der Lektionsseite. Wiederholungen ohne diese Seite | ✅ – wartet auf Nicoles Blick |
 | **Nachschlagen: Grammatik und Verben** | Üben → „Nachschlagen“ (neben dem Wörterbuch): alle 38 Grammatik-Regeln mit Tabelle zum Aufklappen, ohne Übungen, mit Suche („Artikel“, „congiuntivo“ …). Dazu „Verben konjugieren“: Verb eingeben (*andare*, *alzarsi*) – oder eine Form (*vado*, *ho mangiato*) – und alle 13 Zeiten erscheinen, die häufigen offen, Hilfsverb, Gerundio, Partizip, ▶ Anhören und „Regel ›“ zum passenden Kapitel. Kennt rund 70 unregelmäßige Verben samt Vorsilben (*ottenere, tradurre, riprendere*); bei unbekannten Verben ein ehrlicher Hinweis „nach der Regel gebildet“ | ✅ – wartet auf Nicoles Blick |
+| **Redewendungen (17.12.)** | Üben → Nachschlagen → „Redewendungen“: 74 italienische Redewendungen und Sprichwörter (*In bocca al lupo!*, *Che barba!*, *Chi va piano va sano e va lontano*) mit deutscher Bedeutung und wörtlicher Übersetzung, nach Themen, mit Suche und Vorlesen. Nur zum Nachlesen, keine Übung | ✅ |
 | **Fehlertagebuch (12.12.)** | Mein Stand → „Fehlertagebuch“: Stolpersteine (Wörter und Grammatik, die an mehreren Tagen falsch waren) mit „Gezielt üben“, und welche Fehler-Arten oft vorkommen (Artikel, Endung, Akzent, doppelte Buchstaben, Verwechslung, Reihenfolge) mit Tipp und Beispiel. Geschafft nach 3 Tagen hintereinander richtig | ✅ – wartet auf Nicoles Blick |
 | **Sicher beherrschen (12.12.)** | Mehr Grammatik-Übungen: -ere/-ire, Präpositionen, Modalverben, reflexive Verben je 20 statt 8, -are und piacere je 16. Neue Aufgaben, die die App selbst baut, für piacere und reflexive Verben. Festigen schon unter 75 % richtig (statt 55 %). Neuer Schritt „Sicher?“ vor dem Abschluss jeder Lektion: das Schwere der Lektion noch einmal. Dazu: 12 ältere Grammatik-Übungen ohne Wörter, die erst später kommen, und Sätze für Lektion 21 (Bruschetta) | ✅ – wartet auf Nicoles Blick |
 | **Sätze bis Lektion 30 (12.12.)** | „Neue Wörter in Sätzen“ jetzt für Lektion 22–30 (Obst und Gemüse, Mengen, Küche, Hotel, Möbel, Wohnung, Hotel-Probleme, Tagesablauf), je 5 Sätze pro Wort. „Formen zuordnen“ zeigt links die deutsche Bedeutung; piacere: ci/vi stehen jetzt in Regel und Tabelle. | ✅ |

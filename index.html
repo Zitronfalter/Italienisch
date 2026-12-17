@@ -361,6 +361,18 @@
       <div class="filter-reihe nachschlagen-wahl" role="group" aria-label="Was nachschlagen?">
         <button class="filter-knopf" type="button" data-nachschlagen="regeln" aria-pressed="true">Grammatik</button>
         <button class="filter-knopf" type="button" data-nachschlagen="verben" aria-pressed="false">Verben konjugieren</button>
+        <button class="filter-knopf" type="button" data-nachschlagen="wendungen" aria-pressed="false">Redewendungen</button>
+      </div>
+
+      <div id="nachschlagen-wendungen" hidden>
+        <form class="eingabe" id="wendung-form" autocomplete="off" role="search">
+          <input class="eingabe-feld" id="wendung-suche" type="search"
+                 autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                 enterkeyhint="search" placeholder="Suchen, z. B. Glück oder lupo" aria-label="Redewendung suchen">
+        </form>
+        <p class="hinweis" id="wendung-hinweis" hidden>Nichts gefunden.</p>
+        <p class="karte-text klein">Italienisch antippen = vorlesen.</p>
+        <div id="wendung-liste"></div>
       </div>
 
       <div id="nachschlagen-regeln">
@@ -901,6 +913,7 @@
   <script src="erzeuger.js"></script>
   <script src="woerterbuch.js"></script>
   <script src="konjugation.js"></script>
+  <script src="redewendungen.js"></script>
   <script src="niveautest.js"></script>
   <script src="begleiter.js"></script>
   <script src="kacheln.js"></script>

@@ -15,7 +15,7 @@ const STANDARD = [
 
 const NAMEN = [
   'Speicher', 'Hintergrund', 'Vokabeln', 'Lesen', 'Grammatik', 'Uebungen', 'Lektionen',
-  'Tippfehler', 'UNTERSCHIEDE', 'Unterschiede', 'LEKTIONEN', 'WORTSCHATZ', 'WORTSCHATZ_THEMEN', 'KAPITEL', 'LESETEXTE', 'GRUNDWOERTER', 'wortId', 'ZUSATZ', 'Erzeuger', 'Wiederholung', 'SAETZE', 'Woerterbuch', 'Saetze', 'SchonBekannt', 'Kacheln', 'Silben', 'Skizzen', 'SKIZZEN_ZUORDNUNG', 'Konjugation', 'Formen', 'Fehlertagebuch', 'Route', 'Sprechen',
+  'Tippfehler', 'UNTERSCHIEDE', 'Unterschiede', 'LEKTIONEN', 'WORTSCHATZ', 'WORTSCHATZ_THEMEN', 'KAPITEL', 'LESETEXTE', 'GRUNDWOERTER', 'wortId', 'ZUSATZ', 'Erzeuger', 'Wiederholung', 'SAETZE', 'Woerterbuch', 'Saetze', 'SchonBekannt', 'Kacheln', 'Silben', 'Skizzen', 'SKIZZEN_ZUORDNUNG', 'Konjugation', 'Formen', 'Fehlertagebuch', 'Route', 'Sprechen', 'REDEWENDUNGEN',
 ];
 
 function platzhalter(gespeichert, mitWoerterbuch) {

@@ -1460,6 +1460,15 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .nachschlagen-wahl { margin-bottom: 14px; }
 #nachschlagen-regeln, #nachschlagen-verben { display: flex; flex-direction: column; gap: 10px; }
 #nachschlagen-regeln[hidden], #nachschlagen-verben[hidden] { display: none; }
+#nachschlagen-wendungen { display: flex; flex-direction: column; gap: 10px; }
+#nachschlagen-wendungen[hidden], .wendung-gruppe[hidden], .wendung-zeile[hidden] { display: none; }
+#nachschlagen-wendungen .karte-text.klein { margin: 0; }
+.wendung-gruppe { margin-bottom: 0; }
+.wendung-zeile { display: flex; flex-direction: column; gap: 3px; padding: 10px 0; border-top: 1px solid var(--rand); }
+.wendung-de { font-family: var(--serif); font-size: 16px; }
+.wendung-zeile .wort-it { font-weight: 600; }
+.wendung-woertlich, .wendung-tipp { font-size: 14px; color: var(--text-leise); }
+.wendung-woertlich { font-style: italic; }
 .regel-eintrag { margin-bottom: 0; }
 .regel-eintrag summary { font-weight: 600; }
 .regel-inhalt { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 16px; }

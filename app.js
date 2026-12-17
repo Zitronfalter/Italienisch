@@ -2904,6 +2904,57 @@ function nachschlagenTeil(teil) {
   });
   el('nachschlagen-regeln').hidden = teil !== 'regeln';
   el('nachschlagen-verben').hidden = teil !== 'verben';
+  el('nachschlagen-wendungen').hidden = teil !== 'wendungen';
+  if (teil === 'wendungen' && !el('wendung-liste').children.length) zeigeRedewendungen();
+}
+
+// Redewendungen (redewendungen.js): nur zum Lesen und Anhören, nach Themen aufklappbar
+function zeigeRedewendungen() {
+  const liste = el('wendung-liste');
+  liste.innerHTML = '';
+  for (const gruppe of REDEWENDUNGEN) {
+    const d = document.createElement('details');
+    d.className = 'woerter-gruppe wendung-gruppe';
+    d.innerHTML = '<summary><span class="gruppe-titel"></span><span class="gruppe-zahl"></span></summary><ul class="woerter-zeilen"></ul>';
+    d.querySelector('.gruppe-titel').textContent = gruppe.thema;
+    d.querySelector('.gruppe-zahl').textContent = gruppe.eintraege.length;
+    const ul = d.querySelector('ul');
+    for (const e of gruppe.eintraege) {
+      const li = document.createElement('li');
+      li.className = 'wendung-zeile';
+      li.dataset.text = ohneAkzent([e.it, e.de, e.w || '', e.tipp || ''].join(' '));
+      li.innerHTML = '<button class="wort-it" type="button" lang="it"></button><span class="wendung-de"></span>';
+      li.querySelector('.wort-it').textContent = e.it;
+      li.querySelector('.wort-it').addEventListener('click', () => sprichWort(e.it, false, false));
+      li.querySelector('.wendung-de').textContent = e.de;
+      for (const [klasse, text] of [['wendung-woertlich', e.w && e.w !== e.de ? `wörtlich: ${e.w}` : ''], ['wendung-tipp', e.tipp || '']]) {
+        if (!text) continue;
+        const s = document.createElement('span');
+        s.className = klasse;
+        s.textContent = text;
+        li.appendChild(s);
+      }
+      ul.appendChild(li);
+    }
+    liste.appendChild(d);
+  }
+}
+
+function wendungenFiltern() {
+  const s = ohneAkzent(el('wendung-suche').value.trim());
+  let treffer = 0;
+  document.querySelectorAll('.wendung-gruppe').forEach((d) => {
+    let inGruppe = 0;
+    d.querySelectorAll('.wendung-zeile').forEach((li) => {
+      const passt = !s || s.split(/\s+/).every((teil) => li.dataset.text.includes(teil));
+      li.hidden = !passt;
+      if (passt) inGruppe += 1;
+    });
+    d.hidden = inGruppe === 0;
+    d.open = !!s && inGruppe > 0;
+    treffer += inGruppe;
+  });
+  el('wendung-hinweis').hidden = treffer > 0;
 }
 
 function ohneAkzent(t) {
@@ -3075,6 +3126,12 @@ document.querySelectorAll('[data-nachschlagen]').forEach((k) => {
   });
 });
 el('regel-suche').addEventListener('input', regelnFiltern);
+el('wendung-suche').addEventListener('input', wendungenFiltern);
+el('wendung-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  el('wendung-suche').blur();
+  wendungenFiltern();
+});
 el('regel-form').addEventListener('submit', (e) => {
   e.preventDefault();
   el('regel-suche').blur();

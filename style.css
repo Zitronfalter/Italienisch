@@ -86,18 +86,7 @@ html, body {
 .kopf h1 {
   margin: 0;
 }
-/* feine Zitronen-Linie unter der Überschrift */
-.kopf h1::after {
-  content: '';
-  display: block;
-  width: 40px;
-  height: 4px;
-  border-radius: 2px;
-  margin-top: 10px;
-  background: var(--akzent);
-}
-.kopf-zeile h1::after,
-#gruss::after { display: none; }
+/* Kein Strich unter den Überschriften (Nicoles Wunsch, 17.12.2026) */
 /* Einstellungen: Farbfelder für die Knopf-Farbe (7 pro Zeile) */
 .farb-felder { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 4px; }
 .farb-feld { aspect-ratio: 1; min-height: 36px; padding: 0; border: 1.5px solid; color: var(--text); font-size: 20px; line-height: 1; }
@@ -1043,7 +1032,7 @@ button.weg-schritt-knopf { cursor: pointer; }
   bottom: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 6px calc(env(safe-area-inset-right) + 4px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 4px);
   background: var(--flaeche);
   border-top: 1px solid var(--rand);
@@ -1373,7 +1362,7 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 }
 .knopf-klein-voll { --rahmen: var(--text); }
 /* Feine Rahmen: Antworten, Kacheln, Eingaben, kleine Knöpfe */
-.knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel {
+.knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel, .konj-platz {
   --rahmen: var(--text-leise); --rahmen-bild: var(--rahmen-fein);
 }
 /* Farbfelder (Knopf-Farbe): Tuscherahmen wie ein Knopf */
@@ -1389,18 +1378,18 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 
 :is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .wortcheck-liste, .kasten-fach, .weg-schritt-knopf,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
-    .knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel:not(.kachel-schwebt), .farb-feld, .rueckmeldung, .weg-balken) {
+    .knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel:not(.kachel-schwebt), .konj-platz, .farb-feld, .rueckmeldung, .weg-balken) {
   position: relative;
 }
 :is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .wortcheck-liste, .kasten-fach, .weg-schritt-knopf,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
-    .knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel, .farb-feld, .rueckmeldung, .weg-balken) {
+    .knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel, .konj-platz, .farb-feld, .rueckmeldung, .weg-balken) {
   border-color: transparent !important;
   border-radius: 3px !important;
 }
 :is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .wortcheck-liste, .kasten-fach, .weg-schritt-knopf,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
-    .knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel, .farb-feld, .rueckmeldung, .weg-balken)::after {
+    .knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel, .konj-platz, .farb-feld, .rueckmeldung, .weg-balken)::after {
   content: '';
   position: absolute;
   inset: -3px;
@@ -1498,6 +1487,54 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .verb-tabelle tr.verb-treffer td:last-child { font-weight: 700; }
 .verb-tabelle tr.verb-treffer td:first-child { color: var(--text); }
 .verb-zeit-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* Konjugieren üben (konjugieren.js) */
+.konj-form { display: flex; gap: 10px; margin-bottom: 8px; }
+.konj-form .eingabe-feld { flex: 1; min-width: 0; }
+.konj-form .knopf-haupt { width: auto; padding: 0 18px; }
+.konj-auswahl { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.konj-wahl { text-align: left; }
+.konj-wahl-de { color: var(--text-leise); font-size: 15px; }
+.konj-auswahl[hidden] { display: none; }
+.konj-optionen { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 12px; }
+.konj-zeiten { flex: 1; min-width: 0; }
+.konj-zeiten summary { cursor: pointer; font-size: 16px; padding: 6px 0; }
+.konj-zeiten-titel { font-family: var(--hand); font-size: 20px; }
+.konj-zeiten[open] { flex-basis: 100%; }
+.konj-optionen:has(.konj-zeiten[open]) { flex-wrap: wrap; }
+.konj-zeiten-liste { margin-top: 8px; }
+.konj-zeiten-liste .filter-knopf, .konj-art .filter-knopf { min-height: 34px; padding: 4px 10px; }
+.konj-art { flex-wrap: nowrap; gap: 6px; }
+.konj-karte { padding: 12px 16px; margin-bottom: 12px; }
+.konj-karte p { margin: 0 0 4px; }
+.konj-kopf .verb-name { font-size: 24px; }
+.konj-zeit { display: flex; flex-direction: column; gap: 1px; margin-bottom: 8px !important; }
+.konj-zeit .verb-zeit-name { font-weight: 600; }
+.konj-tabelle td { padding: 3px 0; vertical-align: middle; }
+.konj-tabelle td:first-child { width: 28%; }
+.konj-fest { font-weight: 600; }
+.konj-feld { display: inline-block; width: 6.5em; min-height: 0; padding: 4px 8px; font-size: 18px; vertical-align: baseline; }
+.konj-feld.ganz { width: 100%; max-width: 13em; }
+.konj-platz {
+  display: inline-block; min-width: 3.2em; min-height: 34px; padding: 2px 10px;
+  background: var(--flaeche); color: var(--text); font: inherit; font-size: 18px; cursor: pointer;
+}
+.konj-platz.leer { color: var(--text-leise); }
+.konj-platz.aktiv { background: var(--akzent); color: var(--akzent-text); }
+.konj-loesung { display: block; font-size: 15px; color: var(--fehler); margin-top: 2px; }
+.konj-loesung[hidden] { display: none; }
+.konj-loesung::before { content: '→ '; }
+.konj-tabelle tr.konj-richtig .konj-fest,
+.konj-tabelle tr.konj-richtig .konj-feld,
+.konj-tabelle tr.konj-richtig .konj-platz { color: var(--richtig); }
+.konj-tabelle tr.konj-falsch .konj-feld,
+.konj-tabelle tr.konj-falsch .konj-platz { text-decoration: line-through; }
+.konj-tabelle tr.konj-richtig .konj-feld { --rahmen: var(--richtig); }
+.konj-tabelle tr.konj-falsch .konj-feld { --rahmen: var(--fehler); }
+.konj-tabelle tr.konj-richtig .konj-platz { --rahmen: var(--richtig); }
+.konj-tabelle tr.konj-falsch .konj-platz { --rahmen: var(--fehler); }
+.konj-vorrat { margin-bottom: 14px; }
+.konj-vorrat .kachel { height: 42px; padding: 0 12px; font-size: 18px; }
 .verb-zeit-knoepfe:empty { display: none; }
 
 /* Frei üben: Wörterbuch und Nachschlagen nebeneinander (damit „Üben“ ohne Scrollen passt) */

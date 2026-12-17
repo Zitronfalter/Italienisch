@@ -58,12 +58,16 @@
         <span class="pfeil" aria-hidden="true">›</span>
       </button>
 
-      <button class="karte karte-knopf ueben-karte" id="knopf-formen-start" type="button">
-        <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5h7v3a1.8 1.8 0 1 1 0 3.6v4.4H3zM14 6.5h7v11h-7v-4.4a1.8 1.8 0 1 0 0-3.6z"/></svg></span>
-        <span class="karte-titel">Formen zuordnen</span>
-        <span class="karte-text">a + il = al – Grammatik-Paare</span>
-        <span class="pfeil" aria-hidden="true">›</span>
-      </button>
+      <div class="ueben-paar">
+        <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-formen-start" type="button">
+          <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6.5h7v3a1.8 1.8 0 1 1 0 3.6v4.4H3zM14 6.5h7v11h-7v-4.4a1.8 1.8 0 1 0 0-3.6z"/></svg></span>
+          <span class="karte-titel">Formen zuordnen</span>
+        </button>
+        <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-konj-start" type="button">
+          <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5h16M4 10h5M4 14.5h5M4 19h5M11.5 10h8.5M11.5 14.5h6M11.5 19h7.5"/></svg></span>
+          <span class="karte-titel">Konju&shy;gieren</span>
+        </button>
+      </div>
 
       <div class="ueben-paar">
         <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-hoeren-start" type="button">
@@ -76,16 +80,12 @@
         </button>
       </div>
 
-      <div class="ueben-paar">
-        <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-woerterbuch" type="button">
-          <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><text x="10.5" y="13.3" font-size="8" text-anchor="middle">a</text></svg></span>
-          <span class="karte-titel">Wörterbuch</span>
-        </button>
-        <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-nachschlagen" type="button">
-          <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17H6zM13 3.5v6l1.7-1.3 1.7 1.3v-6M8.5 13.5h7M8.5 16.5h5"/></svg></span>
-          <span class="karte-titel">Nach&shy;schlagen</span>
-        </button>
-      </div>
+      <button class="karte karte-knopf ueben-karte" id="knopf-woerterbuch" type="button">
+        <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><text x="10.5" y="13.3" font-size="8" text-anchor="middle">a</text></svg></span>
+        <span class="karte-titel">Wörterbuch</span>
+        <span class="karte-text">Wörter suchen und sammeln</span>
+        <span class="pfeil" aria-hidden="true">›</span>
+      </button>
     </section>
 
     <!-- Vokabelkasten (unter „Üben“): Fächer, fällige üben, Fach vorziehen -->
@@ -395,8 +395,6 @@
         <p class="hinweis" id="verb-hinweis">Gib ein Verb ein – die Grundform (mangiare, alzarsi) oder eine Form davon (mangio, ho mangiato).</p>
         <div id="verb-ergebnis"></div>
       </div>
-
-      <button class="knopf-zurueck" data-zurueck="ueben" type="button">Zurück</button>
     </section>
 
     <!-- Ein Kapitel: Regel und Tabelle -->
@@ -539,6 +537,53 @@
         <button class="knopf-haupt" id="knopf-aufgabe" type="button">Prüfen</button>
         <button class="knopf-zweit" id="knopf-aufgabe-zusatz" type="button" hidden>Leichtere Zusatzübungen</button>
         <button class="knopf-zurueck" id="knopf-aufgaben-beenden" type="button">Beenden</button>
+      </div>
+    </section>
+
+    <!-- Verben konjugieren üben (konjugieren.js): nur unter „Üben“ -->
+    <section class="screen" id="screen-konjugieren" hidden>
+      <header class="kopf kopf-zeile">
+        <h2 class="kopf-klein">Konjugieren</h2>
+        <span class="stand" id="konj-stand"></span>
+      </header>
+
+      <form class="eingabe konj-form" id="konj-form" autocomplete="off">
+        <input class="eingabe-feld" id="konj-eingabe" type="search" lang="it"
+               autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+               enterkeyhint="go" placeholder="Verb, z. B. mangiare oder essen" aria-label="Verb eingeben">
+        <button class="knopf-haupt" type="submit">Üben</button>
+      </form>
+      <p class="hinweis" id="konj-hinweis" hidden></p>
+      <div class="konj-auswahl" id="konj-auswahl" hidden></div>
+
+      <div class="konj-optionen">
+        <details class="konj-zeiten" id="konj-zeiten">
+          <summary><span class="konj-zeiten-titel">Zeitformen:</span> <span id="konj-zeiten-wahl" lang="it"></span></summary>
+          <div class="filter-reihe konj-zeiten-liste" id="konj-zeiten-liste" role="group" aria-label="Zeitformen wählen"></div>
+        </details>
+        <div class="filter-reihe konj-art" role="group" aria-label="Wie ausfüllen?">
+          <button class="filter-knopf" type="button" data-konj-art="tippen" aria-pressed="true">Tippen</button>
+          <button class="filter-knopf" type="button" data-konj-art="kacheln" aria-pressed="false">Kacheln</button>
+        </div>
+      </div>
+
+      <div class="karte konj-karte" id="konj-uebung" hidden>
+        <p class="konj-kopf"><span class="verb-name" id="konj-verb" lang="it"></span> <span class="verb-bedeutung" id="konj-bedeutung"></span></p>
+        <p class="konj-zeit"><span class="verb-zeit-name" id="konj-zeit-name" lang="it"></span> <span class="verb-zeit-de" id="konj-zeit-de"></span></p>
+        <p class="karte-text klein" id="konj-zeit-hinweis" hidden></p>
+        <table class="verb-tabelle konj-tabelle" lang="it"><tbody id="konj-zeilen"></tbody></table>
+      </div>
+      <div class="kachel-vorrat konj-vorrat" id="konj-vorrat" lang="it" hidden></div>
+
+      <div class="rueckmeldung" id="konj-rueck" role="status" hidden>
+        <p class="rueck-titel" id="konj-rueck-titel"></p>
+        <p class="rueck-text" id="konj-rueck-text" hidden></p>
+      </div>
+
+      <div class="knopf-gruppe">
+        <button class="knopf-haupt" id="knopf-konj" type="button" hidden>Prüfen</button>
+        <button class="knopf-zweit" id="knopf-konj-zufall" type="button">Ein Verb aus meinen Wörtern</button>
+        <button class="knopf-zurueck" id="knopf-konj-beenden" type="button">Zurück</button>
       </div>
     </section>
 
@@ -857,6 +902,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h6.5V11H4.5zM13 4.5h6.5V11H13zM4.5 13H11v6.5H4.5zM13 13h6.5v6.5H13z"/></svg>
       <span>Üben</span>
     </button>
+    <button type="button" data-reiter="nachschlagen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM13 3.5v6l1.7-1.3 1.7 1.3v-6M8.5 13.5h7M8.5 16.5h5"/></svg>
+      <span>Nachschlagen</span>
+    </button>
     <button type="button" data-reiter="stand">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 20V13M10 20V8.5M15.5 20v-6M21 20V4.5M3 20.5h19"/></svg>
       <span>Mein Stand</span>
@@ -937,6 +986,7 @@
   <script src="fehlertagebuch.js"></script>
   <script src="formen.js"></script>
   <script src="sprechen.js"></script>
+  <script src="konjugieren.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

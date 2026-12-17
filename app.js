@@ -4,7 +4,8 @@
 // Nicht aufgeführt (Runde, Übung, Lesen, Test …) = Leiste ausgeblendet.
 const REITER_VON = {
   lektionen: 'lektionen', lektion: 'lektionen',
-  ueben: 'ueben', kasten: 'ueben', texte: 'ueben', grammatik: 'ueben', kapitel: 'ueben', woerterbuch: 'ueben', nachschlagen: 'ueben',
+  ueben: 'ueben', kasten: 'ueben', texte: 'ueben', grammatik: 'ueben', kapitel: 'ueben', woerterbuch: 'ueben',
+  nachschlagen: 'nachschlagen',
   fortschritt: 'stand', woerter: 'stand', tagebuch: 'stand',
   einstellungen: 'einst', daten: 'einst',
 };
@@ -14,7 +15,8 @@ function zeige(name) {
   document.querySelectorAll('.screen').forEach((el) => {
     el.hidden = el.id !== 'screen-' + name;
   });
-  const reiter = REITER_VON[name];
+  // Kapitel aus dem Nachschlagen gehört zum Reiter Nachschlagen
+  const reiter = name === 'kapitel' && typeof gram !== 'undefined' && gram.zurueckZu === 'nachschlagen' ? 'nachschlagen' : REITER_VON[name];
   const leiste = document.getElementById('leiste');
   leiste.hidden = !reiter;
   document.body.classList.toggle('mit-leiste', Boolean(reiter));
@@ -55,6 +57,7 @@ function oeffneReiter(reiter) {
     Begleiter.zeigen(el('begleiter-ueben'), Begleiter.uebenNachricht());
     zeige('ueben');
   }
+  else if (reiter === 'nachschlagen') oeffneNachschlagen();
   else if (reiter === 'stand') zeigeFortschritt();
   else if (reiter === 'einst') zeigeEinstellungen();
   else zeigeStart();
@@ -2815,6 +2818,282 @@ el('knopf-formen-beenden').addEventListener('click', () => {
 el('knopf-formen-kapitel').addEventListener('click', () => starteFormen(gram.kapitel.id, 'kapitel'));
 el('knopf-formen-start').addEventListener('click', () => starteFormen(null, ''));
 
+// ---------- Konjugieren (Verben konjugieren üben, konjugieren.js) ----------
+// Ohne Wertung und ohne Karteikasten, nicht gemerkt. Fehler gehen ins Fehlertagebuch (Kapitel der Zeit).
+const konj = { verb: null, zeiten: [], nr: 0, aufgabe: null, formen: null, gewaehlt: null, aktiv: 0, geprueft: false };
+
+function konjArt() {
+  return (Speicher.daten.einstellungen && Speicher.daten.einstellungen.konjArt) || 'tippen';
+}
+
+function starteKonjugieren(verb) {
+  konj.gewaehlt = new Set(Konjugieren.bekannteZeiten());
+  konjZeitenZeigen();
+  konjArtZeigen();
+  el('konj-eingabe').value = verb || '';
+  el('konj-hinweis').hidden = true;
+  el('konj-auswahl').hidden = true;
+  el('konj-zeiten').open = false;
+  konjLeeren();
+  zeige('konjugieren');
+  if (verb) konjSuchen(verb);
+}
+
+function konjLeeren() {
+  Object.assign(konj, { verb: null, aufgabe: null, geprueft: false });
+  el('konj-uebung').hidden = true;
+  el('konj-vorrat').hidden = true;
+  el('konj-rueck').hidden = true;
+  el('knopf-konj').hidden = true;
+  el('knopf-konj-zufall').hidden = false;
+  el('konj-stand').textContent = '';
+}
+
+// Zeitformen zum Antippen; die gewählten stehen im aufgeklappten Kasten-Titel
+function konjZeitenZeigen() {
+  const liste = el('konj-zeiten-liste');
+  liste.innerHTML = '';
+  for (const z of Konjugation.ZEITEN) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'filter-knopf';
+    b.lang = 'it';
+    b.textContent = z.name;
+    b.title = z.de;
+    b.setAttribute('aria-pressed', String(konj.gewaehlt.has(z.id)));
+    b.addEventListener('click', () => {
+      if (konj.gewaehlt.has(z.id)) { if (konj.gewaehlt.size > 1) konj.gewaehlt.delete(z.id); }
+      else konj.gewaehlt.add(z.id);
+      konjZeitenZeigen();
+      if (konj.verb) konjBeginnen(konj.verb);
+    });
+    liste.appendChild(b);
+  }
+  el('konj-zeiten-wahl').textContent = Konjugation.ZEITEN.filter((z) => konj.gewaehlt.has(z.id)).map((z) => z.name).join(', ');
+}
+
+function konjArtZeigen() {
+  document.querySelectorAll('[data-konj-art]').forEach((k) => {
+    k.setAttribute('aria-pressed', String(k.dataset.konjArt === konjArt()));
+  });
+}
+
+function konjSuchen(eingabe) {
+  const r = Konjugieren.finde(eingabe);
+  const hinweis = el('konj-hinweis');
+  const auswahl = el('konj-auswahl');
+  auswahl.innerHTML = '';
+  auswahl.hidden = true;
+  hinweis.hidden = true;
+  konjLeeren();
+  if (r.verb) { konjBeginnen(r.verb); return; }
+  if (r.auswahl) {
+    hinweis.textContent = 'Welches Verb meinst du?';
+    hinweis.hidden = false;
+    for (const t of r.auswahl) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'knopf-zweit konj-wahl';
+      b.innerHTML = '<span lang="it"></span> <span class="konj-wahl-de"></span>';
+      b.firstChild.textContent = t.inf;
+      b.lastChild.textContent = t.de.split('; ').slice(0, 2).join('; ');
+      b.addEventListener('click', () => { el('konj-eingabe').value = t.inf; konjSuchen(t.inf); });
+      auswahl.appendChild(b);
+    }
+    auswahl.hidden = false;
+    return;
+  }
+  hinweis.textContent = {
+    leer: 'Schreib ein Verb – auf Italienisch (mangiare, vado) oder Deutsch (essen).',
+    keinVerb: `„${eingabe.trim()}“ ist kein Verb. Verben enden auf -are, -ere oder -ire.`,
+    unbekannt: `„${eingabe.trim()}“ kenne ich nicht als Verb. Tipp: die Grundform, z. B. mangiare oder essen.`,
+  }[r.fehler] || 'Das kenne ich nicht als Verb.';
+  hinweis.hidden = false;
+}
+
+// Verb gefunden: die gewählten Zeiten nacheinander
+function konjBeginnen(k) {
+  konj.verb = k;
+  konj.formen = Konjugieren.alleFormen(k);
+  konj.zeiten = Konjugation.ZEITEN.map((z) => z.id).filter((id) => konj.gewaehlt.has(id) && k.zeiten.some((z) => z.id === id));
+  konj.nr = 0;
+  if (!konj.zeiten.length) {
+    el('konj-hinweis').textContent = `${k.anzeige} hat keine der gewählten Zeitformen – wähl oben eine andere.`;
+    el('konj-hinweis').hidden = false;
+    return;
+  }
+  konjZeigen();
+}
+
+function konjZeigen() {
+  const a = Konjugieren.aufgabe(konj.verb, konj.zeiten[konj.nr]);
+  Object.assign(konj, { aufgabe: a, aktiv: 0, geprueft: false });
+  const kacheln = konjArt() === 'kacheln';
+  el('konj-stand').textContent = konj.zeiten.length > 1 ? `${konj.nr + 1} von ${konj.zeiten.length}` : '';
+  el('konj-verb').textContent = a.verb;
+  el('konj-bedeutung').textContent = a.bedeutung ? a.bedeutung.split('; ').slice(0, 2).join('; ') : '';
+  el('konj-zeit-name').textContent = a.name;
+  el('konj-zeit-de').textContent = a.de;
+  el('konj-zeit-hinweis').textContent = a.hinweis;
+  el('konj-zeit-hinweis').hidden = !a.hinweis;
+  const rumpf = el('konj-zeilen');
+  rumpf.innerHTML = '';
+  a.zeilen.forEach((z, i) => {
+    const tr = rumpf.insertRow();
+    tr.insertCell().textContent = z.person;
+    const td = tr.insertCell();
+    const fest = document.createElement('span');
+    fest.className = 'konj-fest';
+    fest.textContent = [z.vor, z.kern].filter(Boolean).join(' ') + (z.vor && !z.kern ? ' ' : '');
+    td.appendChild(fest);
+    if (kacheln) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'konj-platz';
+      b.dataset.nr = i;
+      b.addEventListener('click', () => { if (!konj.geprueft) { konj.aktiv = i; konjPlaetzeZeigen(); } });
+      td.appendChild(b);
+    } else {
+      const f = document.createElement('input');
+      f.className = 'eingabe-feld konj-feld' + (z.kern ? '' : ' ganz');
+      f.lang = 'it';
+      f.dataset.nr = i;
+      Object.assign(f, { autocomplete: 'off', autocapitalize: 'none', spellcheck: false });
+      f.setAttribute('autocorrect', 'off');
+      f.setAttribute('enterkeyhint', i === a.zeilen.length - 1 ? 'done' : 'next');
+      f.setAttribute('aria-label', `${z.person}: ${z.kern ? 'Endung nach ' + z.kern : 'ganze Form'}`);
+      f.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        const weiter = rumpf.querySelector(`input[data-nr="${i + 1}"]`);
+        if (weiter) weiter.focus(); else { f.blur(); konjPruefen(); }
+      });
+      td.appendChild(f);
+    }
+    const l = document.createElement('span');
+    l.className = 'konj-loesung';
+    l.hidden = true;
+    td.appendChild(l);
+  });
+  if (kacheln) {
+    const vorrat = el('konj-vorrat');
+    vorrat.innerHTML = '';
+    for (const t of Konjugieren.kacheln(a, konj.verb)) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'kachel';
+      b.textContent = t;
+      b.addEventListener('click', () => konjKachel(t));
+      vorrat.appendChild(b);
+    }
+    konjPlaetzeZeigen();
+  }
+  el('konj-vorrat').hidden = !kacheln;
+  el('konj-uebung').hidden = false;
+  el('konj-rueck').hidden = true;
+  el('knopf-konj').textContent = 'Prüfen';
+  el('knopf-konj').hidden = false;
+  el('knopf-konj-zufall').hidden = true;
+}
+
+function konjPlaetzeZeigen() {
+  document.querySelectorAll('#konj-zeilen .konj-platz').forEach((b) => {
+    const nr = Number(b.dataset.nr);
+    b.textContent = b.dataset.wert || '…';
+    b.classList.toggle('leer', !b.dataset.wert);
+    b.classList.toggle('aktiv', !konj.geprueft && nr === konj.aktiv);
+  });
+}
+
+// Kachel antippen: in den gewählten Platz, dann zum nächsten freien
+function konjKachel(t) {
+  if (konj.geprueft) return;
+  const plaetze = [...document.querySelectorAll('#konj-zeilen .konj-platz')];
+  const p = plaetze[konj.aktiv];
+  if (!p) return;
+  p.dataset.wert = t;
+  const frei = plaetze.findIndex((x, i) => i > konj.aktiv && !x.dataset.wert);
+  const freiVorn = plaetze.findIndex((x) => !x.dataset.wert);
+  konj.aktiv = frei >= 0 ? frei : (freiVorn >= 0 ? freiVorn : konj.aktiv);
+  konjPlaetzeZeigen();
+}
+
+function konjPruefen() {
+  const a = konj.aufgabe;
+  if (!a || konj.geprueft) return;
+  konj.geprueft = true;
+  let gut = 0, ersterFehler = null;
+  const hinweise = [];
+  a.zeilen.forEach((z, i) => {
+    const feld = document.querySelector(`#konj-zeilen [data-nr="${i}"]`);
+    const getippt = feld.tagName === 'INPUT' ? feld.value : (feld.dataset.wert || '');
+    const r = Konjugieren.pruefe(z, getippt, konj.formen);
+    const zelle = feld.parentElement;
+    zelle.parentElement.classList.toggle('konj-richtig', r.stufe !== 'falsch');
+    zelle.parentElement.classList.toggle('konj-falsch', r.stufe === 'falsch');
+    if (feld.tagName === 'INPUT') feld.readOnly = true;
+    const l = zelle.querySelector('.konj-loesung');
+    if (r.stufe === 'richtig') { gut += 1; return; }
+    l.textContent = z.form;
+    l.hidden = false;
+    if (r.stufe === 'tippfehler') { gut += 1; if (r.hinweis && !hinweise.includes(r.hinweis)) hinweise.push(r.hinweis); return; }
+    if (r.hinweis) hinweise.push(r.hinweis);
+    if (!ersterFehler) ersterFehler = { getippt: [z.vor, z.kern + getippt.trim()].filter(Boolean).join(' '), richtig: z.form };
+  });
+  konjPlaetzeZeigen();
+  el('konj-vorrat').hidden = true;
+  // Fehlertagebuch: eine Antwort pro Zeit, als Kapitel der Zeit
+  const kapitel = a.zeit === 'presente' && /(ere|ire|rre)$/.test(a.inf) && KAPITEL.some((x) => x.id === 'verben-ere-ire') ? 'verben-ere-ire' : a.kapitel;
+  Fehlertagebuch.antwort({ art: 'kapitel', id: kapitel }, gut === a.zeilen.length, ersterFehler || {});
+
+  const alle = gut === a.zeilen.length;
+  el('konj-rueck').classList.toggle('falsch', !alle);
+  el('konj-rueck-titel').textContent = alle ? 'Alles richtig.' : `${gut} von ${a.zeilen.length} richtig.`;
+  const text = [...hinweise];
+  if (!alle) text.push('Darunter steht jeweils die richtige Form.');
+  el('konj-rueck-text').textContent = text.join(' ');
+  el('konj-rueck-text').hidden = !text.length;
+  el('konj-rueck').hidden = false;
+  const letzte = konj.nr === konj.zeiten.length - 1;
+  el('knopf-konj').textContent = letzte ? 'Nochmal' : `Weiter: ${Konjugation.ZEITEN.find((z) => z.id === konj.zeiten[konj.nr + 1]).name}`;
+  el('knopf-konj-zufall').hidden = !letzte;
+  el('knopf-konj').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  if (Lesen.kannSprechen && alle) sprichWort(a.zeilen.map((z) => `${z.person.replace(' / lei', '')} ${z.form.replace(/\/[ae]\b/g, '')}`).join(', '), true, false);
+}
+
+el('knopf-konj').addEventListener('click', () => {
+  if (!konj.geprueft) { konjPruefen(); return; }
+  if (konj.nr < konj.zeiten.length - 1) { konj.nr += 1; konjZeigen(); return; }
+  konj.nr = 0;
+  konjZeigen();
+});
+el('konj-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  el('konj-eingabe').blur();
+  konjSuchen(el('konj-eingabe').value);
+});
+document.querySelectorAll('[data-konj-art]').forEach((k) => {
+  k.addEventListener('click', () => {
+    Speicher.daten.einstellungen = Speicher.daten.einstellungen || {};
+    Speicher.daten.einstellungen.konjArt = k.dataset.konjArt;
+    Speicher.speichern();
+    konjArtZeigen();
+    if (konj.aufgabe && !konj.geprueft) konjZeigen();
+  });
+});
+// Zufälliges Verb aus den Wörtern, die man schon lernt
+el('knopf-konj-zufall').addEventListener('click', () => {
+  const karten = Speicher.daten.karten || {};
+  const verben = WORTSCHATZ.filter((w) => karten[w.id] && Konjugation.zerlege(w.it) && Konjugation.deutschVerb(w.de));
+  const liste = verben.length ? verben : WORTSCHATZ.filter((w) => Konjugation.zerlege(w.it) && Konjugation.deutschVerb(w.de)).slice(0, 30);
+  if (!liste.length) return;
+  const w = liste[Math.floor(Math.random() * liste.length)];
+  el('konj-eingabe').value = w.it;
+  konjSuchen(w.it);
+});
+el('knopf-konj-beenden').addEventListener('click', () => oeffneReiter('ueben'));
+el('knopf-konj-start').addEventListener('click', () => starteKonjugieren(''));
+
 // Regel direkt am Text: Knopf im Wort-Blatt
 el('wort-regel').addEventListener('click', () => {
   const k = Grammatik.kapitel(el('wort-regel').dataset.kapitel);
@@ -3118,7 +3397,6 @@ function zeigeKonjugation() {
   ziel.appendChild(tipp);
 }
 
-el('knopf-nachschlagen').addEventListener('click', () => oeffneNachschlagen());
 document.querySelectorAll('[data-nachschlagen]').forEach((k) => {
   k.addEventListener('click', () => {
     nachschlagenTeil(k.dataset.nachschlagen);

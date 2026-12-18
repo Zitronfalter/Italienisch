@@ -376,7 +376,7 @@ var LEKTIONEN = [
     id: 'l32', nr: 32, titel: 'La pizza Margherita', situation: 'Eine Legende lesen', stufe: 'B2', art: 'lektion',
     woerter: [
       'la leggenda', 'la regina', 'il re', 'il pizzaiolo', 'la bandiera', 'nascere', 'diventare', "l'onore", 'il popolo',
-      'inventare', 'la mozzarella', 'assaggiare', "l'idea", 'il colore', 'bianco', 'verde', 'il nome', 'giugno',
+      'inventare', 'la mozzarella', 'assaggiare', "l'idea", 'il colore', 'bianco', 'verde', 'il nome', 'giugno', 'la ricetta originale', 'il simbolo', "l'omaggio", 'il mito', 'leggendario', 'la variante',
     ],
     kapitel: ['passato-remoto'],
     texte: ['margherita'],
@@ -392,7 +392,7 @@ var LEKTIONEN = [
     id: 'l33', nr: 33, titel: 'Intervista a una cuoca', situation: 'Erzählen, was jemand gesagt hat', stufe: 'B2', art: 'lektion',
     woerter: [
       "l'intervista", 'il cuoco', 'il giornalista', 'spiegare', 'raccontare', 'affermare', 'la tradizione', 'il successo',
-      'la stella', 'il premio', 'la qualità', 'il prodotto', 'locale', 'rispettare', 'insegnare', 'dodici',
+      'la stella', 'il premio', 'la qualità', 'il prodotto', 'locale', 'rispettare', 'insegnare', 'dodici', 'la cuoca', 'la gavetta', 'il riconoscimento', 'la vocazione',
     ],
     kapitel: ['discorso-indiretto'],
     texte: ['intervista-cuoca'],
@@ -401,7 +401,7 @@ var LEKTIONEN = [
     id: 'l34', nr: 34, titel: 'Se avessi preso quel treno', situation: 'Über verpasste Chancen sprechen', stufe: 'B2', art: 'lektion',
     woerter: [
       'il destino', "l'occasione", 'innamorarsi', 'sposarsi', 'il matrimonio', 'pentirsi', 'incontrare', 'per caso',
-      'la scelta', 'lo studente', 'il ricordo', 'salutare', 'la paura', 'il coraggio', 'ridere', 'comunque', 'il ragazzo',
+      'la scelta', 'lo studente', 'il ricordo', 'salutare', 'la paura', 'il coraggio', 'ridere', 'comunque', 'il ragazzo', "l'opportunità persa", 'perdere il treno', 'chissà', 'lasciarsi sfuggire', 'ripensare', 'tornare indietro',
     ],
     kapitel: ['periodo-irreale'],
     texte: ['occasione'],

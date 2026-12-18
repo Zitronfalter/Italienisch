@@ -1,6 +1,6 @@
 # 🇮🇹 Roadmap – Italienisch-App
 
-> **Stand:** 11 von 11 Schritten fertig – jetzt kommen Verbesserungen dazu (zuletzt 17.12.2026)
+> **Stand:** 11 von 11 Schritten fertig – jetzt kommen Verbesserungen dazu (zuletzt 18.12.2026)
 > `██████████████████████` 100 %
 >
 > Ein Schritt ist fertig, wenn er im Browser in iPhone-Größe funktioniert.
@@ -93,7 +93,7 @@
 | **Reiseroute als Startseite (13.12.)** | Die Seite „Heute“ ist weg: Die App startet direkt mit „Il mio viaggio“. Leise-Knopf und Tipp oben, unter der Fahrkarte steht, was heute zuerst kommt, Knopf „Los“/„Weitermachen“. Leiste unten mit 4 Reitern. Dazu: Silben-Kacheln richtig getrennt (pull · man), keine englischen Wörter mehr beim Silben-Bauen. Symbole unter „Üben“ als Briefmarken in Ocker (Entwurf 12). Vergangenheit (ho mangiato / sono andata): je 16 statt 8 Übungen | ✅ – wartet auf Nicoles Blick |
 | **Kleinigkeiten (13./14.12.)** | Diktat: Knopf „Kacheln“, wenn die Stimme schwer zu verstehen ist. Wortpaare: gefundene Paare in hellem Ton der Knopf-Farbe. Keine Lücken mit Befehlsform vor Lektion 42. Sätze für Lektion 31 und 32 – ganz A1 hat Beispielsätze | ✅ |
 | **Sprechen (14.12.)** | Üben → „Sprechen“ (nur dort, nie in den Lektionen): Sätze nachsprechen oder einen deutschen Satz auf Italienisch sagen. Safari schreibt mit (Spracherkennung, Stimme geht dafür an Apple), die App zeigt, welche Wörter verstanden wurden. Ohne Erkennung: Mikrofon der Tastatur. Ohne Wertung | ✅ – wartet auf Nicoles Blick |
-| **Mehr Wörter für B1/B2** | Ziel ca. 4 000 Wörter: neue kurze Wort-Lektionen und mehr Wörter in den vorhandenen B1/B2-Lektionen. Etappe 1 (14.12.): 81 Wörter in Lektion 19–21, Etappe 2: 70 Wörter in Lektion 22–24, Etappe 3: 78 Wörter in Lektion 25–28 (je mit ihren kurzen Lektionen) – B1-Lektionen damit alle erweitert; Etappe 4: 84 Wörter in Lektion 29–31 (B2) – jetzt 2 673 Wörter | ⏳ |
+| **Mehr Wörter für B1/B2** | Ziel ca. 4 000 Wörter: neue kurze Wort-Lektionen und mehr Wörter in den vorhandenen B1/B2-Lektionen. Etappe 1 (14.12.): 81 Wörter in Lektion 19–21, Etappe 2: 70 Wörter in Lektion 22–24, Etappe 3: 78 Wörter in Lektion 25–28 (je mit ihren kurzen Lektionen) – B1-Lektionen damit alle erweitert; Etappe 4: 84 Wörter in Lektion 29–31 (B2), Etappe 5 (18.12.): 77 Wörter in Lektion 32–34 – jetzt 2 750 Wörter | ⏳ |
 
 Konzept: [docs/superpowers/specs/2026-11-14-lektionen-design.md](docs/superpowers/specs/2026-11-14-lektionen-design.md)
 
@@ -107,7 +107,7 @@ Nicoles Ziel: am Ende echtes B2 können (ohne Zertifikat). Reihenfolge:
 
 | Nr. | Was | Warum | Stand |
 |---|---|---|:---:|
-| 1 | **Wörter fertig machen:** Etappe 4–6 für die B2-Lektionen, dann neue kurze Wort-Lektionen mit Texten | B2 braucht ca. 4 000 Wörter (jetzt 2 673; Etappe 4 fertig) | ⏳ |
+| 1 | **Wörter fertig machen:** Etappe 4–6 für die B2-Lektionen (4 und 5 fertig, 6 = Lektion 35–36), dann neue kurze Wort-Lektionen mit Texten | B2 braucht ca. 4 000 Wörter (jetzt 2 750; Etappe 5 fertig) | ⏳ |
 | 2 | **Beispielsätze für A2–B2** (5 Sätze pro neuem Wort, wie in A1) | Wörter sitzen erst im Satz | ⏳ – Lektion 33–36 fertig (14.12.) |
 | 3 | **Mehr Grammatik-Übungen** in den späten Kapiteln (Befehlsform, lo/la, congiuntivo …): 8 → 16–20 | Die schweren Kapitel haben die wenigsten Übungen | ⬜ |
 | 4 | **Längere, echte Lesetexte B2** (Zeitungsartikel, Meinungstexte, Erzählungen) | B2 = auch lange Texte verstehen | ⬜ |

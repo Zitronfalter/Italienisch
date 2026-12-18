@@ -3324,6 +3324,119 @@ const WORTSCHATZ_THEMEN = [
     ['la conferenza stampa', 'die Pressekonferenz'],
   ]},
 
+  { thema: 'Mehr Wörter: Legenden', stufe: 'B2', woerter: [
+    ['la ricetta originale', 'das Originalrezept'],
+    ['il simbolo', 'das Symbol'],
+    ["l'omaggio", 'die Ehrung; die Hommage'],
+    ['il mito', 'der Mythos'],
+    ['leggendario', 'legendär'],
+    ['la variante', 'die Variante'],
+  ]},
+
+  { thema: 'Mehr Wörter: Könige', stufe: 'B2', woerter: [
+    ['il sovrano', 'der Herrscher'],
+    ['la corona', 'die Krone'],
+    ['il trono', 'der Thron'],
+    ['regnare', 'regieren (als König)'],
+    ['la monarchia', 'die Monarchie'],
+    ['il suddito', 'der Untertan'],
+    ['incoronare', 'krönen'],
+    ["l'erede al trono", 'der Thronfolger'],
+  ]},
+
+  { thema: 'Mehr Wörter: Backen', stufe: 'B2', woerter: [
+    ['bruciacchiato', 'angebrannt'],
+    ['la madia', 'der Backtrog'],
+    ['la pagnotta', 'der Brotlaib'],
+    ['il pomodoro San Marzano', 'die San-Marzano-Tomate'],
+    ['la farcitura', 'die Füllung'],
+    ['farcire', 'füllen (Speisen)'],
+    ['la cottura', 'das Garen; das Backen'],
+  ]},
+
+  { thema: 'Mehr Wörter: Märchen', stufe: 'B2', woerter: [
+    ["l'orco", 'der Menschenfresser; der Oger'],
+    ['la bacchetta magica', 'der Zauberstab'],
+    ["l'incantesimo", 'der Zauber; der Bann'],
+    ['il bosco incantato', 'der Zauberwald'],
+    ['e vissero felici e contenti', 'und sie lebten glücklich bis ans Ende ihrer Tage'],
+    ['trasformare', 'verwandeln'],
+    ['il nano', 'der Zwerg'],
+  ]},
+
+  { thema: 'Mehr Wörter: Kochen als Beruf', stufe: 'B2', woerter: [
+    ['la cuoca', 'die Köchin'],
+    ['la gavetta', 'die harte Lehrzeit'],
+    ['il riconoscimento', 'die Anerkennung'],
+    ['la vocazione', 'die Berufung'],
+  ]},
+
+  { thema: 'Mehr Wörter: Feine Küche', stufe: 'B2', woerter: [
+    ['la portata', 'der Gang (beim Essen)'],
+    ['impiattare', 'anrichten'],
+    ['la guarnizione', 'die Garnitur'],
+    ['la riduzione', 'die Reduktion (Soße)'],
+    ['il fondo di cottura', 'der Bratensaft'],
+    ['la stella Michelin', 'der Michelin-Stern'],
+    ['raffinato', 'raffiniert; fein'],
+    ['la creatività', 'die Kreativität'],
+  ]},
+
+  { thema: 'Mehr Wörter: Berichten', stufe: 'B2', woerter: [
+    ['ribadire', 'bekräftigen'],
+    ['il portavoce', 'der Sprecher; die Sprecherin'],
+    ['esclamare', 'ausrufen'],
+    ['assicurare', 'versichern'],
+    ['testuale', 'wörtlich'],
+  ]},
+
+  { thema: 'Mehr Wörter: Gleichberechtigung', stufe: 'B2', woerter: [
+    ['il divario retributivo', 'das Lohngefälle'],
+    ['il soffitto di cristallo', 'die gläserne Decke'],
+    ['la quota rosa', 'die Frauenquote'],
+    ['emanciparsi', 'sich emanzipieren'],
+    ['la conciliazione vita-lavoro', 'die Vereinbarkeit von Familie und Beruf'],
+    ['il congedo parentale', 'die Elternzeit'],
+    ['la dirigente', 'die Führungskraft (Frau)'],
+    ['le pari opportunità', 'die Chancengleichheit'],
+  ]},
+
+  { thema: 'Mehr Wörter: Verpasste Chancen', stufe: 'B2', woerter: [
+    ["l'opportunità persa", 'die verpasste Chance'],
+    ['perdere il treno', 'den Zug verpassen'],
+    ['chissà', 'wer weiß'],
+    ['lasciarsi sfuggire', 'sich entgehen lassen'],
+    ['ripensare', 'zurückdenken; überdenken'],
+    ['tornare indietro', 'zurückgehen; umkehren'],
+  ]},
+
+  { thema: 'Mehr Wörter: Schicksal', stufe: 'B2', woerter: [
+    ['il presentimento', 'die Vorahnung'],
+    ['predestinato', 'vorherbestimmt'],
+    ['fatale', 'schicksalhaft'],
+    ['la fortuna sfacciata', 'das unverschämte Glück'],
+    ['il segno del destino', 'das Zeichen des Schicksals'],
+    ['scampare', 'entkommen'],
+    ['per un pelo', 'um Haaresbreite'],
+  ]},
+
+  { thema: 'Mehr Wörter: Bahn', stufe: 'B2', woerter: [
+    ['la locomotiva', 'die Lokomotive'],
+    ['il binario morto', 'das Abstellgleis'],
+    ['la carrozza ristorante', 'der Speisewagen'],
+    ['la prenotazione del posto', 'die Platzreservierung'],
+    ['lo sciopero dei treni', 'der Bahnstreik'],
+  ]},
+
+  { thema: 'Mehr Wörter: Liebe', stufe: 'B2', woerter: [
+    ['la luna di miele', 'die Flitterwochen'],
+    ['la fedeltà', 'die Treue'],
+    ['la crisi di coppia', 'die Beziehungskrise'],
+    ['affettuoso', 'liebevoll'],
+    ['la complicità', 'das Einvernehmen'],
+    ['mollare', 'sitzen lassen (umgangssprachlich)'],
+  ]},
+
 ];
 
 // ---------- Ab hier: Liste für die App bauen ----------

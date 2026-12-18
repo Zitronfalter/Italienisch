@@ -965,41 +965,6 @@ button.weg-schritt-knopf { cursor: pointer; }
 .lektion-wortliste .wort-it { font-family: var(--serif); }
 .lektion-wortliste .wort-stand { color: var(--text-leise); font-size: 14px; white-space: nowrap; }
 
-.wortcheck-liste {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--rand);
-  border-radius: var(--radius);
-  background: var(--flaeche);
-}
-.wortcheck-zeile {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  border-top: 1px solid var(--rand);
-}
-.wortcheck-zeile:first-child { border-top: none; }
-.wortcheck-wort { min-width: 0; }
-.wortcheck-wort .wort-it { display: block; font-family: var(--serif); font-size: 18px; }
-.wortcheck-wort .wort-de { display: block; color: var(--text-leise); font-size: 15px; }
-.wortcheck-wahl { display: flex; gap: 6px; flex-shrink: 0; }
-.wortcheck-wahl button {
-  min-height: 36px;
-  padding: 4px 12px;
-  border: 1.5px solid var(--rand);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-leise);
-  font-size: 15px;
-}
-.wortcheck-wahl button.gewaehlt {
-  border-color: var(--richtig);
-  background: var(--richtig);
-  color: var(--richtig-text);
-}
-
 .begleiter[hidden] { display: none; }
 
 /* Zusatzübungen: Tipp in kleinen Schritten */
@@ -1348,7 +1313,7 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
   --rahmen-fein: url('rahmen/fein.svg');
 }
 /* Kästen: Tusche */
-.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .wortcheck-liste, .kasten-fach, .weg-schritt-knopf {
+.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach, .weg-schritt-knopf {
   --rahmen: var(--text); --rahmen-bild: var(--rahmen-kasten);
 }
 /* Hauptknöpfe: Ocker-Fläche mit Tuscherahmen */
@@ -1362,7 +1327,7 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 }
 .knopf-klein-voll { --rahmen: var(--text); }
 /* Feine Rahmen: Antworten, Kacheln, Eingaben, kleine Knöpfe */
-.knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel, .konj-platz {
+.knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz {
   --rahmen: var(--text-leise); --rahmen-bild: var(--rahmen-fein);
 }
 /* Farbfelder (Knopf-Farbe): Tuscherahmen wie ein Knopf */
@@ -1376,20 +1341,20 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 /* Eingabefelder können kein ::after zeichnen: echter Rand in Tusche-leise, beim Tippen Ocker-Linie */
 .eingabe-feld { --rahmen: var(--text-leise); border-color: var(--rahmen); border-radius: 3px; }
 
-:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .wortcheck-liste, .kasten-fach, .weg-schritt-knopf,
+:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach, .weg-schritt-knopf,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
-    .knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel:not(.kachel-schwebt), .konj-platz, .farb-feld, .rueckmeldung, .weg-balken) {
+    .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel:not(.kachel-schwebt), .konj-platz, .farb-feld, .rueckmeldung, .weg-balken) {
   position: relative;
 }
-:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .wortcheck-liste, .kasten-fach, .weg-schritt-knopf,
+:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach, .weg-schritt-knopf,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
-    .knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel, .konj-platz, .farb-feld, .rueckmeldung, .weg-balken) {
+    .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz, .farb-feld, .rueckmeldung, .weg-balken) {
   border-color: transparent !important;
   border-radius: 3px !important;
 }
-:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .wortcheck-liste, .kasten-fach, .weg-schritt-knopf,
+:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach, .weg-schritt-knopf,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
-    .knopf-zurueck, .antwort, .paar, .wortcheck-wahl button, .filter-knopf, .kachel, .konj-platz, .farb-feld, .rueckmeldung, .weg-balken)::after {
+    .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz, .farb-feld, .rueckmeldung, .weg-balken)::after {
   content: '';
   position: absolute;
   inset: -3px;
@@ -1410,7 +1375,7 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .paar.gewaehlt { background: var(--akzent); color: var(--akzent-text); }
 /* Langes Drücken soll keinen Text markieren, sondern nur antippen */
 .antwort, .paar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.antwort.richtig, .wortcheck-wahl button.gewaehlt { --rahmen: var(--richtig); }
+.antwort.richtig.gewaehlt { --rahmen: var(--richtig); }
 .paar.passt { --rahmen: var(--akzent-linie); }
 .antwort.falsch, .paar.daneben, .karte.frage.daneben { --rahmen: var(--fehler); }
 .knopf-plus:disabled { --rahmen: var(--rand); }

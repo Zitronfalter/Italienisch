@@ -670,48 +670,6 @@ function zurueckZurLektion() {
   else zeigeStart();
 }
 
-// --- Wörter: kenne ich / neu ---
-
-// ids: nur diese Wörter fragen (z. B. ein Päckchen des Wegs) – sonst alle Wörter der Lektion ohne Karte
-function zeigeWortCheck(l, danach, ids = l.wortIds) {
-  el('wortcheck-meta').textContent = `${lektionName(l)} · ${l.titel}`;
-  const liste = el('wortcheck-liste');
-  liste.innerHTML = '';
-  const bekannt = new Set();
-  for (const id of ids.filter((x) => !Speicher.daten.karten[x])) {
-    const w = Vokabeln.wort(id);
-    if (!w) continue;
-    // Wörter aus Nicoles Duolingo-Liste (schon-bekannt.js) stehen schon auf „kenne ich“
-    const vorgemerkt = SchonBekannt.enthaelt(w.it);
-    if (vorgemerkt) bekannt.add(id);
-    const zeile = document.createElement('div');
-    zeile.className = 'wortcheck-zeile';
-    zeile.innerHTML = `
-      <span class="wortcheck-wort"><span class="wort-it" lang="it"></span><span class="wort-de"></span></span>
-      <span class="wortcheck-wahl">
-        <button type="button" data-wahl="kenne"${vorgemerkt ? ' class="gewaehlt"' : ''}>kenne ich</button>
-        <button type="button" data-wahl="neu"${vorgemerkt ? '' : ' class="gewaehlt"'}>neu</button>
-      </span>`;
-    zeile.querySelector('.wort-it').textContent = w.it;
-    zeile.querySelector('.wort-de').textContent = w.de;
-    zeile.querySelectorAll('[data-wahl]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const kenne = b.dataset.wahl === 'kenne';
-        if (kenne) bekannt.add(id); else bekannt.delete(id);
-        zeile.querySelectorAll('[data-wahl]').forEach((x) => x.classList.toggle('gewaehlt', x === b));
-      });
-    });
-    liste.appendChild(zeile);
-  }
-  el('wortcheck-duolingo').hidden = !bekannt.size;
-  el('knopf-wortcheck-fertig').onclick = () => {
-    Lektionen.woerterEinordnen(l.id, [...bekannt]);
-    lektionenPruefen();
-    danach();
-  };
-  zeige('wortcheck');
-}
-
 // „Los“: erst fällige Wörter, dann fällige Grammatik, dann der nächste Schritt der Lektion.
 // Ohne offene Lektion: Vokabel-Runde wie früher (mit neuen Wörtern ohne Lektion).
 function losKlick() {
@@ -765,9 +723,8 @@ function starteWegSchritt(l, nr) {
   Lektionen.beginnen(l.id);
   const leer = () => { wegSchrittFertig(); zeigeWegEnde(); };
   if (s.art === 'woerter') {
-    const ohneKarte = s.ids.filter((id) => !Speicher.daten.karten[id] && Vokabeln.wort(id));
-    if (ohneKarte.length) zeigeWortCheck(l, () => starteRunde({ weg: s }), ohneKarte);
-    else starteRunde({ weg: s });
+    // Neue Wörter gelten immer als neu (kein „Kennst du die schon?“ mehr, Nicoles Wunsch 18.12.2026)
+    starteRunde({ weg: s });
   } else if (s.art === 'ueben') {
     starteRunde({ weg: s });
   } else if (s.art === 'kapitel') {

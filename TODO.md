@@ -52,7 +52,7 @@
 
 ## 📚 Wenn du so weit bist
 
-- [ ] **Lektion 1–8 ausprobieren:** Passt die Startseite? Ist „kenne ich / neu“ angenehm? Sind die Texte zu leicht oder zu schwer?
+- [ ] **Lektion 1–8 ausprobieren:** Passt die Startseite? Sind die Texte zu leicht oder zu schwer?
 - [ ] **Neue kurze Lektionen A1 ansehen:** Nach jeder Lektion 1–8 kommen 3 kurze Wort-Lektionen (Zahlen, Länder, Getränke, Familie, Hobbys, Stadt, Obst, Möbel, Kleidung, Berufe …). Was du schon kannst, kannst du mit „Kann ich schon“ überspringen. Passt die Menge? Sind die Texte gut?
 - [ ] **Lektion 9–18 (A2) ansehen:** Sind die Texte (Urlaub, Markt, Restaurant, Kindheit, Wetter, Arzt) zu leicht oder zu schwer?
 - [ ] **Neue kurze Lektionen A2 ansehen** (nach den A2-Lektionen): 30 Stück, z. B. Strand, Berge, Gewürze, Schule, Körper, Feiertage, Umwelt, Technik. Passen Themen und Texte?

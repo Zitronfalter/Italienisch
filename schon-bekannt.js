@@ -1,6 +1,6 @@
 // Wörter, die Nicole schon kennt (aus ihrer Duolingo-Wortliste, Stand 16.11.2026).
-// - In der App: Beim „Kennst du die schon?“ (Wort-Check vor neuen Wörtern) steht bei diesen
-//   Wörtern schon „kenne ich“ – Nicole kann es noch umstellen.
+// - In der App: Sie kommen einmalig in Fach 3 des Vokabelkastens (Vokabeln.duolingoUebernehmen).
+//   Den Wort-Check „Kennst du die schon?“ gibt es seit 18.12.2026 nicht mehr.
 // - Im Prüfprogramm werkzeuge/saetze-pruefen.js: Diese Wörter dürfen in Sätzen vorkommen,
 //   auch wenn die App sie erst später lehrt.
 // Ein Eintrag pro Wort oder Wendung, so wie in Duolingo (ohne Artikel).
@@ -144,7 +144,7 @@ const SchonBekannt = (() => {
     return klein(it).replace(/^(il|lo|la|i|gli|le) /, '').replace(/^l'/, '');
   }
 
-  // Kennt Nicole dieses App-Wort schon (für „kenne ich“ vormerken)?
+  // Kennt Nicole dieses App-Wort schon (aus ihrer Duolingo-Liste)?
   function enthaelt(it) {
     const g = grundform(it);
     return !NICHT_VORMERKEN.has(g) && (menge.has(g) || menge.has(klein(it)));

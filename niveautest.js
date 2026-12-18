@@ -87,5 +87,5 @@ const Niveautest = (() => {
     return t && t.length ? t[t.length - 1] : null;
   }
 
-  return { auswerten, erklaerung, speichern, letzter, MINDESTENS };
+  return { auswerten, erklaerung, speichern, letzter };
 })();

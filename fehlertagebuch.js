@@ -176,5 +176,5 @@ const Fehlertagebuch = (() => {
       .sort((a, b) => b.anzahl - a.anzahl);
   }
 
-  return { antwort, fehlerArt, stolpersteine, geschafft, arten, ARTEN, GESCHAFFT_NACH };
+  return { antwort, fehlerArt, stolpersteine, geschafft, arten, GESCHAFFT_NACH };
 })();

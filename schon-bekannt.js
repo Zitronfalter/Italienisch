@@ -165,5 +165,5 @@ const SchonBekannt = (() => {
     return einzeln.has(klein(form));
   }
 
-  return { LISTE, enthaelt, grundform, wortBekannt };
+  return { LISTE, enthaelt, wortBekannt };
 })();

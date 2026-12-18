@@ -167,5 +167,5 @@ const Tippfehler = (() => {
     return { stufe: 'fast', falscheStellen: tipp, hinweis };
   }
 
-  return { fehlerchen, pruefeWort, pruefeSatz, hinweisAnders, nachbar };
+  return { pruefeWort, pruefeSatz, hinweisAnders };
 })();

@@ -187,5 +187,5 @@ const Konjugieren = (() => {
     return { stufe: 'falsch', hinweis: '' };
   }
 
-  return { finde, deutschSuche, bekannteZeiten, aufgabe, kacheln, pruefe, alleFormen, kernVon };
+  return { finde, bekannteZeiten, aufgabe, kacheln, pruefe, alleFormen };
 })();

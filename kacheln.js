@@ -158,5 +158,5 @@ const Kacheln = (() => {
     });
   }
 
-  return { einfuegeStelle, fuellen, ZIEH_AB };
+  return { einfuegeStelle, fuellen };
 })();

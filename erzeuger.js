@@ -389,6 +389,6 @@ const Erzeuger = (() => {
     hat, aufgabe,
     // für Tests
     praesens, zukunft, konditional, imperfetto, partizip, gerundio, zusammengesetzt,
-    riflessivo, RIFLESSIVI, VERBEN: ALLE, KAPITEL_IDS: Object.keys(KAPITEL_ERZEUGER), PRAEP,
+    riflessivo, RIFLESSIVI, VERBEN: ALLE, KAPITEL_IDS: Object.keys(KAPITEL_ERZEUGER),
   };
 })();

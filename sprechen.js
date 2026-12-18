@@ -102,5 +102,5 @@ const Sprechen = (() => {
     return typeof window !== 'undefined' && Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
   }
 
-  return { runde, zahlWort, hoerbar, vergleiche, erkennungDa };
+  return { runde, zahlWort, vergleiche, erkennungDa };
 })();

@@ -294,8 +294,8 @@ function geschafftZeigen(element) {
 }
 
 // Fortschrittsbalken (Anteil gemachter Schritte, kleine Skala je Schritt) und darunter
-// „Schritt 3 von 10 · Grammatik“ (kurz: nur „Grammatik“)
-function wegZeile(l, kurz = false) {
+// „Schritt 3 von 10 · Grammatik“
+function wegZeile(l) {
   const w = Lektionen.weg(l);
   const nr = Math.min(Lektionen.schrittNr(l), w.length - 1);
   const zeile = document.createElement('span');
@@ -316,39 +316,9 @@ function wegZeile(l, kurz = false) {
   balken.appendChild(skala);
   const text = document.createElement('span');
   text.className = 'weg-text';
-  text.textContent = kurz ? w[nr].name : `Schritt ${nr + 1} von ${w.length} · ${w[nr].name}`;
+  text.textContent = `Schritt ${nr + 1} von ${w.length} · ${w[nr].name}`;
   zeile.append(balken, text);
   return zeile;
-}
-
-// heute: kurze Form für die Startseite (ohne „jetzt dran“, ohne deutschen Untertitel)
-function lektionKnopf(l, art, mitSkizze = false, heute = false) {
-  const knopf = document.createElement('button');
-  knopf.type = 'button';
-  knopf.className = 'karte karte-knopf lektion-eintrag ' + art;
-  knopf.innerHTML = `
-    <span class="lektion-nr"></span>
-    <span class="karte-titel" lang="it"></span>
-    <span class="karte-text"></span>
-    <span class="pfeil" aria-hidden="true">›</span>`;
-  knopf.querySelector('.lektion-nr').textContent =
-    `${lektionName(l)} · ${l.stufe}` + (art === 'jetzt' && !heute ? ' · jetzt dran' : '');
-  knopf.querySelector('.karte-titel').textContent = l.titel;
-  if (heute) knopf.querySelector('.karte-text').remove();
-  else knopf.querySelector('.karte-text').textContent = l.situation;
-  if (art === 'jetzt') knopf.appendChild(wegZeile(l, heute));
-  if (mitSkizze) {
-    const bild = document.createElement('span');
-    bild.className = 'lektion-skizze';
-    bild.setAttribute('aria-hidden', 'true');
-    knopf.appendChild(bild);
-    if (Skizzen.einhaengen(bild, l)) knopf.classList.add('mit-skizze');
-  }
-  knopf.addEventListener('click', () => {
-    if (art === 'spaeter' && !confirm(`Schon ${lektionName(l)} „${l.titel}“ anfangen?`)) return;
-    oeffneLektion(l);
-  });
-  return knopf;
 }
 
 // ---------- Reiter „Lektionen“: Reiseroute (route.js) ----------

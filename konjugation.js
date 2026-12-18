@@ -541,5 +541,5 @@ const Konjugation = (() => {
     };
   }
 
-  return { verb, suche, PERSONEN, ZEITEN, deutschVerb, zerlege };
+  return { verb, suche, ZEITEN, deutschVerb, zerlege };
 })();

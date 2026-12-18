@@ -12,7 +12,6 @@
 
 const Wiederholung = (() => {
   const ABSTAND = { 1: 2, 2: 5, 3: 12, 4: 30, 5: 60 };   // Tage bis zur nächsten Wiederholung
-  const SICHER_AB_FACH = 4;
   const MAX_KAPITEL = 2;          // höchstens so viele Kapitel pro Runde
   const AUFGABEN_PRO_KAPITEL = 3;
 
@@ -204,10 +203,6 @@ const Wiederholung = (() => {
 
   function fach(id) { return (g()[id] && g()[id].fach) || 0; }
 
-  function anzahlSicher() {
-    return KAPITEL.filter((k) => fach(k.id) >= SICHER_AB_FACH).length;
-  }
-
   // Wie viele Kapitel in Fach 1 … 5 liegen
   function verteilung() {
     const v = [0, 0, 0, 0, 0];
@@ -255,7 +250,7 @@ const Wiederholung = (() => {
   }
 
   return {
-    einsortieren, faellige, fuerRunde, rundeAufgaben, aufgabenFuer, eintragen, fach, anzahlSicher, verteilung, ABSTAND,
+    einsortieren, faellige, fuerRunde, rundeAufgaben, aufgabenFuer, eintragen, fach, verteilung,
     fehlerMerken, faelligeFehler, anzahlFehler, etwasFaellig, heuteGeloest, festigenVorschlag,
   };
 })();

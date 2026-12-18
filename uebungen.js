@@ -215,9 +215,5 @@ const Uebungen = (() => {
     Speicher.speichern();
   }
 
-  function anzahlRunden() {
-    return (Speicher.daten.fortschritt.hoeren || {}).runden || 0;
-  }
-
-  return { saetze, runde, frischeSaetze, satzGeloest, pruefeDiktat, pruefeKacheln, kacheln, paare, sauber, ergebnisSpeichern, anzahlRunden };
+  return { saetze, runde, frischeSaetze, satzGeloest, pruefeDiktat, pruefeKacheln, kacheln, paare, ergebnisSpeichern };
 })();

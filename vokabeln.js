@@ -85,7 +85,6 @@ const Vokabeln = (() => {
     Speicher.speichern();
   }
 
-  function anzahlJung() { return jungeWoerter().length; }
 
   // Übergang, wenn KENNEN_FERTIG steigt: Wörter, die nach der alten Zahl schon fertig waren,
   // bleiben fertig. Merker daten.kennenFertig (fehlt = alte Zahl 4). Beim Start und nach „Laden“.
@@ -475,7 +474,6 @@ const Vokabeln = (() => {
     faellige,
     neue,
     anzahlSicher,
-    anzahlJung,
     istJung,
     kennenGelernt,
     KENNEN_FERTIG,
@@ -486,8 +484,8 @@ const Vokabeln = (() => {
     festigenNoetig,
     festigenGemacht,
     schwersteWoerter,
-    gleicheBedeutung,
     mehrdeutig,
+    gleicheBedeutung,
     pruefeUebersetzung,
     aufnehmen,
     eintragen,

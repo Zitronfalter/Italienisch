@@ -86,5 +86,5 @@ const Route = (() => {
     }));
   }
 
-  return { STUFEN, stufen, stufeJetzt, kurzDatum, halte, geschafft, schritte, kurve };
+  return { stufen, stufeJetzt, kurzDatum, halte, geschafft, schritte, kurve };
 })();

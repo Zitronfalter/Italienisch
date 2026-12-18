@@ -422,7 +422,7 @@ const Lesen = (() => {
     get kannSprechen() { return geraetKann && !leise(); },
     set kannSprechen(wert) { geraetKann = Boolean(wert); },
     leise, leiseSetzen,
-    sprich, stopp, wennStill, hatItalienischeStimme, teile, satzMit,
+    sprich, stopp, wennStill, hatItalienischeStimme, satzMit,
     italienischeStimmen, STIMME_GERAET, stimmeWaehlen, stimmeName, tempo, tempoWaehlen, tempoStufe, geschlecht,
     stand, ergebnisSpeichern, anzahlVerstanden,
   };

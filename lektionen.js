@@ -453,7 +453,7 @@ const Lektionen = (() => {
     alle, finde, anzeigeNr, teile, istErledigt, erledigtAm, aktualisieren, aktuelle, beginnen,
     brauchtWortCheck, woerterEinordnen, neueWoerter, naechsterTeil, hoerenSpeichern, uebergang,
     aufgabenFuer, sicherAufgaben, ueberspringen, ripassoSpeichern,
-    weg, schrittNr, schrittErledigt, naechsterWegSchritt, schrittGemacht,
+    weg, schrittNr, naechsterWegSchritt, schrittGemacht,
     startGrammatik, startGrammatikGezeigt,
   };
 })();

@@ -127,6 +127,5 @@ const Speicher = (() => {
     ausDateiLaden,
     dauerhaftAnfragen,
     sicherungFaellig,
-    ERINNERN_TAGE,
   };
 })();

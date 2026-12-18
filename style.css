@@ -17,7 +17,6 @@
   --serif: ui-serif, "New York", Georgia, "Times New Roman", serif;
   --hand: 'Caveat', ui-serif, Georgia, serif;   /* Überschriften, Beschriftungen, Knöpfe – nie Fließtext */
   --radius: 16px;
-  --kasten-farbe: #d9822b;   /* Symbol „Vokabelkasten“ unter Üben */
   --reiter-strich: #1f1c18;  /* aktives Symbol unten: Ocker gefüllt mit Tuschelinie */
   --reiter-fuellung: var(--akzent);
   /* feine Papierstruktur (Rauschen) */
@@ -871,31 +870,13 @@ button {
 
 /* ---------- Lektionen ---------- */
 
-.knopf-los.knopf-los-oben { margin-top: 0; }
-
 .lektionen-liste {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.lektion-eintrag.jetzt { border: 1.5px solid var(--akzent-linie); }
-.lektion-eintrag.spaeter { opacity: 0.55; }
-.lektion-nr {
-  display: block;
-  color: var(--text-leise);
-  font-size: 14px;
-}
-.teil-zeile {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  margin-top: 6px;
-  color: var(--text-leise);
-  font-size: 15px;
-}
-.teil-fertig { color: var(--richtig); }
 
-/* Lektion als Weg: Fortschrittsbalken (Heute, Lektionen) und Liste der Schritte (Lektionsseite) */
+/* Lektion als Weg: Fortschrittsbalken (Reiseroute) */
 .weg-zeile { display: block; margin-top: 8px; }
 .weg-text { display: block; color: var(--text-leise); font-size: 15px; margin-top: 6px; }
 /* Handgezeichnet: Rahmen als Tusche-Maske (Gruppen unten), Füllung wie mit dem Stift ausgemalt */
@@ -927,27 +908,6 @@ button {
   opacity: 0.45;
 }
 
-.weg-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.weg-schritt-knopf {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 11px 14px;
-  border: 1px solid var(--rand);
-  border-radius: 12px;
-  background: var(--flaeche);
-  color: var(--text);
-  font: inherit;
-  font-size: 16px;
-  text-align: left;
-}
-button.weg-schritt-knopf { cursor: pointer; }
-.weg-zeichen { width: 18px; text-align: center; flex-shrink: 0; }
-.weg-schritt.gemacht .weg-zeichen { color: var(--richtig); }
-.weg-schritt.jetzt .weg-schritt-knopf { border: 1.5px solid var(--akzent-linie); box-shadow: var(--schatten); }
-.weg-schritt.jetzt .weg-zeichen { color: var(--akzent-linie); }
-.weg-schritt.spaeter .weg-schritt-knopf { background: transparent; color: var(--text-leise); }
 
 
 .lektion-wortliste {
@@ -1184,17 +1144,6 @@ body.mit-oben #app { padding-top: calc(env(safe-area-inset-top) + 64px); }
 /* der Zurück-Knopf unten ist dann doppelt */
 body.mit-oben .screen .knopf-zurueck { display: none; }
 
-/* ---------- Heute: alles auf einen Blick, ohne Scrollen ---------- */
-.screen-heute { gap: 14px; }
-.screen-heute .begleiter-blase { font-size: 15px; padding: 5px 12px; }   /* lange Tipps (3 Zeilen) passen so ohne Scrollen */
-.heute-karte .karte-text { margin-top: 2px; }
-.weiter-teil { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rand); display: flex; flex-direction: column; }
-.weiter-teil .knopf-leise { margin-top: 2px; align-self: flex-start; padding-left: 0; }
-.knopf-los.knopf-los-unten { margin-top: auto; }
-.weiter-teil[hidden],
-.heute-karte[hidden],
-.heute-karte .karte-text[hidden] { display: none; }
-
 /* ---------- Frei üben: Symbole (seit 13.12.2026 als Briefmarken, siehe unten) ---------- */
 .ueben-karte { padding-left: 80px; padding-right: 44px; min-height: 84px; justify-content: center; }
 .ueben-symbol {
@@ -1218,11 +1167,6 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* Farbe + Strich mit genug Kontrast, hell und dunkel */
-.symbol-gelb { background: var(--akzent); color: var(--akzent-text); }
-.symbol-gruen { background: var(--richtig); color: var(--richtig-text); }
-.symbol-blau { background: var(--fehler); color: var(--flaeche); }
-.symbol-stift { background: var(--text); color: var(--flaeche); }
 .ueben-karte .karte-text { font-size: 15px; }
 #screen-ueben { gap: 14px; }
 #screen-ueben .begleiter-blase { font-size: 15px; }
@@ -1251,7 +1195,6 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .knopf-neu { border-radius: 999px; }
 
 /* ---------- Vokabelkasten (wie Phase 6: Fächer mit Anzahl, antippen = vorziehen) ---------- */
-.symbol-orange { background: var(--kasten-farbe); color: #fffdf6; }
 .kasten-faecher { display: flex; flex-direction: column; gap: 8px; }
 .kasten-fach {
   display: grid;
@@ -1294,7 +1237,6 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .kopf-klein { font-family: var(--hand); font-size: 28px; font-weight: 600; line-height: 1.1; }
 .abschnitt { font-family: var(--hand); font-size: 26px; font-weight: 600; }
 .karte-titel { font-family: var(--hand); font-size: 23px; font-weight: 600; line-height: 1.15; }
-.lektion-eintrag .karte-titel { font-family: var(--hand); font-size: 25px; }
 .grammatik-kurz .karte-titel { font-family: var(--hand); font-size: 24px; }
 .knopf-haupt,
 .knopf-zweit,
@@ -1313,7 +1255,7 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
   --rahmen-fein: url('rahmen/fein.svg');
 }
 /* Kästen: Tusche */
-.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach, .weg-schritt-knopf {
+.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach {
   --rahmen: var(--text); --rahmen-bild: var(--rahmen-kasten);
 }
 /* Hauptknöpfe: Ocker-Fläche mit Tuscherahmen */
@@ -1321,8 +1263,7 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
   --rahmen: var(--text); --rahmen-bild: var(--rahmen-knopf);
 }
 /* Nebenknöpfe und Hervorgehobenes: Ocker-Linie */
-.knopf-zweit, .knopf-klein, .knopf-plus,
-.lektion-eintrag.jetzt, .weg-schritt.jetzt .weg-schritt-knopf {
+.knopf-zweit, .knopf-klein, .knopf-plus {
   --rahmen: var(--akzent-linie); --rahmen-bild: var(--rahmen-knopf);
 }
 .knopf-klein-voll { --rahmen: var(--text); }
@@ -1341,18 +1282,18 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 /* Eingabefelder können kein ::after zeichnen: echter Rand in Tusche-leise, beim Tippen Ocker-Linie */
 .eingabe-feld { --rahmen: var(--text-leise); border-color: var(--rahmen); border-radius: 3px; }
 
-:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach, .weg-schritt-knopf,
+:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
     .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel:not(.kachel-schwebt), .konj-platz, .farb-feld, .rueckmeldung, .weg-balken) {
   position: relative;
 }
-:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach, .weg-schritt-knopf,
+:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
     .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz, .farb-feld, .rueckmeldung, .weg-balken) {
   border-color: transparent !important;
   border-radius: 3px !important;
 }
-:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach, .weg-schritt-knopf,
+:is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
     .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz, .farb-feld, .rueckmeldung, .weg-balken)::after {
   content: '';
@@ -1386,8 +1327,7 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .kachel, .paar { border-bottom-width: 1.5px; box-shadow: 0 1px 2px rgba(60, 50, 20, 0.12); }
 
 /* Tipp/Notiz ohne Kasten: steht direkt auf Papier oder Pappe (Limo ist raus) */
-.begleiter-blase,
-.screen-heute .begleiter-blase {
+.begleiter-blase {
   border: none;
   border-radius: 0;
   background: none;
@@ -1405,7 +1345,6 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .skizze-flaeche { height: 158px; aspect-ratio: 340 / 220; margin: 0 auto; }
 .skizze-bild { display: block; width: 100%; height: 100%; overflow: visible; }
 .skizze-heute figcaption { margin-top: 0; color: var(--text-leise); font: italic 13px/1.3 var(--serif); text-align: center; }
-.lektion-eintrag.mit-skizze { padding-left: 118px; min-height: 92px; }
 .lektion-skizze { position: absolute; left: 12px; top: 50%; width: 96px; height: 62px; transform: translateY(-50%); }
 .lektion-skizze[hidden] { display: none; }
 

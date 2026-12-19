@@ -976,3 +976,114 @@ SAETZE.l10c = [
     { it: 'In montagna prendo sempre due bastoni.', de: 'In den Bergen nehme ich immer zwei Stöcke mit.', form: 'bastoni' },
   ] },
 ];
+
+SAETZE.l10d = [
+  // Päckchen 1
+  { wort: 'il lido', saetze: [
+    { it: 'Oggi andiamo al lido.', de: 'Heute gehen wir ins Strandbad.' },
+    { it: 'Il lido apre alle nove.', de: 'Das Strandbad öffnet um neun.' },
+    { it: 'Al lido c’è un piccolo bar.', de: 'Im Strandbad gibt es eine kleine Bar.' },
+    { it: 'Questo lido è troppo caro.', de: 'Dieses Strandbad ist zu teuer.' },
+    { it: 'Restiamo al lido tutto il giorno.', de: 'Wir bleiben den ganzen Tag im Strandbad.', auch: ['Wir bleiben im Strandbad den ganzen Tag.'] },
+  ] },
+  { wort: 'lo stabilimento balneare', saetze: [
+    { it: 'Lo stabilimento balneare è aperto.', de: 'Das Strandbad ist geöffnet.' },
+    { it: 'C’è uno stabilimento balneare qui vicino?', de: 'Gibt es hier in der Nähe ein Strandbad?', auch: ['Gibt es ein Strandbad hier in der Nähe?'] },
+    { it: 'Nello stabilimento balneare c’è una piscina.', de: 'Im Strandbad gibt es einen Pool.' },
+    { it: 'Mio cugino lavora in uno stabilimento balneare.', de: 'Mein Cousin arbeitet in einem Strandbad.' },
+    { it: 'Lo stabilimento balneare costa trenta euro al giorno.', de: 'Das Strandbad kostet dreißig Euro pro Tag.' },
+  ] },
+  { wort: 'il lettino', saetze: [
+    { it: 'Il lettino è libero?', de: 'Ist die Liege frei?' },
+    { it: 'Vorrei due lettini e un ombrellone.', de: 'Ich möchte zwei Liegen und einen Sonnenschirm.', auch: ['Ich möchte einen Sonnenschirm und zwei Liegen.'], form: 'lettini' },
+    { it: 'Quanto costa un lettino?', de: 'Was kostet eine Liege?' },
+    { it: 'Dormo un’ora sul lettino.', de: 'Ich schlafe eine Stunde auf der Liege.', auch: ['Ich schlafe auf der Liege eine Stunde.'] },
+    { it: 'Il tuo asciugamano è sul lettino.', de: 'Dein Handtuch ist auf der Liege.' },
+  ] },
+  { wort: 'la cabina', saetze: [
+    { it: 'La cabina è occupata.', de: 'Die Umkleidekabine ist besetzt.' },
+    { it: 'Dove sono le cabine?', de: 'Wo sind die Umkleidekabinen?', form: 'cabine' },
+    { it: 'Metto il costume da bagno in cabina.', de: 'Ich ziehe den Badeanzug in der Umkleidekabine an.', auch: ['Ich ziehe in der Umkleidekabine den Badeanzug an.'] },
+    { it: 'I miei vestiti sono in cabina.', de: 'Meine Kleider sind in der Umkleidekabine.' },
+    { it: 'La chiave della cabina è nella borsa.', de: 'Der Schlüssel für die Umkleidekabine ist in der Tasche.' },
+  ] },
+  { wort: 'il pedalò', saetze: [
+    { it: 'Prendiamo un pedalò?', de: 'Nehmen wir ein Tretboot?' },
+    { it: 'Il pedalò è rosso.', de: 'Das Tretboot ist rot.' },
+    { it: 'Il pedalò costa dieci euro all’ora.', de: 'Das Tretboot kostet zehn Euro pro Stunde.' },
+    { it: 'Andiamo sull’isola in pedalò.', de: 'Wir fahren mit dem Tretboot auf die Insel.' },
+    { it: 'Mio figlio vuole guidare il pedalò.', de: 'Mein Sohn will das Tretboot lenken.' },
+  ] },
+  // Päckchen 2
+  { wort: 'il lungomare', saetze: [
+    { it: 'Facciamo una passeggiata sul lungomare.', de: 'Wir machen einen Spaziergang auf der Strandpromenade.', auch: ['Wir machen auf der Strandpromenade einen Spaziergang.'] },
+    { it: 'Il lungomare è molto lungo.', de: 'Die Strandpromenade ist sehr lang.' },
+    { it: 'Sul lungomare ci sono molti ristoranti.', de: 'Auf der Strandpromenade gibt es viele Restaurants.' },
+    { it: 'La sera mangiamo un gelato sul lungomare.', de: 'Abends essen wir ein Eis auf der Strandpromenade.', auch: ['Abends essen wir auf der Strandpromenade ein Eis.'] },
+    { it: 'Il nostro albergo è sul lungomare.', de: 'Unser Hotel liegt an der Strandpromenade.' },
+  ] },
+  { wort: 'il molo', saetze: [
+    { it: 'La nave è al molo.', de: 'Das Schiff liegt am Anlegesteg.' },
+    { it: 'Il traghetto parte dal molo.', de: 'Die Fähre fährt vom Anlegesteg ab.' },
+    { it: 'Mio nonno pesca sul molo.', de: 'Mein Opa angelt auf dem Anlegesteg.' },
+    { it: 'La sera andiamo a piedi al molo.', de: 'Abends gehen wir zu Fuß zum Anlegesteg.' },
+    { it: 'Ci vediamo al molo alle sei.', de: 'Wir sehen uns um sechs am Anlegesteg.', auch: ['Wir sehen uns am Anlegesteg um sechs.'] },
+  ] },
+  { wort: 'il belvedere', saetze: [
+    { it: 'Dal belvedere vediamo tutta la città.', de: 'Vom Aussichtspunkt aus sehen wir die ganze Stadt.' },
+    { it: 'Saliamo al belvedere a piedi.', de: 'Wir gehen zu Fuß zum Aussichtspunkt hinauf.' },
+    { it: 'Il belvedere è in collina.', de: 'Der Aussichtspunkt liegt auf dem Hügel.' },
+    { it: 'Al belvedere ho fatto molte foto.', de: 'Am Aussichtspunkt habe ich viele Fotos gemacht.', formen: { fatto: 'fare' } },
+    { it: 'È lontano il belvedere?', de: 'Ist der Aussichtspunkt weit weg?' },
+  ] },
+  { wort: 'il duomo', saetze: [
+    { it: 'Il duomo è molto antico.', de: 'Der Dom ist sehr alt.' },
+    { it: 'Oggi visitiamo il duomo.', de: 'Heute besichtigen wir den Dom.' },
+    { it: 'Il duomo di Milano è famoso.', de: 'Der Mailänder Dom ist berühmt.' },
+    { it: 'Vicino al duomo c’è una grande piazza.', de: 'In der Nähe vom Dom gibt es einen großen Platz.' },
+    { it: 'Non puoi entrare nel duomo in pantaloncini.', de: 'Du darfst nicht in kurzen Hosen in den Dom hineingehen.', auch: ['Du darfst in kurzen Hosen nicht in den Dom hineingehen.'] },
+  ] },
+  { wort: 'il campanile', saetze: [
+    { it: 'Il campanile è alto.', de: 'Der Glockenturm ist hoch.' },
+    { it: 'Siamo saliti sul campanile.', de: 'Wir sind auf den Glockenturm gestiegen.' },
+    { it: 'Il campanile è vicino al duomo.', de: 'Der Glockenturm ist in der Nähe vom Dom.' },
+    { it: 'Dal campanile il panorama è bellissimo.', de: 'Vom Glockenturm aus ist die Aussicht wunderschön.', formen: { bellissimo: 'bello' } },
+    { it: 'Ho fotografato il campanile della chiesa.', de: 'Ich habe den Glockenturm der Kirche fotografiert.' },
+  ] },
+  // Päckchen 3
+  { wort: 'la scalinata', saetze: [
+    { it: 'La scalinata è lunga e faticosa.', de: 'Die Freitreppe ist lang und anstrengend.' },
+    { it: 'Saliamo la scalinata.', de: 'Wir gehen die Freitreppe hinauf.' },
+    { it: 'Molti turisti sono sulla scalinata.', de: 'Viele Touristen sind auf der Freitreppe.', formen: { turisti: 'turista' } },
+    { it: 'In fondo alla scalinata c’è una fontana.', de: 'Am Ende der Freitreppe gibt es einen Brunnen.' },
+    { it: 'La scalinata va alla chiesa.', de: 'Die Freitreppe führt zur Kirche.' },
+  ] },
+  { wort: 'il vicolo', saetze: [
+    { it: 'Il vicolo è piccolo e tranquillo.', de: 'Die Gasse ist klein und ruhig.' },
+    { it: 'Il ristorante è in un vicolo.', de: 'Das Restaurant ist in einer Gasse.' },
+    { it: 'Mi piacciono i vicoli del centro.', de: 'Mir gefallen die Gassen im Zentrum.', form: 'vicoli' },
+    { it: 'In questo vicolo non ci sono macchine.', de: 'In dieser Gasse gibt es keine Autos.' },
+    { it: 'Dopo la chiesa c’è un vicolo a destra.', de: 'Nach der Kirche gibt es rechts eine Gasse.', auch: ['Nach der Kirche gibt es eine Gasse rechts.'] },
+  ] },
+  { wort: 'il chiostro', saetze: [
+    { it: 'Il chiostro è molto tranquillo.', de: 'Der Kreuzgang ist sehr ruhig.' },
+    { it: 'Visitiamo la chiesa e il chiostro.', de: 'Wir besichtigen die Kirche und den Kreuzgang.', auch: ['Wir besichtigen den Kreuzgang und die Kirche.'] },
+    { it: 'Nel chiostro c’è un giardino.', de: 'Im Kreuzgang gibt es einen Garten.' },
+    { it: 'Il chiostro è chiuso la domenica.', de: 'Der Kreuzgang ist sonntags geschlossen.' },
+    { it: 'Nel chiostro fa sempre fresco.', de: 'Im Kreuzgang ist es immer kühl.' },
+  ] },
+  { wort: 'il biglietto cumulativo', saetze: [
+    { it: 'Vorrei un biglietto cumulativo.', de: 'Ich möchte ein Kombiticket.' },
+    { it: 'Il biglietto cumulativo costa venti euro.', de: 'Das Kombiticket kostet zwanzig Euro.' },
+    { it: 'C’è un biglietto cumulativo per i musei?', de: 'Gibt es ein Kombiticket für die Museen?' },
+    { it: 'Con il biglietto cumulativo visitiamo il duomo e il campanile.', de: 'Mit dem Kombiticket besichtigen wir den Dom und den Glockenturm.', auch: ['Mit dem Kombiticket besichtigen wir den Glockenturm und den Dom.'] },
+    { it: 'Abbiamo comprato due biglietti cumulativi.', de: 'Wir haben zwei Kombitickets gekauft.', form: 'biglietti cumulativi' },
+  ] },
+  { wort: 'la ZTL', saetze: [
+    { it: 'Il centro è una ZTL.', de: 'Das Zentrum ist eine verkehrsberuhigte Zone.' },
+    { it: 'Non puoi entrare in macchina nella ZTL.', de: 'Du darfst nicht mit dem Auto in die verkehrsberuhigte Zone hineinfahren.', auch: ['Du darfst mit dem Auto nicht in die verkehrsberuhigte Zone hineinfahren.'] },
+    { it: 'L’albergo è nella ZTL.', de: 'Das Hotel liegt in der verkehrsberuhigten Zone.' },
+    { it: 'Dove comincia la ZTL?', de: 'Wo beginnt die verkehrsberuhigte Zone?' },
+    { it: 'Nella ZTL ci sono solo autobus e taxi.', de: 'In der verkehrsberuhigten Zone gibt es nur Busse und Taxis.', auch: ['In der verkehrsberuhigten Zone gibt es nur Taxis und Busse.'] },
+  ] },
+];

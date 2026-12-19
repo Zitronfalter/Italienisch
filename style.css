@@ -1268,7 +1268,7 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 }
 .knopf-klein-voll { --rahmen: var(--text); }
 /* Feine Rahmen: Antworten, Kacheln, Eingaben, kleine Knöpfe */
-.knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz {
+.knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz, .konj-feld-rahmen {
   --rahmen: var(--text-leise); --rahmen-bild: var(--rahmen-fein);
 }
 /* Farbfelder (Knopf-Farbe): Tuscherahmen wie ein Knopf */
@@ -1284,18 +1284,18 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 
 :is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
-    .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel:not(.kachel-schwebt), .konj-platz, .farb-feld, .rueckmeldung, .weg-balken) {
+    .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel:not(.kachel-schwebt), .konj-platz, .konj-feld-rahmen, .farb-feld, .rueckmeldung, .weg-balken) {
   position: relative;
 }
 :is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
-    .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz, .farb-feld, .rueckmeldung, .weg-balken) {
+    .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz, .konj-feld-rahmen, .farb-feld, .rueckmeldung, .weg-balken) {
   border-color: transparent !important;
   border-radius: 3px !important;
 }
 :is(.karte, .tabelle-rahmen, .treffer-liste, .woerter-gruppe, .kasten-fach,
     .knopf-haupt, .knopf-los, .knopf-klein-voll, .knopf-zweit, .knopf-klein, .knopf-plus,
-    .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz, .farb-feld, .rueckmeldung, .weg-balken)::after {
+    .knopf-zurueck, .antwort, .paar, .filter-knopf, .kachel, .konj-platz, .konj-feld-rahmen, .farb-feld, .rueckmeldung, .weg-balken)::after {
   content: '';
   position: absolute;
   inset: -3px;
@@ -1417,8 +1417,16 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .konj-tabelle td { padding: 3px 0; vertical-align: middle; }
 .konj-tabelle td:first-child { width: 28%; }
 .konj-fest { font-weight: 600; }
-.konj-feld { display: inline-block; width: 6.5em; min-height: 0; padding: 4px 8px; font-size: 18px; vertical-align: baseline; }
-.konj-feld.ganz { width: 100%; max-width: 13em; }
+/* Eingabe in einer Hülle mit gezeichnetem Rahmen (wie .konj-platz), etwas Abstand zum Wortkern */
+.konj-feld-rahmen { display: inline-block; width: 6.5em; vertical-align: baseline; background: var(--flaeche); }
+.konj-feld-rahmen.ganz { width: 100%; max-width: 13em; }
+.konj-feld-rahmen:focus-within { --rahmen: var(--akzent-linie); }
+.konj-feld-rahmen .eingabe-feld {
+  display: block; width: 100%; min-height: 34px; padding: 2px 10px;
+  border: 0; background: none; font-size: 18px;
+}
+.konj-fest:not(:empty) + .konj-platz,
+.konj-fest:not(:empty) + .konj-feld-rahmen { margin-left: 6px; }
 .konj-platz {
   display: inline-block; min-width: 3.2em; min-height: 34px; padding: 2px 10px;
   background: var(--flaeche); color: var(--text); font: inherit; font-size: 18px; cursor: pointer;
@@ -1433,8 +1441,8 @@ body.mit-oben .screen .knopf-zurueck { display: none; }
 .konj-tabelle tr.konj-richtig .konj-platz { color: var(--richtig); }
 .konj-tabelle tr.konj-falsch .konj-feld,
 .konj-tabelle tr.konj-falsch .konj-platz { text-decoration: line-through; }
-.konj-tabelle tr.konj-richtig .konj-feld { --rahmen: var(--richtig); }
-.konj-tabelle tr.konj-falsch .konj-feld { --rahmen: var(--fehler); }
+.konj-tabelle tr.konj-richtig .konj-feld-rahmen { --rahmen: var(--richtig); }
+.konj-tabelle tr.konj-falsch .konj-feld-rahmen { --rahmen: var(--fehler); }
 .konj-tabelle tr.konj-richtig .konj-platz { --rahmen: var(--richtig); }
 .konj-tabelle tr.konj-falsch .konj-platz { --rahmen: var(--fehler); }
 .konj-vorrat { margin-bottom: 14px; }

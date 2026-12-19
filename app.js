@@ -2898,7 +2898,10 @@ function konjZeigen() {
       td.appendChild(b);
     } else {
       const f = document.createElement('input');
-      f.className = 'eingabe-feld konj-feld' + (z.kern ? '' : ' ganz');
+      // Rahmen wie die Kacheln: ein <input> kann kein ::after zeichnen, daher eine Hülle
+      const huelle = document.createElement('span');
+      huelle.className = 'konj-feld-rahmen' + (z.kern ? '' : ' ganz');
+      f.className = 'eingabe-feld konj-feld';
       f.lang = 'it';
       f.dataset.nr = i;
       Object.assign(f, { autocomplete: 'off', autocapitalize: 'none', spellcheck: false });
@@ -2911,7 +2914,8 @@ function konjZeigen() {
         const weiter = rumpf.querySelector(`input[data-nr="${i + 1}"]`);
         if (weiter) weiter.focus(); else { f.blur(); konjPruefen(); }
       });
-      td.appendChild(f);
+      huelle.appendChild(f);
+      td.appendChild(huelle);
     }
     const l = document.createElement('span');
     l.className = 'konj-loesung';
@@ -2971,7 +2975,7 @@ function konjPruefen() {
     const feld = document.querySelector(`#konj-zeilen [data-nr="${i}"]`);
     const getippt = feld.tagName === 'INPUT' ? feld.value : (feld.dataset.wert || '');
     const r = Konjugieren.pruefe(z, getippt, konj.formen);
-    const zelle = feld.parentElement;
+    const zelle = feld.closest('td');
     zelle.parentElement.classList.toggle('konj-richtig', r.stufe !== 'falsch');
     zelle.parentElement.classList.toggle('konj-falsch', r.stufe === 'falsch');
     if (feld.tagName === 'INPUT') feld.readOnly = true;

@@ -15,7 +15,7 @@
 - Farben nur über Variablen in `style.css`; Gelb nie als Schrift auf Creme.
 - `VERSION` in `sw.js` erhöhen; `woerterliste.js` in `DATEIEN` eintragen.
 - Kein neues Speicherformat (`FORMAT` bleibt). Wort-IDs nicht ändern.
-- Kein Commit ohne Nicoles Okay (CLAUDE.md) – Commit-Schritte entfallen.
+- Kein Commit ohne Zitronfalters Okay (CLAUDE.md) – Commit-Schritte entfallen.
 
 ## Review Focus
 - Leiste darf Inhalte unten nicht verdecken (letzter Knopf, Safe-Area am iPhone).

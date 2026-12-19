@@ -361,7 +361,7 @@ const KAPITEL = [
     uebungen: [
       { art: 'luecke', de: 'Ich stehe um sieben auf.', satz: 'Io ___ alzo alle sette.', loesung: 'mi' },
       { art: 'luecke', de: 'Giulia wacht früh auf.', satz: 'Giulia ___ sveglia presto.', loesung: 'si' },
-      { art: 'kacheln', de: 'Ich heiße Nicole.', it: 'Mi chiamo Nicole', extra: ['ti', 'chiama'] },
+      { art: 'kacheln', de: 'Ich heiße Anna.', it: 'Mi chiamo Anna', extra: ['ti', 'chiama'] },
       { art: 'luecke', de: 'Wir heißen Rossi.', satz: 'Noi ___ chiamiamo Rossi.', loesung: 'ci' },
       { art: 'luecke', de: 'Wie heißt du?', satz: 'Come ti ___? (chiamarsi)', loesung: 'chiami' },
       { art: 'kacheln', de: 'Sie wäscht sich.', it: 'Si lava', extra: ['mi', 'lavo'] },

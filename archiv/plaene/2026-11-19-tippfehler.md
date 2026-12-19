@@ -13,7 +13,7 @@
 ## Global Constraints
 - Keine Kosten, keine neuen Bibliotheken; alles offline.
 - Neue Datei in `index.html` (vor `vokabeln.js`), in `DATEIEN` in `sw.js` und in `STANDARD` in `werkzeuge/test/laden.js`; `VERSION` in `sw.js` erhöhen.
-- Commit nur, wenn Nicole es sagt (CLAUDE.md) – die Commit-Schritte unten entfallen bis dahin.
+- Commit nur, wenn Zitronfalter es sagt (CLAUDE.md) – die Commit-Schritte unten entfallen bis dahin.
 - Rückgabe-Stufen der bestehenden Prüfungen bleiben `richtig | fast | falsch` (App-Code muss nicht geändert werden).
 
 ## Review Focus
@@ -62,7 +62,7 @@
   - `pruefeWort` Reihenfolge: gleich → richtig; kein Fehlerchen → falsch; Endvokal (`aeio`) beide Vokale und verschieden → falsch; `anderesWort` wenn das Getippte bekannt ist: `GRUNDWOERTER[x]`, Wortschatz (`it` ohne Artikel, klein), `Woerterbuch.suche(x)` (wenn `bereit()`), auch erratene Formen; erratene Form mit gleicher Grundform wie die Lösung zählt ebenfalls (ohne Bedeutung, dann `bedeutung: 'Form von ' + grundform`). Die Lösung selbst nie. Sonst `tippfehler`.
   - `pruefeSatz`: bereinigen wie `Uebungen.sauber`, in Wörter teilen; ungleiche Wortzahl → falsch mit Stellen wie bisher; pro Wort `pruefeWort`; ein Wort falsch/anderesWort → falsch (Stellen = diese Wörter); mehr als 2 Tippfehler → falsch (Stellen = Tippfehler); sonst `fast` mit `hinweis` `'Achte auf die Akzente.'` (nur Akzente) bzw. `'Kleine Tippfehler – zählt.'`, Stellen = vertippte Wörter.
 - [ ] **Step 4: Tests laufen lassen** – PASS
-- [ ] **Step 5: Commit** (nur nach Nicoles Freigabe)
+- [ ] **Step 5: Commit** (nur nach Zitronfalters Freigabe)
 
 ### Task 2: Anschließen – Vokabeln, Diktat, Grammatik
 
@@ -90,4 +90,4 @@
 - [ ] **Step 4: Alle Tests** – `node --test "werkzeuge/test/*.test.js"` → alle PASS (bestehende Tests mit „Kleiner Tippfehler“, `cogome`, Erzeuger-Lücken bleiben grün)
 - [ ] **Step 5: Im Browser (393 × 852) prüfen:** Vokabel schreiben mit Vertipper, Diktat mit Vertipper, Grammatik-Lücke mit *mangiano* – Anzeige stimmt, keine Konsolenfehler
 - [ ] **Step 6: ROADMAP.md (Zeile „Tippfehler“ aus den Ideen als ✅ in „Dazugekommen“), CLAUDE.md (Abschnitt Dateien: `tippfehler.js`), TODO.md (Ausprobieren auf dem iPhone)**
-- [ ] **Step 7: Commit** (nur nach Nicoles Freigabe)
+- [ ] **Step 7: Commit** (nur nach Zitronfalters Freigabe)

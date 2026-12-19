@@ -20,7 +20,7 @@
 - Standard-Hintergründe: Papier `#fbfaf5` (≈ `hsl(50 43% 97%)`), Pappe `hsl(29 16% 80%)`.
 - Caveat nur für Überschriften, Beschriftungen, Knöpfe, Leiste, Lektionsnamen, mindestens 16 px; nie für Fließtext, italienische Sätze, Notizen, Eingabefelder, Kacheln, Antworten.
 - „Heute“, „Üben“ und Wörterbuch passen ohne Scrollen in 393 × 852 (Papier und Pappe).
-- Commit nur, wenn Nicole es sagt (Autor im Repo nicht ändern).
+- Commit nur, wenn Zitronfalter es sagt (Autor im Repo nicht ändern).
 
 ## Review Focus
 
@@ -100,7 +100,7 @@ test('zuruecksetzen: nur Regler der gezeigten Art, Wahl bleibt', () => {
 
 - [ ] **Step 4: Tests laufen lassen** – `node --test "werkzeuge/test/*.test.js"` → alle PASS (auch die alten).
 
-- [ ] **Step 5: Kein Commit** – Nicole entscheidet am Ende der Etappe.
+- [ ] **Step 5: Kein Commit** – Zitronfalter entscheidet am Ende der Etappe.
 
 ---
 
@@ -152,7 +152,7 @@ test('zuruecksetzen: nur Regler der gezeigten Art, Wahl bleibt', () => {
 ### Task 4: Schrift Caveat
 
 **Files:**
-- Create: `schriften/caveat-500.woff2`, `schriften/caveat-600.woff2` (heruntergeladen am 18.11. von `@fontsource/caveat@5.3.0`, Teilmenge „latin“; liegen im Scratchpad unter `caveat-download/` – dorthin kopieren; falls nicht mehr da: Nicole fragen, bevor neu heruntergeladen wird)
+- Create: `schriften/caveat-500.woff2`, `schriften/caveat-600.woff2` (heruntergeladen am 18.11. von `@fontsource/caveat@5.3.0`, Teilmenge „latin“; liegen im Scratchpad unter `caveat-download/` – dorthin kopieren; falls nicht mehr da: Zitronfalter fragen, bevor neu heruntergeladen wird)
 - Modify: `style.css` (`@font-face` für Gewicht 500 und 600, `font-display: swap`, relative URL `schriften/…`; Variable `--hand: 'Caveat', var(--serif)`)
 - Modify: `LIZENZEN.md` (Abschnitt „Schrift Caveat“: Copyright 2014 The Caveat Project Authors, SIL Open Font License 1.1, Quelle github.com/googlefonts/caveat, Dateien über Fontsource)
 - Modify: `sw.js` (beide Dateien in `DATEIEN`, `VERSION` → `v76`)
@@ -176,4 +176,4 @@ test('zuruecksetzen: nur Regler der gezeigten Art, Wahl bleibt', () => {
 - Memory `look-entwuerfe.md` um die Entscheidungen vom 18.11. ergänzen (Limo A, Pappe statt Dunkel mit Reglern, Liste statt Reiseroute, fertige Rahmen)
 
 - [ ] **Step 1: Texte anpassen.**
-- [ ] **Step 2: Nicole Bescheid geben und fragen, ob committet werden soll.**
+- [ ] **Step 2: Zitronfalter Bescheid geben und fragen, ob committet werden soll.**

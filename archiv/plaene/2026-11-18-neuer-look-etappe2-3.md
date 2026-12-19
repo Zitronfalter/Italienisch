@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Wie Etappe 1 (keine Kosten, nichts aus dem Internet, relative Pfade, `VERSION` in `sw.js` erhöhen, neue Dateien in `DATEIEN`, Lernstand unverändert, Commit nur auf Nicoles Wort).
+- Wie Etappe 1 (keine Kosten, nichts aus dem Internet, relative Pfade, `VERSION` in `sw.js` erhöhen, neue Dateien in `DATEIEN`, Lernstand unverändert, Commit nur auf Zitronfalters Wort).
 - Rahmen: Tuschelinie mit Architekten-Zitterstrich (±0,5 px, Punkte alle 3,5 px), Enden stehen an den Ecken über, nicht schräg. Ecken nur leicht gerundet (3 px).
 - Hauptknopf: Ocker-Fläche mit Tuscherahmen; Nebenknopf: Rahmen und Schrift in `--akzent-linie`.
 - Kacheln wie Papierschnipsel; Ziehen und `kachel-luecke` unverändert.

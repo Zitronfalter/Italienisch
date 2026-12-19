@@ -1,15 +1,15 @@
 # Lektion als Weg aus kleinen Schritten – Entwurf (15.11.2026)
 
 ## Warum
-Nicole möchte vorankommen, wenn sie Zeit und Lust hat. Bisher bremst das Tageslimit für neue Wörter (Standard 3/Tag); eine Lektion dauert dadurch Tage, und wer an einem Tag viel übt, bekommt immer dasselbe. Vorbild (von Nicole): man geht Schritt für Schritt durch kurze Übungen; nach einigen Übungen kommen neue Wörter, dazwischen ist Zeit, sie zu festigen.
+Zitronfalter möchte vorankommen, wenn sie Zeit und Lust hat. Bisher bremst das Tageslimit für neue Wörter (Standard 3/Tag); eine Lektion dauert dadurch Tage, und wer an einem Tag viel übt, bekommt immer dasselbe. Vorbild (von Zitronfalter): man geht Schritt für Schritt durch kurze Übungen; nach einigen Übungen kommen neue Wörter, dazwischen ist Zeit, sie zu festigen.
 
 ## Ziele
 - Jede Lektion ist ein **Weg aus kurzen Schritten** (je ca. 3–5 Min).
 - **Jeder dritte Schritt** bringt neue Wörter (Päckchen mit 4–5 Wörtern); die zwei Schritte dazwischen festigen (Üben, Grammatik, Text, Hören).
 - **„Los“**: erst fällige Wörter (Karteikasten), dann fällige Grammatik, dann der **nächste Schritt** der Lektion.
-- Nach einem Schritt: gleich weiter oder aufhören. **Kein Tageslimit** für neue Wörter mehr – das Tempo bestimmt Nicole über die Schritte.
+- Nach einem Schritt: gleich weiter oder aufhören. **Kein Tageslimit** für neue Wörter mehr – das Tempo bestimmt Zitronfalter über die Schritte.
 - Am Ende der Lektion ein kurzer **Abschluss**, danach beginnt die nächste Lektion.
-- **Karteikasten bleibt** im Hintergrund: Gelernte Wörter kommen an den Folgetagen zum Wiederholen. Nicole: „den Karteikasten zu pflegen wird wichtig sein.“
+- **Karteikasten bleibt** im Hintergrund: Gelernte Wörter kommen an den Folgetagen zum Wiederholen. Zitronfalter: „den Karteikasten zu pflegen wird wichtig sein.“
 
 ## Nicht-Ziele / Anti-Ziele
 - Keine Punkte, XP, Serien, Belohnungs-Animationen, kein Druck. Nach ein paar Schritten schlägt Limo freundlich eine Pause vor, blockiert aber nicht.
@@ -70,8 +70,8 @@ Wiederholungs-Lektion (`ripasso`, keine Wörter): Übungen (wie bisher 10 gemisc
 Karteikasten (5 Fächer), Grammatik-Karteikasten, Fehlerliste, „nichts doppelt an einem Tag“, „Kann ich schon“, Frei üben, Meine Wörter, Limo in Übungen.
 
 ## Etappen
-1. Weg erzeugen, Schritte, Ablauf von „Los“, Speichern + Übergang, Oberfläche (Heute, Lektion, Ende). Nicole testet mit Lektion 1–2 auf dem iPhone.
-2. Nach Nicoles Rückmeldung: Tageslimit und „Neue Wörter pro Tag“ endgültig entfernen, Feinschliff, Ausnahmen (C) bei Bedarf.
+1. Weg erzeugen, Schritte, Ablauf von „Los“, Speichern + Übergang, Oberfläche (Heute, Lektion, Ende). Zitronfalter testet mit Lektion 1–2 auf dem iPhone.
+2. Nach Zitronfalters Rückmeldung: Tageslimit und „Neue Wörter pro Tag“ endgültig entfernen, Feinschliff, Ausnahmen (C) bei Bedarf.
 
 ## Sonderfälle (Claudes Entscheidungen)
 - Spätere Lektion von Hand geöffnet (Reiter Lektionen): sie wird begonnen, ist damit die aktuelle, ihr Weg startet bei Schritt 1. Die vorige bleibt offen und kann weitergemacht werden.

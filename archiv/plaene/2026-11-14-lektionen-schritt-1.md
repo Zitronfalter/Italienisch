@@ -14,7 +14,7 @@
 
 - Alles auf Deutsch (Oberfläche, Kommentare, Namen wie im bisherigen Code).
 - Keine Kosten, keine fremden Bibliotheken, keine Fremd-Schriften.
-- **Kein Commit ohne Nicoles Okay.** Statt „Commit“ steht unten „Stand zeigen“. Autor im Repo nicht ändern.
+- **Kein Commit ohne Zitronfalters Okay.** Statt „Commit“ steht unten „Stand zeigen“. Autor im Repo nicht ändern.
 - Wort-IDs (`wortId()`) nie ändern. Bisherige Wörter in `wortschatz.js` nicht umbenennen oder löschen.
 - Bei jeder Änderung an App-Dateien `VERSION` in `sw.js` erhöhen, neue Dateien in `DATEIEN` eintragen.
 - `Speicher.FORMAT` wird 2. Sicherungen mit Format 1 müssen weiter geladen werden.
@@ -229,4 +229,4 @@ Die genaue Wortauswahl trifft der Bauende. Bedingung: Die Prüfregeln aus Aufgab
   - Regel: „Neue Lektionstexte: `node werkzeuge/lektionen-pruefen.js` muss 0 Fehler melden.“
 - [ ] **Schritt 4:** `TODO.md`: unter „Jetzt“ „Lektion 1–4 ausprobieren: Passt die Startseite? Ist der Wortcheck angenehm?“
 - [ ] **Schritt 5:** Gesamtprüfung im Browser, hell und dunkel, iPhone-Größe. Ein Durchlauf „Los“ von leerem Stand bis Kapitel. Testdaten löschen.
-- [ ] **Schritt 6:** Nicole Stand zeigen und fragen, ob committet werden soll.
+- [ ] **Schritt 6:** Zitronfalter Stand zeigen und fragen, ob committet werden soll.

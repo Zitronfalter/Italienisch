@@ -1,10 +1,10 @@
 # Wörter für Urlaub und Rezepte (Entwurf, kurz)
 
-Stand 17.11.2026, mit Nicole abgestimmt (Weg B).
+Stand 17.11.2026, mit Zitronfalter abgestimmt (Weg B).
 
 ## Warum
 
-Nicole merkt im Urlaub und beim Lesen echter Rezepte, dass ihr Wörter fehlen. Grundwörter zu Kochen und Reisen sind im Lernweg (ab Lektion 17), aber typischer Rezept-Wortschatz (*soffriggere*, *q.b.* …) und einige Urlaubswörter fehlen.
+Zitronfalter merkt im Urlaub und beim Lesen echter Rezepte, dass ihr Wörter fehlen. Grundwörter zu Kochen und Reisen sind im Lernweg (ab Lektion 17), aber typischer Rezept-Wortschatz (*soffriggere*, *q.b.* …) und einige Urlaubswörter fehlen.
 
 ## Ziele
 
@@ -20,7 +20,7 @@ Fünf neue kurze Wort-Lektionen (je 15 Wörter, A2/B1), je mit einem kurzen Text
 
 ## Nicht-Ziele
 
-- Keine Duolingo-Wörter (Nicole kennt sie schon), keine Satz-Treppe für diese Wörter (Sätze gibt es bisher nur für Lektion 4–9).
+- Keine Duolingo-Wörter (Zitronfalter kennt sie schon), keine Satz-Treppe für diese Wörter (Sätze gibt es bisher nur für Lektion 4–9).
 - Kein Umbau: bestehende Lektionen, Nummern und Lernstand bleiben.
 
 ## Ansätze

@@ -179,7 +179,7 @@ const Lesen = (() => {
   // ---------- Vorlesen (Stimme des iPhones) ----------
 
   // geraetKann: das Gerät hat eine Sprachausgabe.
-  // „Leise“ (Einstellung): Nicole will gerade niemanden stören – dann wird nichts vorgelesen,
+  // „Leise“ (Einstellung): Zitronfalter will gerade niemanden stören – dann wird nichts vorgelesen,
   // und Lesen.kannSprechen ist false. Alle Hörübungen kommen dann als Text.
   let geraetKann = 'speechSynthesis' in window;
   const kannSprechen = geraetKann;      // nur für die Stimmen-Suche beim Start

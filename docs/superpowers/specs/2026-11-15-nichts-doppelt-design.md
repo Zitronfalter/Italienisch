@@ -1,11 +1,11 @@
 # Nichts doppelt an einem Tag – Entwurf (15.11.2026)
 
 ## Warum
-Nicole hat an einem Tag viele Runden gemacht. Es kamen immer wieder dieselben Aufgaben, Sätze und Wörter – frustrierend. Ursache: Die App nimmt nur Bekanntes; am Anfang (Lektion 1: 22 Wörter, 1 Kapitel, 1 Text) ist der Vorrat klein, und neue Wörter sind pro Tag begrenzt.
+Zitronfalter hat an einem Tag viele Runden gemacht. Es kamen immer wieder dieselben Aufgaben, Sätze und Wörter – frustrierend. Ursache: Die App nimmt nur Bekanntes; am Anfang (Lektion 1: 22 Wörter, 1 Kapitel, 1 Text) ist der Vorrat klein, und neue Wörter sind pro Tag begrenzt.
 
 ## Ziele
 - Eine **richtig gelöste** Aufgabe (Satz, Grammatik-Übung, Hör-Aufgabe) kommt am selben Tag nicht noch einmal.
-- **Falsch gelöste** Aufgaben dürfen am selben Tag wiederkommen (Nicoles Wunsch: nochmal richtig machen).
+- **Falsch gelöste** Aufgaben dürfen am selben Tag wiederkommen (Zitronfalters Wunsch: nochmal richtig machen).
 - Ist alles geübt, sagt Limo das ehrlich – statt Wiederholungen anzubieten – und bietet an: „Mehr neue Wörter holen“ (+3) oder „Für heute genug“.
 
 ## Nicht-Ziele / Anti-Ziele
@@ -16,7 +16,7 @@ Nicole hat an einem Tag viele Runden gemacht. Es kamen immer wieder dieselben Au
 ## Ansätze
 - **A – Tagesgedächtnis + ehrliches Ende + „Mehr neue Wörter“ – gewählt.**
 - B – Mehr Übungsarten – später.
-- C – Beides, A zuerst – Nicoles Wahl.
+- C – Beides, A zuerst – Zitronfalters Wahl.
 
 ## Entschieden (Bauweise, Claudes Vorschläge)
 - `fortschritt.heute = { datum, gesehen: [schlüssel] }`, beim Datumswechsel leer. Schlüssel: Hörsatz `h:<satz>`, Grammatik-Übung `g:<kapitel>:<nr>`, erzeugte Aufgabe `e:<satz>`, Wort Italienisch → Deutsch `d:<wortId>`. Nur bei **richtig** eintragen. Kein neues `FORMAT` nötig (Feld kommt dazu, alte Stände lesen es als leer).

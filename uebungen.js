@@ -136,7 +136,7 @@ const Uebungen = (() => {
   }
 
   // Passt der Satz zum Stand bis Lektion nr? (kein Wort aus einer späteren Lektion –
-  // außer Nicole kennt es schon aus Duolingo, siehe schon-bekannt.js)
+  // außer Zitronfalter kennt es schon aus Duolingo, siehe schon-bekannt.js)
   function bekanntBis(satz, nr) {
     const von = lektionVonWort();
     return satz.it.toLowerCase().replace(/[.,!?;:«»"–]/g, ' ').split(/\s+/).filter(Boolean)

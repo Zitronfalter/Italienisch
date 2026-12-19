@@ -1,10 +1,10 @@
 # Neue Wörter in Sätzen – Entwurf
 
-Stand: 16.11.2026, mit Nicole abgestimmt (Gespräch „Übungen planen“).
+Stand: 16.11.2026, mit Zitronfalter abgestimmt (Gespräch „Übungen planen“).
 
 ## Warum
 
-Nicole findet die Übungsarten gut und mag, dass sie abwechseln. Was fehlt: **Sätze**. Neue Wörter werden heute fast nur einzeln geübt (zeigen, Wortpaare, wählen, Italienisch → Deutsch mit Kacheln, schreiben). Vorbild ist, wie Duolingo neue Wörter einführt: Das Wort taucht zuerst **in einem Satz** auf, man erschließt es aus dem Zusammenhang, und danach kommt es in immer neuen Sätzen wieder – jedes Mal etwas schwerer. Belohnungen, Punkte und Werbung wie dort will sie ausdrücklich nicht.
+Zitronfalter findet die Übungsarten gut und mag, dass sie abwechseln. Was fehlt: **Sätze**. Neue Wörter werden heute fast nur einzeln geübt (zeigen, Wortpaare, wählen, Italienisch → Deutsch mit Kacheln, schreiben). Vorbild ist, wie Duolingo neue Wörter einführt: Das Wort taucht zuerst **in einem Satz** auf, man erschließt es aus dem Zusammenhang, und danach kommt es in immer neuen Sätzen wieder – jedes Mal etwas schwerer. Belohnungen, Punkte und Werbung wie dort will sie ausdrücklich nicht.
 
 Außerdem sollen neue Wörter nicht als **Themenliste** kommen (cinquanta, sessanta, settanta auf einmal), sondern so, wie sie für die nächsten Sätze und den Text gebraucht werden – Nomen, Verben, Adjektive gemischt.
 
@@ -13,20 +13,20 @@ Außerdem sollen neue Wörter nicht als **Themenliste** kommen (cinquanta, sessa
 - Neue Wörter steigen eine **Treppe** in Sätzen hoch (siehe unten), innerhalb der Lektion wird es spürbar schwerer.
 - Viele verschiedene Sätze: pro neues Wort 3–4 eigene Sätze, von Hand geschrieben, natürlich klingend.
 - Päckchen neuer Wörter nach Gebrauch statt nach Thema (Reihenfolge der Sätze bestimmt die Päckchen).
-- Erst ein **Test mit 3 Lektionen**; danach entscheidet Nicole, ob es für weitere Lektionen kommt.
+- Erst ein **Test mit 3 Lektionen**; danach entscheidet Zitronfalter, ob es für weitere Lektionen kommt.
 
 ## Nicht-Ziele (diesmal)
 
 - Neue Übungsarten oder Bilder.
-- Abstand der neuen Wörter ändern: bleibt wie jetzt, alle 3 Schritte 4–5 Wörter (Nicole: „erstmal A, später evtl. ändern“).
+- Abstand der neuen Wörter ändern: bleibt wie jetzt, alle 3 Schritte 4–5 Wörter (Zitronfalter: „erstmal A, später evtl. ändern“).
 - Wörter zwischen Lektionen umverteilen – die Wörter einer Lektion bleiben dieselben, nur Reihenfolge und Päckchen ändern sich.
 - Kacheln im Satz verschieben (eigener Punkt in der Roadmap).
 - Sätze für alle 2.285 Wörter.
-- Lektion 3 „Di dove sei?“ (`l01b`) – Nicole steckt mittendrin (Schritt 6/10), daran ändert sich nichts.
+- Lektion 3 „Di dove sei?“ (`l01b`) – Zitronfalter steckt mittendrin (Schritt 6/10), daran ändert sich nichts.
 
 ## Anti-Ziele (wäre ein Fehlschlag, auch wenn es technisch läuft)
 
-- Sätze mit Wörtern, die Nicole noch nicht kennen kann.
+- Sätze mit Wörtern, die Zitronfalter noch nicht kennen kann.
 - Eintönige Schablonen-Sätze („Io bevo il succo. Tu bevi il succo.“).
 - Punkte, Serien, Belohnungs-Animationen.
 - Der Lernstand geht kaputt oder gelernte Wörter gelten plötzlich als neu.
@@ -35,14 +35,14 @@ Außerdem sollen neue Wörter nicht als **Themenliste** kommen (cinquanta, sessa
 
 - Kostenlos, ohne Build-Werkzeug, Safari/iPhone, offline (neue Datei in `DATEIEN` in `sw.js`, `VERSION` erhöhen).
 - Wort-IDs (`wortId()`) bleiben unverändert. `FORMAT` nur erhöhen, wenn sich der gespeicherte Aufbau ändert (geplant: nicht nötig, siehe Treppe).
-- Lückensätze behalten den Hinweis in Klammern (Grundform oder Deutsch) – gefällt Nicole besser als bei Duolingo.
+- Lückensätze behalten den Hinweis in Klammern (Grundform oder Deutsch) – gefällt Zitronfalter besser als bei Duolingo.
 
 ## Wege, die wir betrachtet haben
 
 | Weg | Vorteil | Nachteil | |
 |---|---|---|---|
 | **Sätze von Hand schreiben** (Claude), pro Lektion als Daten | natürliche, abwechslungsreiche Sätze; passen genau zum Lernstand | Schreibarbeit; nur für Lektionen, die Sätze bekommen | **gewählt** |
-| App baut Sätze selbst aus Schablonen (wie `erzeuger.js`) | für alle Wörter sofort | klingt eintönig – genau das Gegenteil von Nicoles Wunsch | verworfen |
+| App baut Sätze selbst aus Schablonen (wie `erzeuger.js`) | für alle Wörter sofort | klingt eintönig – genau das Gegenteil von Zitronfalters Wunsch | verworfen |
 | Sätze aus vorhandenen Texten/Übungen nehmen | keine Schreibarbeit | zu wenige, passen selten zu den neuen Wörtern | verworfen |
 
 ## Test-Lektionen
@@ -79,7 +79,7 @@ SAETZE.l02 = [
 - `wort`: wie in `woerter` der Lektion (italienisch, wie in `wortschatz.js`); jedes Wort der Lektion kommt genau einmal vor.
 - `form`: so steht das Wort im Satz, falls nicht wörtlich gleich (für Hervorheben und Lücke).
 - Der erste Satz eines Worts ist der Kennenlern-Satz und soll das Wort aus dem Zusammenhang erraten lassen.
-- Ein Satz enthält nur: Wörter früherer Lektionen, Wörter **dieser** Lektion, die in der Liste davor stehen, das Wort selbst, `GRUNDWOERTER`. Anders als bei Texten gibt es keine Ausnahme für erklärte Wörter. **Formen zählen mit** (Claudes Entscheidung): `bevo` gilt als bekannt, wenn `bere` bekannt ist – dieselbe Formen-Erkennung wie `lektionen-pruefen.js` / `kandidaten()`, sonst lassen sich kaum Sätze schreiben. „Bekannt“ heißt nur: steht in einer Lektionsliste (nicht Nicoles persönliche „kenne ich“-Markierungen).
+- Ein Satz enthält nur: Wörter früherer Lektionen, Wörter **dieser** Lektion, die in der Liste davor stehen, das Wort selbst, `GRUNDWOERTER`. Anders als bei Texten gibt es keine Ausnahme für erklärte Wörter. **Formen zählen mit** (Claudes Entscheidung): `bevo` gilt als bekannt, wenn `bere` bekannt ist – dieselbe Formen-Erkennung wie `lektionen-pruefen.js` / `kandidaten()`, sonst lassen sich kaum Sätze schreiben. „Bekannt“ heißt nur: steht in einer Lektionsliste (nicht Zitronfalters persönliche „kenne ich“-Markierungen).
 - Die **Reihenfolge der Liste** bestimmt `l.wortIds` dieser Lektion und damit die Päckchen (`paeckchen()`); Wörter einer Reihe (Zahlen u. Ä.) auf mehrere Päckchen verteilen.
 
 Prüfprogramm `werkzeuge/saetze-pruefen.js` (wie `lektionen-pruefen.js`): jedes Lektionswort hat einen Eintrag, je ≥ 3 Sätze, `form` steht im Satz, jedes Wort im Satz ist bekannt (Regel oben), keine doppelten Sätze. Muss 0 Fehler melden. Dazu ein Test in `werkzeuge/test/`.
@@ -106,4 +106,4 @@ Prüfprogramm `werkzeuge/saetze-pruefen.js` (wie `lektionen-pruefen.js`): jedes 
 
 ## Danach
 
-Nicole testet Lektion 4–6 auf dem iPhone. Fragen dann: Reichen die Sätze, ist die Treppe zu schnell/langsam, passt der Abstand der neuen Wörter? Erst dann weitere Lektionen.
+Zitronfalter testet Lektion 4–6 auf dem iPhone. Fragen dann: Reichen die Sätze, ist die Treppe zu schnell/langsam, passt der Abstand der neuen Wörter? Erst dann weitere Lektionen.

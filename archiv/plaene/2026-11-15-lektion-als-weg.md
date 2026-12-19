@@ -13,7 +13,7 @@
 ## Global Constraints
 - Kein Lernstand darf verloren gehen; `FORMAT` 3 mit Übergang aus 2; Wort-IDs unverändert.
 - Keine Punkte/XP/Serien; Farben nur über Variablen; `VERSION` in `sw.js` erhöhen.
-- Kein Commit ohne Nicoles Okay.
+- Kein Commit ohne Zitronfalters Okay.
 - Bestehende Tests bleiben grün (alte `teile`/`naechsterTeil` bleiben erhalten).
 
 ## Review Focus
@@ -67,5 +67,5 @@
 - [ ] iPhone 393 × 852 hell/dunkel, Heute weiter ohne Scrollen.
 
 ### Task 4: Abschluss
-- [ ] `VERSION` erhöhen; ROADMAP (neue Zeile, Etappe 1 ✅ wartet auf Nicole), TODO (Lektion 1–2 testen), CLAUDE.md (Weg, Schritt-Stand, FORMAT 3, `wegSchrittFertig`-Haken für neue Aktivitäten).
+- [ ] `VERSION` erhöhen; ROADMAP (neue Zeile, Etappe 1 ✅ wartet auf Zitronfalter), TODO (Lektion 1–2 testen), CLAUDE.md (Weg, Schritt-Stand, FORMAT 3, `wegSchrittFertig`-Haken für neue Aktivitäten).
 - [ ] Alle Tests grün, Testdaten im Browser gelöscht.

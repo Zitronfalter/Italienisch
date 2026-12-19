@@ -10,7 +10,7 @@ function mischen(liste) {
   return a;
 }
 
-// Deutsche Bedeutung eines italienischen Wortes (seit 12.12.2026, Nicoles Wunsch): aus dem
+// Deutsche Bedeutung eines italienischen Wortes (seit 12.12.2026, Zitronfalters Wunsch): aus dem
 // Wortschatz, nur der erste Teil ohne Klammern („können (möglich sein); dürfen“ → „können“).
 // Wörter, die im Wortschatz fehlen, in DE_EXTRA eintragen. Leer = unbekannt.
 const DE_EXTRA = { lavarsi: 'sich waschen', chiamarsi: 'heißen', fermarsi: 'anhalten', allenarsi: 'trainieren', 'le fragole': 'die Erdbeeren' };

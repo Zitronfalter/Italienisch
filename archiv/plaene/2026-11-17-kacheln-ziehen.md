@@ -17,7 +17,7 @@
 - Ruhig: keine Hüpf-Animation; beim Ziehen nur leicht angehoben (Schatten, Farben über Variablen).
 - Gesperrt (nach dem Prüfen, `.fertig`): weder Tippen noch Ziehen.
 - Neue Datei in `index.html`, `DATEIEN` (`sw.js`), `werkzeuge/test/laden.js`; `VERSION` `v68` → `v69`.
-- Commit nur auf Nicoles Wort.
+- Commit nur auf Zitronfalters Wort.
 
 ## Review Focus
 
@@ -54,4 +54,4 @@
 
 ### Task 3: Doku
 
-- [ ] `CLAUDE.md` (Abschnitt Dateien: `kacheln.js`), `ROADMAP.md` (Zeile „Kacheln im Satz verschieben“ → ✅ – wartet auf Nicoles Blick), `TODO.md` („Noch planen: Kacheln“ abhaken; neu „Kacheln ziehen auf dem iPhone ausprobieren“).
+- [ ] `CLAUDE.md` (Abschnitt Dateien: `kacheln.js`), `ROADMAP.md` (Zeile „Kacheln im Satz verschieben“ → ✅ – wartet auf Zitronfalters Blick), `TODO.md` („Noch planen: Kacheln“ abhaken; neu „Kacheln ziehen auf dem iPhone ausprobieren“).

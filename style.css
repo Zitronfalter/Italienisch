@@ -85,7 +85,7 @@ html, body {
 .kopf h1 {
   margin: 0;
 }
-/* Kein Strich unter den Überschriften (Nicoles Wunsch, 17.12.2026) */
+/* Kein Strich unter den Überschriften (Zitronfalters Wunsch, 17.12.2026) */
 /* Einstellungen: Farbfelder für die Knopf-Farbe (7 pro Zeile) */
 .farb-felder { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-top: 4px; }
 .farb-feld { aspect-ratio: 1; min-height: 36px; padding: 0; border: 1.5px solid; color: var(--text); font-size: 20px; line-height: 1; }

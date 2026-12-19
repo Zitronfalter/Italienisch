@@ -137,7 +137,7 @@ function pruefeErzeugt(k, { kapitel = null, bekannt = new Set(), runden = 150 } 
       if (l.nr > wissen.bis) continue;
       for (const id of l.wortIds) d.karten[id] = { fach: 2, kennen: k.Vokabeln.KENNEN_FERTIG };
     }
-    // Nicoles Duolingo-Wörter haben in der App Karten (Vokabeln.duolingoUebernehmen)
+    // Zitronfalters Duolingo-Wörter haben in der App Karten (Vokabeln.duolingoUebernehmen)
     for (const w of k.WORTSCHATZ) if (k.SchonBekannt.enthaelt(w.it) && !d.karten[w.id]) d.karten[w.id] = { fach: 3 };
     d.fortschritt = { ...(d.fortschritt || {}), aktuelleLektion: wissen.lektion.id };
     Object.assign(k.Speicher.daten, d);

@@ -693,7 +693,7 @@ function starteWegSchritt(l, nr) {
   Lektionen.beginnen(l.id);
   const leer = () => { wegSchrittFertig(); zeigeWegEnde(); };
   if (s.art === 'woerter') {
-    // Neue Wörter gelten immer als neu (kein „Kennst du die schon?“ mehr, Nicoles Wunsch 18.12.2026)
+    // Neue Wörter gelten immer als neu (kein „Kennst du die schon?“ mehr, Zitronfalters Wunsch 18.12.2026)
     starteRunde({ weg: s });
   } else if (s.art === 'ueben') {
     starteRunde({ weg: s });

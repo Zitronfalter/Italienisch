@@ -2,13 +2,13 @@
 
 ## Warum
 
-Nicole möchte nach einem durchdachten Plan lernen, so wie in einem Lehrbuch: Wörter, Grammatik und Lesetexte
+Zitronfalter möchte nach einem durchdachten Plan lernen, so wie in einem Lehrbuch: Wörter, Grammatik und Lesetexte
 einer Lektion passen zusammen. Das Niveau steigt von Lektion zu Lektion, und Gelerntes kommt in späteren
 Lektionen wieder vor. Im Moment laufen Wortschatz (nach Themen), Grammatik-Kapitel und Texte nebeneinander her,
 und Übungen wiederholen sich, weil die App sich nicht merkt, was schon gelöst ist.
 
-Nicoles Stand: Duolingo zeigt 987 gelernte Wörter, wobei Formen einzeln zählen (andare, andiamo). Das sind etwa
-500–600 Grundwörter, also spätes A1. Eine Wortliste von Duolingo gibt es nicht, weil das Passwort fehlt.
+Zitronfalters Stand: Duolingo zeigt 987 gelernte Wörter, wobei Formen einzeln zählen (andare, andiamo). Das sind etwa
+500–600 Grundwörter, also spätes A1. Eine Wortliste von Duolingo gibt es noch nicht.
 
 ## Ziele
 
@@ -63,9 +63,9 @@ Nicoles Stand: Duolingo zeigt 987 gelernte Wörter, wobei Formen einzeln zählen
    + Wenig Schreibarbeit.
    − Kein durchdachter Aufbau, Grammatik passt nicht zur Lektion. Das widerspricht dem Wunsch.
 
-Nicole hat sich zum „Wie“ nicht festgelegt, sondern Ziele beschrieben. Weg 1 ist Claudes Entscheidung.
+Zitronfalter hat sich zum „Wie“ nicht festgelegt, sondern Ziele beschrieben. Weg 1 ist Claudes Entscheidung.
 
-## Lektionsplan (von Nicole „erstmal so“ freigegeben)
+## Lektionsplan (von Zitronfalter „erstmal so“ freigegeben)
 
 Grundlage: Aufbau von Nuovo Espresso 1–3 (je 10 Lektionen, Ripasso nach 4) und die CILS-Inhalte A2/B1.
 ✓ = Text oder Kapitel gibt es schon.
@@ -121,11 +121,11 @@ Frei üben
   Lesen (auch eigene Texte) · Grammatik (alle Kapitel) · Hören · Wörterbuch
 ```
 
-**Nicoles Entscheidung:** Die bisherigen Bereiche Lesen, Grammatik und Hören bleiben unter „Frei üben“ unter der
+**Zitronfalters Entscheidung:** Die bisherigen Bereiche Lesen, Grammatik und Hören bleiben unter „Frei üben“ unter der
 Lektionsliste. Dort ist alles frei zugänglich, ohne Lektions-Reihenfolge. Was man dort schafft, zählt auch für die
 Lektionen (z. B. ein dort geübtes Kapitel).
 
-Lektionen nach der aktuellen sind sichtbar, aber zu, damit Nicole weiß, was kommt. Wer will, darf trotzdem
+Lektionen nach der aktuellen sind sichtbar, aber zu, damit Zitronfalter weiß, was kommt. Wer will, darf trotzdem
 vorspringen: Ein Antippen fragt „Schon diese Lektion anfangen?“. **Claudes Entscheidung, weil:** kein Druck,
 aber die Reihenfolge bleibt klar.
 
@@ -158,7 +158,7 @@ Alle vier Teile sind fertig:
 - Text: verstanden (wie bisher).
 - Hören: eine Hör-Runde der Lektion mit mindestens 80 % richtig.
 
-Was Nicole schon vorher geschafft hat (geübte Kapitel, verstandene Texte, gelernte Wörter), zählt sofort mit.
+Was Zitronfalter schon vorher geschafft hat (geübte Kapitel, verstandene Texte, gelernte Wörter), zählt sofort mit.
 Eine Lektion, die dadurch schon fertig ist, steht direkt unter „Erledigt“.
 
 ### „Kann ich schon“ (überspringen)
@@ -171,7 +171,7 @@ Ein kurzer Test mit 8 Aufgaben:
 Ab 7 von 8 richtig ist die Lektion erledigt (gemerkt als „übersprungen“). Alle Lektionswörter ohne Karte bekommen
 eine Karte als „bekannt“ (wie „kenne ich“). Bei weniger als 7 gibt es einen freundlichen Satz („Ein paar Sachen
 sind neu, lass uns die Lektion zusammen anschauen“) und die Lektion öffnet sich ganz normal. Ein Test zählt nicht
-gegen Nicole: Er verändert keine Fächer im Karteikasten. **Claudes Entscheidung, weil:** Nicole will zu Leichtes
+gegen Zitronfalter: Er verändert keine Fächer im Karteikasten. **Claudes Entscheidung, weil:** Zitronfalter will zu Leichtes
 schnell loswerden, aber nichts Neues übersehen.
 
 ### Erledigte Lektionen wiederholen
@@ -246,7 +246,7 @@ Sicherungen mit Format 1 werden gelesen. Fehlende Felder gelten als leer.
 5. Inhalt A2 (9–18, R3, R4).
 6. Inhalt B1 (19–28) nach eigener Planung.
 
-Nach jedem Schritt: im Browser in iPhone-Größe prüfen, ROADMAP anpassen, Nicole fragen.
+Nach jedem Schritt: im Browser in iPhone-Größe prüfen, ROADMAP anpassen, Zitronfalter fragen.
 
 ## Entscheidungen nach der Prüfung (Claudes Entscheidungen)
 
@@ -277,7 +277,7 @@ Nach jedem Schritt: im Browser in iPhone-Größe prüfen, ROADMAP anpassen, Nico
 
 ## Nachtrag 15.11.2026: B1, B2 und Zusatzübungen (Claudes Entscheidungen)
 
-Nicole hat gebeten, B1 und B2 selbständig zu bauen und Zusatzübungen für zu viele Fehler einzubauen.
+Zitronfalter hat gebeten, B1 und B2 selbständig zu bauen und Zusatzübungen für zu viele Fehler einzubauen.
 
 - **Lektionsplan B1** (Lektion 19–28, Wiederholung nach je 4): 19 Pläne (futuro), 20 Wünsche (condizionale),
   R5 (17–20), 21 Telefon (stare + gerundio), 22 Mail (glielo), 23 Ragù der Nonna (ci/ne), 24 Vorstellungsgespräch

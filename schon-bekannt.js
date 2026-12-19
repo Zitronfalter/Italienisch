@@ -1,4 +1,4 @@
-// Wörter, die Nicole schon kennt (aus ihrer Duolingo-Wortliste, Stand 16.11.2026).
+// Wörter, die Zitronfalter schon kennt (aus ihrer Duolingo-Wortliste, Stand 16.11.2026).
 // - In der App: Sie kommen einmalig in Fach 3 des Vokabelkastens (Vokabeln.duolingoUebernehmen).
 //   Den Wort-Check „Kennst du die schon?“ gibt es seit 18.12.2026 nicht mehr.
 // - Im Prüfprogramm werkzeuge/saetze-pruefen.js: Diese Wörter dürfen in Sätzen vorkommen,
@@ -144,7 +144,7 @@ const SchonBekannt = (() => {
     return klein(it).replace(/^(il|lo|la|i|gli|le) /, '').replace(/^l'/, '');
   }
 
-  // Kennt Nicole dieses App-Wort schon (aus ihrer Duolingo-Liste)?
+  // Kennt Zitronfalter dieses App-Wort schon (aus ihrer Duolingo-Liste)?
   function enthaelt(it) {
     const g = grundform(it);
     return !NICHT_VORMERKEN.has(g) && (menge.has(g) || menge.has(klein(it)));
@@ -160,7 +160,7 @@ const SchonBekannt = (() => {
     }
   }
 
-  // Kennt Nicole dieses einzelne Wort (so wie es im Satz steht)?
+  // Kennt Zitronfalter dieses einzelne Wort (so wie es im Satz steht)?
   function wortBekannt(form) {
     return einzeln.has(klein(form));
   }

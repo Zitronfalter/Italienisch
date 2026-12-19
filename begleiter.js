@@ -67,7 +67,7 @@ const BEGLEITER_TIPPS = [
   '„Vorrei …“ heißt „Ich hätte gern …“ – höflich beim Bestellen.',
   'Am 15. August ist Ferragosto – dann ist halb Italien am Meer.',
   'Die „passeggiata“ ist der Abendspaziergang durch den Ort – sehen und gesehen werden.',
-  '„Io“, „tu“ & Co. lässt man meist weg: „Sono Nicole“ statt „Io sono Nicole“.',
+  '„Io“, „tu“ & Co. lässt man meist weg: „Sono Anna“ statt „Io sono Anna“.',
   '„Anche“ heißt „auch“ – „anch’io“ heißt „ich auch“.',
   '„Di niente“ oder „prego“ – so antwortet man auf „grazie“.',
   '„Prendo …“ heißt „Ich nehme …“ – praktisch beim Bestellen.',

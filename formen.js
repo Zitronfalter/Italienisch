@@ -27,7 +27,7 @@ const Formen = (() => {
     return Erzeuger.VERBEN.filter((v) => !UNREGELMAESSIG.includes(v) && filter(v));
   }
 
-  // Deutsche Hilfe unter dem linken Kärtchen (seit 12.12.2026, Nicoles Wunsch): deutschWort() aus helfer.js
+  // Deutsche Hilfe unter dem linken Kärtchen (seit 12.12.2026, Zitronfalters Wunsch): deutschWort() aus helfer.js
   const deutsch = deutschWort;
 
   // Paare „Person + Verb“ → Form, z. B. „noi + dormire“ → „dormiamo“

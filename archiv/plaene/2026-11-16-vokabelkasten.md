@@ -98,5 +98,5 @@
 
 **Files:** `sw.js`, `ROADMAP.md`, `TODO.md`, `CLAUDE.md`
 
-- [ ] **Step 1:** `VERSION` erhöhen. ROADMAP-Zeile „Vokabelkasten wie Phase 6“ (✅ – wartet auf Nicoles Blick); TODO: „Vokabelkasten ausprobieren“ (passen 20 am Tag? Fach vorziehen verständlich?); CLAUDE.md: Abschnitt zu `screen-kasten`, `duolingoUebernehmen`, `langeNichtGesehen`, `gesehen`.
-- [ ] **Step 2:** Alle Tests, Browser-Check, Commit nur nach Nicoles OK.
+- [ ] **Step 1:** `VERSION` erhöhen. ROADMAP-Zeile „Vokabelkasten wie Phase 6“ (✅ – wartet auf Zitronfalters Blick); TODO: „Vokabelkasten ausprobieren“ (passen 20 am Tag? Fach vorziehen verständlich?); CLAUDE.md: Abschnitt zu `screen-kasten`, `duolingoUebernehmen`, `langeNichtGesehen`, `gesehen`.
+- [ ] **Step 2:** Alle Tests, Browser-Check, Commit nur nach Zitronfalters OK.

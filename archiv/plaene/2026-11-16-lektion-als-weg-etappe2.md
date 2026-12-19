@@ -20,7 +20,7 @@
 - Schwelle: Quote `< 0.55` (`QUOTE_PAUSE`), erst ab 20 Antworten (`QUOTE_MIN_ANTWORTEN`), 7 Tage.
 - Festigen-Runde: höchstens 7 Aufgaben, `ohneWertung` (ändert keine Fächer), höchstens einmal je `{ lektion, nr }`.
 - Limo-Text vorher: „Erst festigen, was gerade schwer ist – dann kommen neue Wörter.“
-- Commit nur, wenn Nicole es sagt.
+- Commit nur, wenn Zitronfalter es sagt.
 
 ## Review Focus
 
@@ -101,6 +101,6 @@
 **Files:** `CLAUDE.md`, `ROADMAP.md`, `TODO.md`
 
 - [ ] **Step 1:** `CLAUDE.md`: Zeile „Neue Wörter pro Tag …“ ersetzen durch Festigen-Beschreibung (`festigenNoetig`, `festigenGemacht`, `schwersteWoerter`, `fortschritt.festigen`, `Wiederholung.festigenVorschlag`, `knopf-vorschlag`); „Mehr neue Wörter holen“ und `neuGrenze` aus den anderen Zeilen streichen; Test `festigen.test.js` nennen.
-- [ ] **Step 2:** `ROADMAP.md`: Zeile „Lektion als Weg (Etappe 2)“ → ✅ – wartet auf Nicoles Blick, Text kurz anpassen (Spec und Plan verlinken).
+- [ ] **Step 2:** `ROADMAP.md`: Zeile „Lektion als Weg (Etappe 2)“ → ✅ – wartet auf Zitronfalters Blick, Text kurz anpassen (Spec und Plan verlinken).
 - [ ] **Step 3:** `TODO.md`: neuer Punkt „Festigen ausprobieren“ (einfach formuliert: wann es kommt, Fragen: hilft der Vorschlag? zu oft?); Punkt „Neue Wörter pro Tag einstellen“ abhaken als „entfällt (16.11.2026)“.
-- [ ] **Step 4:** Nicole fragen, ob committet werden soll.
+- [ ] **Step 4:** Zitronfalter fragen, ob committet werden soll.

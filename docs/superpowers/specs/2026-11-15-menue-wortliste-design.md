@@ -1,7 +1,7 @@
 # Einfacheres Menü und „Meine Wörter“ – Entwurf (15.11.2026)
 
 ## Warum
-Die Startseite ist eine lange Liste (Los, Lektionen, Frei üben, Fortschritt, Sichern). Nicole möchte es übersichtlicher und einfacher. Außerdem möchte sie prüfen, was sie schon kann: eine Wortliste mit Stand und Selbsttest.
+Die Startseite ist eine lange Liste (Los, Lektionen, Frei üben, Fortschritt, Sichern). Zitronfalter möchte es übersichtlicher und einfacher. Außerdem möchte sie prüfen, was sie schon kann: eine Wortliste mit Stand und Selbsttest.
 
 ## Ziele
 - Startseite zeigt nur das Nötigste: Limo, aktuelle Lektion, „Los“.

@@ -10,7 +10,7 @@
 //  - formen: { form: grundform } für Formen bekannter Wörter, die die Formen-Erkennung nicht findet
 //    (z. B. { "dov'": 'dove' }).
 // In einem Satz stehen nur Wörter früherer Lektionen, GRUNDWOERTER, Wörter aus
-// schon-bekannt.js (kennt Nicole schon), Eigennamen und Wörter dieser Lektion,
+// schon-bekannt.js (kennt Zitronfalter schon), Eigennamen und Wörter dieser Lektion,
 // die in der Liste vorher kommen. Prüfen: node werkzeuge/saetze-pruefen.js
 // Ziel: natürliche Sätze aus kleinen Alltagsszenen, wechselnde Personen, verschiedene Satzarten.
 

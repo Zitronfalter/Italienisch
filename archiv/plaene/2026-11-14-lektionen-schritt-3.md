@@ -6,7 +6,7 @@
 
 ## Feste Regeln
 
-Wie in Schritt 1/2: Deutsch, keine Kosten, `sw.js`-`VERSION` erhöhen, Wort-IDs bleiben, neue Übungen nur **hinten** anhängen (Nummern in `geloest`), Farben nur über Variablen, Prüfung in 393 × 852 hell und dunkel. Kein Commit ohne Nicoles Okay.
+Wie in Schritt 1/2: Deutsch, keine Kosten, `sw.js`-`VERSION` erhöhen, Wort-IDs bleiben, neue Übungen nur **hinten** anhängen (Nummern in `geloest`), Farben nur über Variablen, Prüfung in 393 × 852 hell und dunkel. Kein Commit ohne Zitronfalters Okay.
 
 ## Worauf beim Prüfen achten
 

@@ -2,7 +2,7 @@
 
 ## Warum
 
-Nicole will ihre Vokabeln wie bei Phase 6 trainieren: unabhängig von den Lektionen, mit Blick auf die Fächer,
+Zitronfalter will ihre Vokabeln wie bei Phase 6 trainieren: unabhängig von den Lektionen, mit Blick auf die Fächer,
 und alte Wörter sollen immer wieder drankommen, damit nichts vergessen wird. Grundlage ist ihr Duolingo-Wortschatz
 (`schon-bekannt.js`, etwa 1.000 Einträge, davon 589 im Wortschatz der App). Diese Wörter muss sie nicht neu lernen –
 ihrer Schätzung nach sitzen etwa 90 %.
@@ -13,12 +13,12 @@ ihrer Schätzung nach sitzen etwa 90 %.
    (kein Kennenlernen, keine „Kennst du die schon?“-Frage, Lektionen überspringen sie).
 2. **Vokabelkasten unter „Üben“:** eigene Seite mit den 5 Fächern (Anzahl, fällig), „Fällige üben“ und
    „Fach vorziehen“ wie bei Phase 6.
-3. **Übungen nehmen Nicoles Wörter:** Wortpaare, Grammatik-Aufgaben (Erzeuger) und Hören nutzen die Wörter
+3. **Übungen nehmen Zitronfalters Wörter:** Wortpaare, Grammatik-Aufgaben (Erzeuger) und Hören nutzen die Wörter
    aus dem Kasten und holen bevorzugt solche, die lange nicht dran waren.
 
 ## Nicht-Ziele / Anti-Ziele
 
-- Kein zweiter Karteikasten (Nicole: „macht keinen Sinn“) – es bleibt bei `Speicher.daten.karten`.
+- Kein zweiter Karteikasten (Zitronfalter: „macht keinen Sinn“) – es bleibt bei `Speicher.daten.karten`.
 - Keine 6 Fächer: Es bleiben 5 (Abstände 1, 3, 7, 16, 35 Tage), der Lernstand hängt daran.
 - Kein Druck: keine Punkte, Serien, Zähler „x Tage am Stück“. Der Kasten zeigt nur Anzahlen.
 - Nicht alle 589 Wörter an einem Tag fällig machen.
@@ -28,7 +28,7 @@ ihrer Schätzung nach sitzen etwa 90 %.
 - **A – vorhandenen Karteikasten erweitern (gewählt):** gleiche Karten, gleiche Abfrage, nur eigener Eingang,
   Übernahme der Duolingo-Wörter und Vorliebe für lange nicht gesehene Wörter. Wenig neuer Code, nichts doppelt.
 - B – zweiter Kasten nur für Duolingo-Wörter: doppelt sich mit den Lektionswörtern. Verworfen.
-- C – Duolingo-Wörter nach und nach (10 am Tag) oder erst mit der Lektion: Nicole hat sich für „alle sofort“ entschieden.
+- C – Duolingo-Wörter nach und nach (10 am Tag) oder erst mit der Lektion: Zitronfalter hat sich für „alle sofort“ entschieden.
 
 ## Entscheidungen
 
@@ -38,7 +38,7 @@ ihrer Schätzung nach sitzen etwa 90 %.
   bekommen eine Karte `{ fach: 3, faellig, richtig: 0, falsch: 0, quelle: 'duolingo' }` (kein `kennen` → gilt als bekannt).
 - `faellig` verteilt: sortiert nach Lernweg (frühe Lektionen zuerst), 20 pro Tag ab morgen → etwa 30 Tage.
 - Merker `Speicher.daten.duolingo = { uebernommen: Datum, anzahl }`, damit es nur einmal läuft.
-  Lädt Nicole eine ältere Sicherung ohne Merker, läuft die Übernahme erneut – das ist gewollt und harmlos
+  Lädt Zitronfalter eine ältere Sicherung ohne Merker, läuft die Übernahme erneut – das ist gewollt und harmlos
   (vorhandene Karten bleiben unverändert).
 - `FORMAT` bleibt 3 (nur ein neues, optionales Feld; alte Sicherungen bleiben lesbar).
 - Falsch beantwortet → wie immer Fach 1. Richtig → Fach 4, später 5.

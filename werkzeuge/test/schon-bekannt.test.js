@@ -1,4 +1,4 @@
-// Tests für schon-bekannt.js: Welche App-Wörter kennt Nicole schon aus Duolingo?
+// Tests für schon-bekannt.js: Welche App-Wörter kennt Zitronfalter schon aus Duolingo?
 // Ausführen: node --test werkzeuge/test/schon-bekannt.test.js
 
 const test = require('node:test');

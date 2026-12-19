@@ -1,10 +1,10 @@
 # Neuer Look „Reiseskizze“ – Design
 
-Stand: 18.11.2026 · mit Nicole abgestimmt im Gespräch vom 18.11.
+Stand: 18.11.2026 · mit Zitronfalter abgestimmt im Gespräch vom 18.11.
 
 ## Warum
 
-Nicole möchte, dass die App schöner aussieht und das Lernen mehr Spaß macht. Nach zehn Entwürfen steht die Richtung fest: ein Skizzenbuch eines Architekten auf Reisen. Tusche mit feinem Zitterstrich, zart laviert, Ocker statt Zitronengelb, Handschrift Caveat, handgezeichnete Kästen und zu jeder Lektion eine kleine Reiseskizze. Vorlagen: `docs/superpowers/entwuerfe/entwurf9-zeichenstile.html` (ganz oben: „Heute“ mit Caveat, Papier und Pappe) und `entwurf10-skizzen.html` (58 Motive, Zuordnung zu allen Lektionen, Abwandlungen).
+Zitronfalter möchte, dass die App schöner aussieht und das Lernen mehr Spaß macht. Nach zehn Entwürfen steht die Richtung fest: ein Skizzenbuch eines Architekten auf Reisen. Tusche mit feinem Zitterstrich, zart laviert, Ocker statt Zitronengelb, Handschrift Caveat, handgezeichnete Kästen und zu jeder Lektion eine kleine Reiseskizze. Vorlagen: `docs/superpowers/entwuerfe/entwurf9-zeichenstile.html` (ganz oben: „Heute“ mit Caveat, Papier und Pappe) und `entwurf10-skizzen.html` (58 Motive, Zuordnung zu allen Lektionen, Abwandlungen).
 
 ## Ziele
 
@@ -29,7 +29,7 @@ Nicole möchte, dass die App schöner aussieht und das Lernen mehr Spaß macht. 
 - Etwas lädt aus dem Internet (Schrift, Bilder) – alles liegt im Projekt.
 - Belohnungs-Effekte, Punkte oder Animationen kommen dazu (bleibt ruhig).
 
-## Festgelegt (Nicoles Entscheidungen)
+## Festgelegt (Zitronfalters Entscheidungen)
 
 1. **Limo: Variante A – ganz raus.**
    - „Heute“: Skizze der aktuellen Lektion statt Limo.
@@ -43,7 +43,7 @@ Nicole möchte, dass die App schöner aussieht und das Lernen mehr Spaß macht. 
    - Skizzen bleiben auf beiden Hintergründen gleich (schwarze Tusche).
 3. **Lektionen-Seite: Variante A – Liste im neuen Kleid**, jede Lektion mit kleiner Skizze daneben.
 4. **Rahmen und Knöpfe: Variante B – fertige gezeichnete Rahmen** (siehe Ansätze).
-5. **Reihenfolge in drei Etappen** (siehe unten); nach jeder Etappe schaut Nicole auf dem iPhone.
+5. **Reihenfolge in drei Etappen** (siehe unten); nach jeder Etappe schaut Zitronfalter auf dem iPhone.
 
 ## Ansätze
 
@@ -62,7 +62,7 @@ Nicole möchte, dass die App schöner aussieht und das Lernen mehr Spaß macht. 
 ## Gestaltung (aus Entwurf 9/10)
 
 - **Farben** (als Variablen in `style.css`, ersetzen „Limo“): Papier/Pappe als Hintergrund mit feiner Papierstruktur; Tusche `#1f1c18` als Text- und Linienfarbe; Ocker `#d6a24a` für Hauptknöpfe, Fortschritt, aktiven Reiter, Gruß-Unterstrich, Schrift darauf dunkel; Ocker-Linie `#8a6220` für Nebenknöpfe und Links. `--richtig` Blattgrün und `--fehler` ruhiges Blau bleiben (Bedeutung unverändert). Ocker nie als Schriftfarbe auf Papier.
-- **Schrift:** Caveat (lokale Datei – Herkunft siehe Frage an Nicole unten, SIL Open Font License, Eintrag in `LIZENZEN.md`) für Überschriften, Beschriftungen, Knöpfe, Leiste, Lektionsnamen – mindestens etwa 15–16 px. Fließtext, Notizen, italienische Sätze, Eingabefelder und Kacheln bleiben in der normalen Schrift; Serif wie bisher für Lesetexte.
+- **Schrift:** Caveat (lokale Datei – Herkunft siehe Frage an Zitronfalter unten, SIL Open Font License, Eintrag in `LIZENZEN.md`) für Überschriften, Beschriftungen, Knöpfe, Leiste, Lektionsnamen – mindestens etwa 15–16 px. Fließtext, Notizen, italienische Sätze, Eingabefelder und Kacheln bleiben in der normalen Schrift; Serif wie bisher für Lesetexte.
 - **Rahmen:** Tuschelinie mit Architekten-Zitterstrich, Enden stehen an den Ecken leicht über; nicht schräg. Hauptknopf: Ocker-Fläche, leicht versetzt, mit Tuscherahmen. Nebenknopf: Rahmen in Ocker-Linie.
 - **Kacheln:** wie Papierschnipsel mit gezeichnetem Rand; Ziehen und Lücke (`kachel-luecke`) funktionieren wie bisher.
 - **Skizzen:** Stil „zwischen M1 und M2“ mit Zitterstrich (Funktion `skizze()` in Entwurf 10). Zuordnung Lektion → Motiv und Abwandlung (2. Mal gespiegelt + andere Farben, 3. Mal Abendlicht, 4. Mal Regen) wie in Entwurf 10. Wiederholungen (`art: 'ripasso'`) zeigen die Skizze der Lektion davor. Die Zuordnung wird in der App über die **Lektions-ID** gespeichert (nicht über die Anzeige-Nummer), damit später eingefügte Lektionen nichts verschieben. *(Claudes Entscheidung.)*
@@ -75,7 +75,7 @@ Nicole möchte, dass die App schöner aussieht und das Lernen mehr Spaß macht. 
 2. **Rahmen, Knöpfe, Limo raus:** gezeichnete Rahmen auf allen Bildschirmen (Heute, Üben, Lektionen, Mein Stand, Einstellungen, Runde, Übungen, Lesen, Hören, Test …), Kacheln als Papierschnipsel, Limo-Figuren entfernen (Texte bleiben), neues App-Symbol.
 3. **Skizzen:** Motive und Zuordnung aus Entwurf 10 in die App übernehmen (eigene Datei), Skizze auf „Heute“ und klein in der Lektionsliste, verzögertes Zeichnen + Zwischenspeicher.
 
-Jede Etappe: `VERSION` in `sw.js` erhöhen, neue Dateien in `DATEIEN`, Tests grün, Prüfung in 393 × 852 auf Papier und Pappe, `ROADMAP.md` und `CLAUDE.md` (Design-Abschnitt, Dateiliste) anpassen, Aufgaben für Nicole in `TODO.md`.
+Jede Etappe: `VERSION` in `sw.js` erhöhen, neue Dateien in `DATEIEN`, Tests grün, Prüfung in 393 × 852 auf Papier und Pappe, `ROADMAP.md` und `CLAUDE.md` (Design-Abschnitt, Dateiliste) anpassen, Aufgaben für Zitronfalter in `TODO.md`.
 
 ## Dem Bauenden überlassen
 

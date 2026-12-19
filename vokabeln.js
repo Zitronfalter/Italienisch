@@ -61,7 +61,7 @@ const Vokabeln = (() => {
   // kennen: lesen und hören, Wortpaare zuordnen, aus Kacheln wählen, nach Gehör wählen.
   // Jede gelöste Aufgabe zählt 1 Punkt („kennen“). Ab KENNEN_FERTIG kommt das Wort
   // in den Karteikasten (Fach 1, ab dem nächsten Tag) – dort erst mit Kacheln, geschrieben ab Fach 2.
-  // (Bis 29.11.2026 war KENNEN_FERTIG 4; Nicole wollte neue Wörter länger üben.)
+  // (Bis 29.11.2026 war KENNEN_FERTIG 4; Zitronfalter wollte neue Wörter länger üben.)
   const KENNEN_FERTIG = 6;
 
   // Karten ohne „kennen“ stammen aus der Zeit vor dieser Regel und gelten als bekannt.
@@ -389,7 +389,7 @@ const Vokabeln = (() => {
 
   // ---------- Vokabelkasten: Duolingo-Wörter, Fächer, „lange nicht gesehen“ ----------
 
-  // Einmalig: Wörter aus Nicoles Duolingo-Liste (schon-bekannt.js) kommen als bekannt in Fach 3.
+  // Einmalig: Wörter aus Zitronfalters Duolingo-Liste (schon-bekannt.js) kommen als bekannt in Fach 3.
   // Damit nicht alles an einem Tag fällig ist: 20 pro Tag ab morgen, frühe Lektionen zuerst.
   // Vorhandene Karten bleiben unverändert. Rückgabe: Anzahl neuer Karten (0, wenn schon geschehen).
   const DUOLINGO_FACH = 3;

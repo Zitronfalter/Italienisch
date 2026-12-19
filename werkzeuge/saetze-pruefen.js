@@ -10,13 +10,13 @@
 //  - ein Wort dieser Lektion ist, das in der SAETZE-Liste vorher oder an dieser Stelle steht,
 //  - über `formen` oder Woerterbuch.kandidaten() eine Form eines solchen Worts ist (bevo → bere),
 //  - ein Eigenname ist (Großbuchstabe, nicht am Satzanfang),
-//  - in schon-bekannt.js steht (Wörter, die Nicole schon kennt – nur, wenn
+//  - in schon-bekannt.js steht (Wörter, die Zitronfalter schon kennt – nur, wenn
 //    `bekannt` übergeben wird; das Kommandozeilen-Programm und der Daten-Test tun das).
 // Groß-/Kleinschreibung zählt sonst nicht (Satzanfang „Grazie“ = „grazie“).
 
 const { lektionVonTabelle, formenVon, woerterIn, klein, ohneArtikel } = require('./lektionen-pruefen');
 
-// Wörter aus schon-bekannt.js (Nicoles Duolingo-Liste) als Menge (mehrteilige Einträge Wort für Wort)
+// Wörter aus schon-bekannt.js (Zitronfalters Duolingo-Liste) als Menge (mehrteilige Einträge Wort für Wort)
 function ladeBekannt(k) {
   const menge = new Set();
   for (const eintrag of k.SchonBekannt.LISTE) {

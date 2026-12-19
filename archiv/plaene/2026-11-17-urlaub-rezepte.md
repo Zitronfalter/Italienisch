@@ -14,13 +14,13 @@
 
 - Wort-IDs bestehender Wörter unverändert; Lektions-IDs `l10d`, `l11d`, `l16d`, `l17d`, `l23d`; Nummern 10.4, 11.4, 16.4, 17.4, 23.4.
 - Jeder Text: ≤ 8 erklärte neue Wörter, `node werkzeuge/lektionen-pruefen.js` 0 Fehler, Übersetzung je Zeile, Fragen (erste Antwort richtig).
-- `VERSION` in `sw.js` erhöhen (v72 → v73). Commit nur auf Nicoles Wort.
+- `VERSION` in `sw.js` erhöhen (v72 → v73). Commit nur auf Zitronfalters Wort.
 
 ## Review Focus
 
 - Bestehende Lektionen behalten Nummer und Reihenfolge (x.1–x.3 vor x.4).
 - Wiederholungen, die l10/l11/l16/l17/l23 umfassen, bekommen die neue Lektion dazu.
-- Nicoles Stand (`fortschritt.lektionen`) unberührt; `Lektionen.aktuelle()` springt nicht.
+- Zitronfalters Stand (`fortschritt.lektionen`) unberührt; `Lektionen.aktuelle()` springt nicht.
 - `Woerterliste`/`Meine Wörter` zeigt die neuen Wörter unter der neuen Lektion.
 - Kein Wort doppelt im Wortschatz.
 

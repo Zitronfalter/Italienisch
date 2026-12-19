@@ -9,6 +9,7 @@
 
 ## 🟢 Jetzt ansehen (Neues zuerst)
 
+- [ ] **Neue Sätze in Lektion 37–40 ansehen** („In vacanza“, „In campeggio“, „Al mare“, „In montagna“ – wenn du dort bist): je 5 Sätze zu jedem neuen Wort. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 33–36 ansehen** („Il fine settimana scorso“, Ausflug, Fest, Gefühle – wenn du dort bist): je 5 Sätze zu jedem neuen Wort, viele schon in der Vergangenheit (*ho mangiato*). Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Sprechen ausprobieren** (App zweimal öffnen, dann Üben → „Sprechen“ neben „Hören & Üben“): Tipp auf „Sprechen“, sag den Satz, die App zeigt, was sie verstanden hat. Beim ersten Mal fragt Safari, ob es das Mikrofon benutzen darf – erlauben. Klappt die Erkennung auch in der App vom Home-Bildschirm? Wenn nicht: ins Feld tippen und das Mikrofon der Tastatur nutzen (dafür die italienische Tastatur einschalten: Einstellungen → Allgemein → Tastatur → Tastaturen). Bitte sagen, was klappt.
 - [ ] **Neue Sätze in Lektion 31 und 32 ansehen** („Cosa mi metto?“ und „Che lavoro fai?“, wenn du dort bist): je 5 Sätze zu jedem neuen Wort – damit hat ganz A1 Beispielsätze. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
@@ -52,11 +53,11 @@
 
 ## 📚 Wenn du so weit bist
 
-- [ ] **Lektion 1–8 ausprobieren:** Passt die Startseite? Sind die Texte zu leicht oder zu schwer?
-- [ ] **Neue kurze Lektionen A1 ansehen:** Nach jeder Lektion 1–8 kommen 3 kurze Wort-Lektionen (Zahlen, Länder, Getränke, Familie, Hobbys, Stadt, Obst, Möbel, Kleidung, Berufe …). Was du schon kannst, kannst du mit „Kann ich schon“ überspringen. Passt die Menge? Sind die Texte gut?
-- [ ] **Lektion 9–18 (A2) ansehen:** Sind die Texte (Urlaub, Markt, Restaurant, Kindheit, Wetter, Arzt) zu leicht oder zu schwer?
+- [ ] **Lektion 1–32 (A1) ausprobieren:** Passt die Startseite? Sind die Texte zu leicht oder zu schwer?
+- [ ] **Neue kurze Lektionen A1 ansehen:** Nach jeder großen A1-Lektion kommen 3 kurze Wort-Lektionen (Zahlen, Länder, Getränke, Familie, Hobbys, Stadt, Obst, Möbel, Kleidung, Berufe …). Was du schon kannst, kannst du mit „Kann ich schon“ überspringen. Passt die Menge? Sind die Texte gut?
+- [ ] **Lektion 33–76 (A2) ansehen:** Sind die Texte (Urlaub, Markt, Restaurant, Kindheit, Wetter, Arzt) zu leicht oder zu schwer?
 - [ ] **Neue kurze Lektionen A2 ansehen** (nach den A2-Lektionen): 30 Stück, z. B. Strand, Berge, Gewürze, Schule, Körper, Feiertage, Umwelt, Technik. Passen Themen und Texte?
-- [ ] **B1 und B2 ansehen** (Lektion 19–36): Passen die Themen? Sind die Texte zu leicht oder zu schwer? Zum Reinschnuppern: **Üben → Lesen** und **Üben → Grammatik**.
+- [ ] **B1 und B2 ansehen** (Lektion 77–149): Passen die Themen? Sind die Texte zu leicht oder zu schwer? Zum Reinschnuppern: **Üben → Lesen** und **Üben → Grammatik**.
 - [ ] **Neue kurze Lektionen B1 ansehen** (nach den B1-Lektionen): 30 Stück, z. B. Studium, Traumhaus, Telefon, Büro, Bewerbung, Venedig, Politik, Geschichte, Reklamation, Ämter. Passen Themen und Texte?
 - [ ] **Neue kurze Lektionen B2 ansehen** (nach den B2-Lektionen): 24 Stück, z. B. Reisepech, Verbrechen, Märchen, Homeoffice, Stadt und Land. Passen Themen und Texte?
 - [ ] **Wortliste durchsehen** – in [wortschatz.js](wortschatz.js), eine Zeile pro Wort. Fehlt dir ein Thema oder Wort? Claude Bescheid sagen.

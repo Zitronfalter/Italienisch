@@ -9,7 +9,7 @@
 
 ## 🟢 Jetzt ansehen (Neues zuerst)
 
-- [ ] **Neue Sätze in Lektion 42–45 ansehen** („Spaghetti aglio e olio“, „Le verdure alla griglia“, „Le spezie“, „Che sapore ha?“ – wenn du dort bist): je 5 Sätze zu jedem neuen Wort, viele wie im Rezept (*taglia!*, *aggiungi!*). Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
+- [ ] **Neue Sätze in Lektion 42–46 ansehen** („Spaghetti aglio e olio“, „Le verdure alla griglia“, „Le spezie“, „Che sapore ha?“, „Il risotto“ – wenn du dort bist): je 5 Sätze zu jedem neuen Wort, viele wie im Rezept (*taglia!*, *aggiungi!*). Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 37–41 ansehen** („In vacanza“, „In campeggio“, „Al mare“, „In montagna“, „Al lido e in città“ – wenn du dort bist): je 5 Sätze zu jedem neuen Wort. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 33–36 ansehen** („Il fine settimana scorso“, Ausflug, Fest, Gefühle – wenn du dort bist): je 5 Sätze zu jedem neuen Wort, viele schon in der Vergangenheit (*ho mangiato*). Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Sprechen ausprobieren** (App zweimal öffnen, dann Üben → „Sprechen“ neben „Hören & Üben“): Tipp auf „Sprechen“, sag den Satz, die App zeigt, was sie verstanden hat. Beim ersten Mal fragt Safari, ob es das Mikrofon benutzen darf – erlauben. Klappt die Erkennung auch in der App vom Home-Bildschirm? Wenn nicht: ins Feld tippen und das Mikrofon der Tastatur nutzen (dafür die italienische Tastatur einschalten: Einstellungen → Allgemein → Tastatur → Tastaturen). Bitte sagen, was klappt.

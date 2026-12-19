@@ -1575,3 +1575,114 @@ SAETZE.l11c = [
     { it: 'Questi libri sono pesanti.', de: 'Diese Bücher sind schwer.', form: 'pesanti' },
   ] },
 ];
+
+SAETZE.l11d = [
+  // Päckchen 1
+  { wort: 'soffriggere', saetze: [
+    { it: 'Soffriggi la cipolla nell’olio.', de: 'Dünste die Zwiebel im Öl an.', form: 'soffriggi', formen: { soffriggi: 'soffriggere' } },
+    { it: 'Soffriggo l’aglio a fuoco lento.', de: 'Ich dünste den Knoblauch bei schwacher Hitze an.', form: 'soffriggo' },
+    { it: 'Per la pasta devi soffriggere una cipolla.', de: 'Für die Nudeln musst du eine Zwiebel andünsten.', auch: ['Du musst für die Nudeln eine Zwiebel andünsten.'] },
+    { it: 'Mia nonna soffrigge le verdure in una padella grande.', de: 'Meine Oma dünstet das Gemüse in einer großen Pfanne an.', form: 'soffrigge' },
+    { it: 'Soffriggiamo la cipolla e poi aggiungiamo il pomodoro.', de: 'Wir dünsten die Zwiebel an und geben dann die Tomate dazu.', form: 'soffriggiamo', formen: { soffriggiamo: 'soffriggere' } },
+  ] },
+  { wort: 'imbiondire', saetze: [
+    { it: 'Imbiondisci la cipolla in padella.', de: 'Brate die Zwiebel in der Pfanne hell an.', form: 'imbiondisci', formen: { imbiondisci: 'imbiondire' } },
+    { it: 'Imbiondisco l’aglio nell’olio.', de: 'Ich brate den Knoblauch im Öl hell an.', form: 'imbiondisco', formen: { imbiondisco: 'imbiondire' } },
+    { it: 'Devi imbiondire la cipolla a fuoco lento.', de: 'Du musst die Zwiebel bei schwacher Hitze hell anbraten.' },
+    { it: 'Ho imbiondito due cipolle per la carne.', de: 'Ich habe zwei Zwiebeln für das Fleisch hell angebraten.', auch: ['Ich habe für das Fleisch zwei Zwiebeln hell angebraten.'], form: 'imbiondito' },
+    { it: 'Mio padre imbiondisce l’aglio per gli spaghetti.', de: 'Mein Vater brät den Knoblauch für die Spaghetti hell an.', auch: ['Mein Vater brät für die Spaghetti den Knoblauch hell an.'], form: 'imbiondisce', formen: { imbiondisce: 'imbiondire' } },
+  ] },
+  { wort: 'tostare', saetze: [
+    { it: 'Tosta il riso per due minuti.', de: 'Röste den Reis zwei Minuten lang an.', form: 'tosta' },
+    { it: 'La mattina tosto il pane.', de: 'Morgens röste ich das Brot.', form: 'tosto' },
+    { it: 'Puoi tostare le mandorle in padella.', de: 'Du kannst die Mandeln in der Pfanne rösten.', auch: ['Du kannst in der Pfanne die Mandeln rösten.'] },
+    { it: 'Hai già tostato il pane?', de: 'Hast du das Brot schon geröstet?', auch: ['Hast du schon das Brot geröstet?'], form: 'tostato' },
+    { it: 'Tostiamo i pinoli per la pasta.', de: 'Wir rösten die Pinienkerne für die Nudeln.', auch: ['Wir rösten für die Nudeln die Pinienkerne.'], form: 'tostiamo' },
+  ] },
+  { wort: 'sfumare', saetze: [
+    { it: 'Sfuma il riso con il vino bianco.', de: 'Lösche den Reis mit Weißwein ab.', form: 'sfuma' },
+    { it: 'Sfumo la carne con il vino rosso.', de: 'Ich lösche das Fleisch mit Rotwein ab.', form: 'sfumo' },
+    { it: 'Adesso devi sfumare con un bicchiere di vino.', de: 'Jetzt musst du mit einem Glas Wein ablöschen.', auch: ['Du musst jetzt mit einem Glas Wein ablöschen.'] },
+    { it: 'Ho sfumato i funghi con il vino.', de: 'Ich habe die Pilze mit Wein abgelöscht.', form: 'sfumato' },
+    { it: 'Mio marito sfuma il pesce con il limone.', de: 'Mein Mann löscht den Fisch mit Zitrone ab.', form: 'sfuma' },
+  ] },
+  { wort: 'a fuoco vivace', saetze: [
+    { it: 'Cuoci la carne a fuoco vivace.', de: 'Brate das Fleisch bei starker Hitze.', formen: { cuoci: 'cuocere' } },
+    { it: 'Tosta il riso a fuoco vivace.', de: 'Röste den Reis bei starker Hitze an.' },
+    { it: 'I funghi cuociono a fuoco vivace.', de: 'Die Pilze garen bei starker Hitze.', formen: { cuociono: 'cuocere' } },
+    { it: 'Non cucinare l’aglio a fuoco vivace!', de: 'Koche den Knoblauch nicht bei starker Hitze!' },
+    { it: 'Ho rosolato il pollo a fuoco vivace.', de: 'Ich habe das Hähnchen bei starker Hitze angebraten.' },
+  ] },
+  // Päckchen 2
+  { wort: 'insaporire', saetze: [
+    { it: 'Insaporisci la carne con il rosmarino.', de: 'Würze das Fleisch mit Rosmarin.', form: 'insaporisci', formen: { insaporisci: 'insaporire' } },
+    { it: 'Insaporisco il pesce con il timo.', de: 'Ich würze den Fisch mit Thymian.', form: 'insaporisco', formen: { insaporisco: 'insaporire' } },
+    { it: 'Puoi insaporire le patate con la salvia.', de: 'Du kannst die Kartoffeln mit Salbei würzen.' },
+    { it: 'Ho insaporito l’olio con il peperoncino.', de: 'Ich habe das Öl mit der Chilischote gewürzt.', form: 'insaporito' },
+    { it: 'Mia suocera insaporisce tutto con l’aglio.', de: 'Meine Schwiegermutter würzt alles mit Knoblauch.', form: 'insaporisce', formen: { insaporisce: 'insaporire' } },
+  ] },
+  { wort: 'saltare in padella', saetze: [
+    { it: 'Salta in padella i funghi con l’aglio.', de: 'Schwenke die Pilze mit dem Knoblauch in der Pfanne.', auch: ['Schwenke die Pilze in der Pfanne mit dem Knoblauch.'], form: 'salta in padella' },
+    { it: 'Salto in padella le zucchine.', de: 'Ich schwenke die Zucchini in der Pfanne.', form: 'salto in padella' },
+    { it: 'Puoi saltare in padella anche la pasta.', de: 'Du kannst auch die Nudeln in der Pfanne schwenken.', auch: ['Du kannst die Nudeln auch in der Pfanne schwenken.'] },
+    { it: 'Ho saltato in padella le verdure.', de: 'Ich habe das Gemüse in der Pfanne geschwenkt.', form: 'saltato in padella' },
+    { it: 'Saltiamo in padella i peperoni e le melanzane.', de: 'Wir schwenken die Paprika und die Auberginen in der Pfanne.', auch: ['Wir schwenken die Auberginen und die Paprika in der Pfanne.'], form: 'saltiamo in padella' },
+  ] },
+  { wort: 'mantecare', saetze: [
+    { it: 'Manteca il riso con il formaggio.', de: 'Rühre den Reis mit Käse cremig.', form: 'manteca' },
+    { it: 'Manteco la pasta con un po’ di olio.', de: 'Ich rühre die Nudeln mit etwas Öl cremig.', form: 'manteco' },
+    { it: 'Dopo venti minuti puoi mantecare il riso.', de: 'Nach zwanzig Minuten kannst du den Reis cremig rühren.', auch: ['Du kannst den Reis nach zwanzig Minuten cremig rühren.', 'Du kannst nach zwanzig Minuten den Reis cremig rühren.'] },
+    { it: 'Hai già mantecato il riso?', de: 'Hast du den Reis schon cremig gerührt?', auch: ['Hast du schon den Reis cremig gerührt?'], form: 'mantecato' },
+    { it: 'Mantechiamo gli spaghetti con il formaggio e il pepe.', de: 'Wir rühren die Spaghetti mit Käse und Pfeffer cremig.', auch: ['Wir rühren die Spaghetti mit Pfeffer und Käse cremig.'], form: 'mantechiamo', formen: { mantechiamo: 'mantecare' } },
+  ] },
+  { wort: 'dorare', saetze: [
+    { it: 'Dora le patate in padella.', de: 'Brate die Kartoffeln in der Pfanne goldbraun.', form: 'dora' },
+    { it: 'Doro il pollo con il rosmarino.', de: 'Ich brate das Hähnchen mit Rosmarin goldbraun.', form: 'doro' },
+    { it: 'Devi dorare la carne a fuoco vivace.', de: 'Du musst das Fleisch bei starker Hitze goldbraun braten.' },
+    { it: 'Ho dorato il pesce nell’olio.', de: 'Ich habe den Fisch im Öl goldbraun gebraten.', form: 'dorato' },
+    { it: 'Doriamo le melanzane con un po’ di olio.', de: 'Wir braten die Auberginen mit etwas Öl goldbraun.', form: 'doriamo' },
+  ] },
+  { wort: 'stufare', saetze: [
+    { it: 'Stufa la carne per due ore.', de: 'Schmore das Fleisch zwei Stunden lang.', form: 'stufa' },
+    { it: 'In inverno stufo spesso le verdure.', de: 'Im Winter schmore ich oft Gemüse.', auch: ['Ich schmore im Winter oft Gemüse.'], form: 'stufo' },
+    { it: 'È facile stufare i peperoni.', de: 'Es ist einfach, Paprika zu schmoren.' },
+    { it: 'Abbiamo stufato la carne nel vino rosso.', de: 'Wir haben das Fleisch in Rotwein geschmort.', form: 'stufato' },
+    { it: 'Mia madre stufa i fagioli con la salsiccia.', de: 'Meine Mutter schmort die Bohnen mit der Wurst.', form: 'stufa' },
+  ] },
+  // Päckchen 3
+  { wort: 'scottare', saetze: [
+    { it: 'Scotta la carne a fuoco vivace.', de: 'Brate das Fleisch bei starker Hitze kurz an.', auch: ['Brate das Fleisch kurz bei starker Hitze an.'], form: 'scotta' },
+    { it: 'Scotto il tonno per un minuto.', de: 'Ich brate den Thunfisch eine Minute lang an.', form: 'scotto' },
+    { it: 'Devi solo scottare il pesce.', de: 'Du musst den Fisch nur kurz anbraten.' },
+    { it: 'Mio figlio si è scottato al sole.', de: 'Mein Sohn hat sich in der Sonne verbrannt.', form: 'scottato' },
+    { it: 'Ieri mi sono scottata con il forno.', de: 'Gestern habe ich mich am Ofen verbrannt.', auch: ['Ich habe mich gestern am Ofen verbrannt.'], form: 'scottata' },
+  ] },
+  { wort: 'sbollentare', saetze: [
+    { it: 'Sbollenta i pomodori per un minuto.', de: 'Blanchiere die Tomaten eine Minute lang.', form: 'sbollenta' },
+    { it: 'Sbollento i piselli e poi scolo l’acqua.', de: 'Ich blanchiere die Erbsen und gieße dann das Wasser ab.', form: 'sbollento' },
+    { it: 'Prima devi sbollentare le verdure.', de: 'Zuerst musst du das Gemüse blanchieren.', auch: ['Du musst zuerst das Gemüse blanchieren.', 'Du musst das Gemüse zuerst blanchieren.'] },
+    { it: 'Hai sbollentato le carote?', de: 'Hast du die Karotten blanchiert?', form: 'sbollentato' },
+    { it: 'Sbollentiamo le zucchine nell’acqua con il sale.', de: 'Wir blanchieren die Zucchini im Wasser mit Salz.', form: 'sbollentiamo' },
+  ] },
+  { wort: 'amalgamare', saetze: [
+    { it: 'Amalgama le uova e lo zucchero.', de: 'Vermische die Eier und den Zucker gut.', auch: ['Vermische den Zucker und die Eier gut.'], form: 'amalgama' },
+    { it: 'Amalgamo la farina con il latte.', de: 'Ich vermische das Mehl gut mit der Milch.', auch: ['Ich vermische das Mehl mit der Milch gut.'], form: 'amalgamo' },
+    { it: 'Devi amalgamare bene tutti gli ingredienti.', de: 'Du musst alle Zutaten gut vermischen.' },
+    { it: 'Ho amalgamato lo yogurt con il miele.', de: 'Ich habe den Joghurt gut mit dem Honig vermischt.', auch: ['Ich habe den Joghurt mit dem Honig gut vermischt.'], form: 'amalgamato' },
+    { it: 'Amalgamiamo tutto in una ciotola grande.', de: 'Wir vermischen alles gut in einer großen Schüssel.', auch: ['Wir vermischen alles in einer großen Schüssel gut.'], form: 'amalgamiamo' },
+  ] },
+  { wort: 'incorporare', saetze: [
+    { it: 'Incorpora i funghi nel riso.', de: 'Hebe die Pilze unter den Reis.', form: 'incorpora' },
+    { it: 'Incorporo la farina e mescolo bene.', de: 'Ich arbeite das Mehl ein und rühre gut um.', form: 'incorporo' },
+    { it: 'Adesso puoi incorporare le uova.', de: 'Jetzt kannst du die Eier unterheben.', auch: ['Du kannst jetzt die Eier unterheben.', 'Du kannst die Eier jetzt unterheben.'] },
+    { it: 'Hai incorporato lo zucchero?', de: 'Hast du den Zucker eingearbeitet?', form: 'incorporato' },
+    { it: 'Incorporiamo le noci nella crema.', de: 'Wir heben die Walnüsse unter die Creme.', form: 'incorporiamo' },
+  ] },
+  { wort: 'setacciare', saetze: [
+    { it: 'Setaccia la farina nella ciotola.', de: 'Siebe das Mehl in die Schüssel.', form: 'setaccia' },
+    { it: 'Setaccio la farina per la torta.', de: 'Ich siebe das Mehl für den Kuchen.', auch: ['Ich siebe für den Kuchen das Mehl.'], form: 'setaccio' },
+    { it: 'Non devi setacciare lo zucchero.', de: 'Du musst den Zucker nicht sieben.' },
+    { it: 'Ho setacciato la farina e il lievito.', de: 'Ich habe das Mehl und die Hefe gesiebt.', auch: ['Ich habe die Hefe und das Mehl gesiebt.'], form: 'setacciato' },
+    { it: 'Mia sorella setaccia sempre la farina due volte.', de: 'Meine Schwester siebt das Mehl immer zweimal.', form: 'setaccia' },
+  ] },
+];

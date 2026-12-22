@@ -160,6 +160,16 @@ button {
 .knopf-gruppe .knopf-zurueck { margin-top: 0; }
 /* „Weiß ich nicht“ ausgeblendet: Platz behalten, damit „Prüfen“ und „Weiter“ gleich hoch stehen */
 #knopf-weiss-nicht[hidden] { display: block; visibility: hidden; }
+/* Solange getippt wird: Knöpfe direkt unter das Feld, sonst liegen sie hinter der Tastatur.
+   Nach dem Prüfen (Feld readonly) sitzen sie wieder unten. */
+.screen:has(form.eingabe:not([hidden], [hidden] *) > .eingabe-feld:not([readonly])) > .knopf-gruppe { margin-top: 0; }
+/* Tipp-Aufgaben kompakter: auch zweizeilige Wörter lassen Platz für „Weiß ich nicht“ über der Tastatur */
+.screen:has(> .frage-karte):has(form.eingabe:not([hidden], [hidden] *)) { gap: 12px; }
+.screen:has(form.eingabe:not([hidden], [hidden] *)) > .frage-karte { padding: 14px 20px; }
+/* Wortpaare: kompakter, damit „Weiter“ noch auf den Bildschirm passt */
+.screen:has(> .paare:not([hidden])) > .frage-karte { padding: 14px 20px; }
+.screen:has(> .paare:not([hidden])) > .frage-karte .frage-art { margin: 0; }
+#screen-runde:has(> .paare:not([hidden])) #knopf-weiss-nicht[hidden] { display: none; }
 
 .knopf-haupt,
 .knopf-zweit {
@@ -756,7 +766,7 @@ button {
   gap: 10px;
 }
 .paar {
-  min-height: 76px;   /* Platz für zwei Zeilen – so bleiben die Reihen gleich hoch */
+  min-height: 60px;   /* Platz für zwei Zeilen – so bleiben die Reihen gleich hoch */
   padding: 8px 10px;
   border: 1.5px solid var(--rand);
   border-bottom-width: 3px;

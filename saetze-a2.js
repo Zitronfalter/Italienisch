@@ -1686,3 +1686,158 @@ SAETZE.l11d = [
     { it: 'Mia sorella setaccia sempre la farina due volte.', de: 'Meine Schwester siebt das Mehl immer zweimal.', form: 'setaccia' },
   ] },
 ];
+
+SAETZE.l12 = [
+  // Päckchen 1
+  { wort: 'il mercato', saetze: [
+    { it: 'Il sabato vado al mercato.', de: 'Samstags gehe ich auf den Markt.' },
+    { it: 'Il mercato è in piazza.', de: 'Der Markt ist auf dem Platz.' },
+    { it: 'C’è un mercato qui vicino?', de: 'Gibt es hier in der Nähe einen Markt?', auch: ['Gibt es einen Markt hier in der Nähe?'] },
+    { it: 'Al mercato il pesce è sempre fresco.', de: 'Auf dem Markt ist der Fisch immer frisch.', auch: ['Der Fisch ist auf dem Markt immer frisch.', 'Der Fisch auf dem Markt ist immer frisch.'] },
+    { it: 'Ieri siamo andati al mercato con la nonna.', de: 'Gestern sind wir mit der Oma auf den Markt gegangen.', auch: ['Wir sind gestern mit der Oma auf den Markt gegangen.'], formen: { andati: 'andare' } },
+  ] },
+  { wort: 'comprare', saetze: [
+    { it: 'Compro il pane per la colazione.', de: 'Ich kaufe das Brot für das Frühstück.', auch: ['Ich kaufe für das Frühstück das Brot.'], form: 'compro' },
+    { it: 'Cosa devo comprare?', de: 'Was muss ich kaufen?' },
+    { it: 'Hai comprato il latte?', de: 'Hast du die Milch gekauft?', form: 'comprato' },
+    { it: 'Compriamo un regalo per Anna.', de: 'Wir kaufen ein Geschenk für Anna.', auch: ['Wir kaufen für Anna ein Geschenk.'], form: 'compriamo' },
+    { it: 'Mia sorella compra troppe scarpe!', de: 'Meine Schwester kauft zu viele Schuhe!', form: 'compra' },
+  ] },
+  { wort: 'la frutta', saetze: [
+    { it: 'La frutta è molto fresca.', de: 'Das Obst ist sehr frisch.' },
+    { it: 'Compro la frutta al mercato.', de: 'Ich kaufe das Obst auf dem Markt.', auch: ['Ich kaufe auf dem Markt das Obst.'] },
+    { it: 'Mangi abbastanza frutta?', de: 'Isst du genug Obst?', formen: { mangi: 'mangiare' } },
+    { it: 'A colazione mangio yogurt e frutta.', de: 'Zum Frühstück esse ich Joghurt und Obst.', auch: ['Zum Frühstück esse ich Obst und Joghurt.', 'Ich esse zum Frühstück Joghurt und Obst.', 'Ich esse zum Frühstück Obst und Joghurt.'] },
+    { it: 'La frutta è sul tavolo in cucina.', de: 'Das Obst ist auf dem Tisch in der Küche.', auch: ['Das Obst ist in der Küche auf dem Tisch.'] },
+  ] },
+  { wort: 'la verdura', saetze: [
+    { it: 'La verdura fa bene.', de: 'Gemüse ist gesund.' },
+    { it: 'Lavo la verdura e poi cucino.', de: 'Ich wasche das Gemüse und koche dann.' },
+    { it: 'Mio figlio non mangia la verdura.', de: 'Mein Sohn isst kein Gemüse.' },
+    { it: 'Oggi facciamo la pasta con le verdure.', de: 'Heute machen wir Nudeln mit Gemüse.', auch: ['Wir machen heute Nudeln mit Gemüse.'], form: 'verdure' },
+    { it: 'Dove compri la verdura?', de: 'Wo kaufst du das Gemüse?' },
+  ] },
+  { wort: 'un po\'', saetze: [
+    { it: 'Sono un po’ stanco.', de: 'Ich bin ein bisschen müde.' },
+    { it: 'Parlo un po’ di italiano.', de: 'Ich spreche ein bisschen Italienisch.' },
+    { it: 'Vuoi un po’ di pane?', de: 'Möchtest du ein bisschen Brot?' },
+    { it: 'Il vestito è un po’ caro.', de: 'Das Kleid ist ein bisschen teuer.' },
+    { it: 'Restiamo ancora un po’!', de: 'Bleiben wir noch ein bisschen!' },
+  ] },
+  // Päckchen 2
+  { wort: 'la mela', saetze: [
+    { it: 'Mangio una mela al giorno.', de: 'Ich esse einen Apfel am Tag.', auch: ['Ich esse am Tag einen Apfel.'] },
+    { it: 'Queste mele sono molto dolci.', de: 'Diese Äpfel sind sehr süß.', form: 'mele' },
+    { it: 'Prendo quattro mele, per favore.', de: 'Ich nehme vier Äpfel, bitte.', form: 'mele' },
+    { it: 'La mela è ancora verde.', de: 'Der Apfel ist noch grün.' },
+    { it: 'Mia nonna fa una torta di mele.', de: 'Meine Oma macht einen Kuchen mit Äpfeln.', form: 'mele' },
+  ] },
+  { wort: 'l\'arancia', saetze: [
+    { it: 'Vuoi un’arancia?', de: 'Möchtest du eine Orange?' },
+    { it: 'L’arancia è molto dolce.', de: 'Die Orange ist sehr süß.' },
+    { it: 'In inverno compro spesso le arance.', de: 'Im Winter kaufe ich oft Orangen.', auch: ['Ich kaufe im Winter oft Orangen.'], form: 'arance' },
+    { it: 'Per il succo prendo tre arance.', de: 'Für den Saft nehme ich drei Orangen.', auch: ['Ich nehme für den Saft drei Orangen.', 'Ich nehme drei Orangen für den Saft.'], form: 'arance' },
+    { it: 'Queste arance arrivano dalla Sicilia.', de: 'Diese Orangen kommen aus Sizilien.', form: 'arance' },
+  ] },
+  { wort: 'il limone', saetze: [
+    { it: 'Prendo un tè con il limone.', de: 'Ich nehme einen Tee mit Zitrone.' },
+    { it: 'Hai un limone per il pesce?', de: 'Hast du eine Zitrone für den Fisch?' },
+    { it: 'Abbiamo un albero di limoni in giardino.', de: 'Wir haben einen Baum mit Zitronen im Garten.', auch: ['Wir haben im Garten einen Baum mit Zitronen.'], form: 'limoni' },
+    { it: 'Vorrei un gelato al limone.', de: 'Ich möchte ein Eis mit Zitrone.' },
+    { it: 'Taglia il limone a fette.', de: 'Schneide die Zitrone in Scheiben.' },
+  ] },
+  { wort: 'il chilo', saetze: [
+    { it: 'Vorrei un chilo di mele.', de: 'Ich möchte ein Kilo Äpfel.' },
+    { it: 'Le arance costano due euro al chilo.', de: 'Die Orangen kosten zwei Euro das Kilo.' },
+    { it: 'Prendo due chili di pomodori.', de: 'Ich nehme zwei Kilo Tomaten.', form: 'chili' },
+    { it: 'Un chilo è troppo per me.', de: 'Ein Kilo ist zu viel für mich.', auch: ['Ein Kilo ist für mich zu viel.'] },
+    { it: 'La valigia pesa venti chili.', de: 'Der Koffer wiegt zwanzig Kilo.', form: 'chili' },
+  ] },
+  // Päckchen 3
+  { wort: 'quanto', saetze: [
+    { it: 'Quanto pane vuoi?', de: 'Wie viel Brot möchtest du?' },
+    { it: 'Quanti limoni prendi?', de: 'Wie viele Zitronen nimmst du?', form: 'quanti' },
+    { it: 'Quante mele ci sono?', de: 'Wie viele Äpfel gibt es?', form: 'quante', formen: { quante: 'quanto' } },
+    { it: 'Quanta frutta hai comprato?', de: 'Wie viel Obst hast du gekauft?', form: 'quanta' },
+    { it: 'Quanto pesa la tua valigia?', de: 'Wie viel wiegt dein Koffer?' },
+  ] },
+  { wort: 'costare', saetze: [
+    { it: 'Quanto costano le mele?', de: 'Wie viel kosten die Äpfel?', form: 'costano' },
+    { it: 'Il biglietto costa dieci euro.', de: 'Die Fahrkarte kostet zehn Euro.', form: 'costa' },
+    { it: 'Al supermercato la frutta costa meno.', de: 'Im Supermarkt kostet das Obst weniger.', auch: ['Das Obst kostet im Supermarkt weniger.'], form: 'costa' },
+    { it: 'La camera può costare molto.', de: 'Das Zimmer kann viel kosten.' },
+    { it: 'Il viaggio è costato troppo.', de: 'Die Reise hat zu viel gekostet.', form: 'costato' },
+  ] },
+  { wort: 'il prezzo', saetze: [
+    { it: 'Il prezzo è giusto.', de: 'Der Preis ist in Ordnung.' },
+    { it: 'Il prezzo della camera è troppo alto.', de: 'Der Preis für das Zimmer ist zu hoch.' },
+    { it: 'I prezzi sono molto alti.', de: 'Die Preise sind sehr hoch.', form: 'prezzi' },
+    { it: 'La colazione è nel prezzo.', de: 'Das Frühstück ist im Preis enthalten.' },
+    { it: 'In questo negozio i prezzi sono bassi.', de: 'In diesem Geschäft sind die Preise niedrig.', auch: ['Die Preise sind in diesem Geschäft niedrig.', 'Die Preise in diesem Geschäft sind niedrig.'], form: 'prezzi' },
+  ] },
+  { wort: 'vendere', saetze: [
+    { it: 'Mio zio vende la frutta al mercato.', de: 'Mein Onkel verkauft Obst auf dem Markt.', auch: ['Mein Onkel verkauft auf dem Markt Obst.'], form: 'vende' },
+    { it: 'Vendete anche i francobolli?', de: 'Verkauft ihr auch Briefmarken?', form: 'vendete' },
+    { it: 'Voglio vendere la mia macchina.', de: 'Ich will mein Auto verkaufen.' },
+    { it: 'Abbiamo venduto la casa al mare.', de: 'Wir haben das Haus am Meer verkauft.', form: 'venduto' },
+    { it: 'Vendo la bicicletta perché è troppo piccola.', de: 'Ich verkaufe das Fahrrad, weil es zu klein ist.', form: 'vendo' },
+  ] },
+  // Päckchen 4
+  { wort: 'la patata', saetze: [
+    { it: 'Le patate sono nel forno.', de: 'Die Kartoffeln sind im Ofen.', form: 'patate' },
+    { it: 'Vorrei due chili di patate.', de: 'Ich möchte zwei Kilo Kartoffeln.', form: 'patate' },
+    { it: 'La patata è ancora dura.', de: 'Die Kartoffel ist noch hart.' },
+    { it: 'Mangiamo il pollo con le patate.', de: 'Wir essen das Hähnchen mit Kartoffeln.', form: 'patate' },
+    { it: 'Taglia la patata a pezzi.', de: 'Schneide die Kartoffel in Stücke.' },
+  ] },
+  { wort: 'la cipolla', saetze: [
+    { it: 'Taglio la cipolla e piango sempre.', de: 'Ich schneide die Zwiebel und weine immer.', formen: { piango: 'piangere' } },
+    { it: 'Metti la cipolla nella padella.', de: 'Gib die Zwiebel in die Pfanne.', formen: { metti: 'mettere' } },
+    { it: 'Compra anche tre cipolle!', de: 'Kauf auch drei Zwiebeln!', form: 'cipolle' },
+    { it: 'Non mi piacciono le cipolle.', de: 'Ich mag keine Zwiebeln.', form: 'cipolle' },
+    { it: 'Nella ricetta c’è una cipolla.', de: 'Im Rezept ist eine Zwiebel.' },
+  ] },
+  { wort: 'il formaggio', saetze: [
+    { it: 'Vorrei un pezzo di formaggio.', de: 'Ich möchte ein Stück Käse.' },
+    { it: 'Questo formaggio è buonissimo!', de: 'Dieser Käse ist sehr lecker!' },
+    { it: 'Prendo un panino con il formaggio.', de: 'Ich nehme ein Brötchen mit Käse.' },
+    { it: 'Vuoi un po’ di formaggio sulla pasta?', de: 'Möchtest du ein bisschen Käse auf die Nudeln?', auch: ['Möchtest du auf die Nudeln ein bisschen Käse?'] },
+    { it: 'Il formaggio è nel frigorifero.', de: 'Der Käse ist im Kühlschrank.' },
+  ] },
+  { wort: 'buono', saetze: [
+    { it: 'Questo vino è molto buono.', de: 'Dieser Wein ist sehr gut.' },
+    { it: 'La torta è buona!', de: 'Der Kuchen ist gut!', form: 'buona' },
+    { it: 'Conosco un buon ristorante.', de: 'Ich kenne ein gutes Restaurant.', form: 'buon', formen: { conosco: 'conoscere' } },
+    { it: 'Le tue torte sono sempre buone.', de: 'Deine Kuchen sind immer gut.', form: 'buone' },
+    { it: 'I pomodori del mercato sono buoni.', de: 'Die Tomaten vom Markt sind gut.', form: 'buoni' },
+  ] },
+  // Päckchen 5
+  { wort: 'chiedere', saetze: [
+    { it: 'Chiedo il prezzo al commesso.', de: 'Ich frage den Verkäufer nach dem Preis.', form: 'chiedo' },
+    { it: 'Posso chiedere una cosa?', de: 'Kann ich etwas fragen?' },
+    { it: 'Mio padre chiede il conto al cameriere.', de: 'Mein Vater bittet den Kellner um die Rechnung.', form: 'chiede' },
+    { it: 'Ho chiesto la strada a una signora.', de: 'Ich habe eine Frau nach dem Weg gefragt.', form: 'chiesto', formen: { chiesto: 'chiedere' } },
+    { it: 'Perché non chiedi alla nonna?', de: 'Warum fragst du nicht die Oma?', auch: ['Warum fragst du die Oma nicht?'], form: 'chiedi' },
+  ] },
+  { wort: 'il resto', saetze: [
+    { it: 'Ecco il resto, signora.', de: 'Hier ist das Wechselgeld, gnädige Frau.' },
+    { it: 'Il resto non è giusto.', de: 'Das Wechselgeld stimmt nicht.' },
+    { it: 'Scusi, dov’è il mio resto?', de: 'Entschuldigung, wo ist mein Wechselgeld?' },
+    { it: 'Il resto è per il cameriere.', de: 'Das Wechselgeld ist für den Kellner.' },
+    { it: 'Mangiamo il resto della torta domani.', de: 'Wir essen den Rest vom Kuchen morgen.', auch: ['Wir essen morgen den Rest vom Kuchen.', 'Morgen essen wir den Rest vom Kuchen.', 'Den Rest vom Kuchen essen wir morgen.'] },
+  ] },
+  { wort: 'suo', saetze: [
+    { it: 'Il signore cerca il suo cane.', de: 'Der Herr sucht seinen Hund.' },
+    { it: 'Anna parla con suo fratello.', de: 'Anna spricht mit ihrem Bruder.' },
+    { it: 'Mio marito va al mercato con sua madre.', de: 'Mein Mann geht mit seiner Mutter auf den Markt.', auch: ['Mein Mann geht auf den Markt mit seiner Mutter.'], form: 'sua' },
+    { it: 'Mia nonna cerca sempre i suoi occhiali.', de: 'Meine Oma sucht immer ihre Brille.', form: 'suoi' },
+    { it: 'Mio nonno ama le sue piante.', de: 'Mein Opa liebt seine Pflanzen.', form: 'sue' },
+  ] },
+  { wort: 'allora', saetze: [
+    { it: 'Allora, cosa prendiamo?', de: 'Also, was nehmen wir?' },
+    { it: 'Sei stanco? Allora andiamo a casa.', de: 'Bist du müde? Dann gehen wir nach Hause.' },
+    { it: 'Allora a domani!', de: 'Dann bis morgen!' },
+    { it: 'Piove? Allora prendo l’ombrello.', de: 'Regnet es? Dann nehme ich den Regenschirm.' },
+    { it: 'Va bene, allora prendo un chilo di patate.', de: 'In Ordnung, dann nehme ich ein Kilo Kartoffeln.' },
+  ] },
+];

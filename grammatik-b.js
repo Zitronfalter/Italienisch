@@ -33,6 +33,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Ich werde eine Wohnung suchen.', it: 'Cercherò un appartamento', extra: ['cercarò', 'cerco'] },
       { art: 'luecke', de: 'Werdet ihr Zeit haben?', satz: '___ tempo? (avere)', loesung: 'avrete' },
       { art: 'kacheln', de: 'Sie (Mehrzahl) werden spät kommen.', it: 'Verranno tardi', extra: ['veniranno', 'verrà'] },
+      { art: 'luecke', de: 'Heute Abend esse ich zu Hause.', satz: 'Stasera ___ a casa. (mangiare)', loesung: 'mangerò' },
+      { art: 'luecke', de: 'Nächste Woche haben wir viel zu tun.', satz: 'La settimana prossima ___ molto da fare. (avere, noi)', loesung: 'avremo' },
+      { art: 'kacheln', de: 'Morgen wird es regnen.', it: 'Domani pioverà', extra: ['piove', 'pioverò'] },
+      { art: 'luecke', de: 'Meine Eltern kommen am Sonntag.', satz: 'I miei genitori ___ domenica. (venire)', loesung: 'verranno' },
+      { art: 'luecke', de: 'Was wirst du im Sommer machen?', satz: 'Che cosa ___ in estate? (fare)', loesung: 'farai' },
+      { art: 'kacheln', de: 'Ich werde einen neuen Computer kaufen.', it: 'Comprerò un computer nuovo', extra: ['compro', 'comprerà'] },
+      { art: 'luecke', de: 'Wann werdet ihr abreisen?', satz: 'Quando ___? (partire, voi)', loesung: 'partirete' },
+      { art: 'kacheln', de: 'Wir werden müde sein.', it: 'Saremo stanchi', extra: ['siamo', 'saranno'] },
     ],
     zusatz: {
       tipp: [
@@ -80,6 +88,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Was würdest du machen?', it: 'Che cosa faresti', extra: ['farai', 'fai'] },
       { art: 'luecke', de: 'Sie (Mehrzahl) würden gern reisen.', satz: '___ viaggiare. (volere)', loesung: 'vorrebbero' },
       { art: 'kacheln', de: 'Das wäre schön.', it: 'Sarebbe bello', extra: ['sarà', 'sarei'] },
+      { art: 'luecke', de: 'Ich würde gern ein Eis essen.', satz: '___ volentieri un gelato. (mangiare)', loesung: 'mangerei' },
+      { art: 'luecke', de: 'Könntest du das Fenster schließen?', satz: '___ chiudere la finestra? (potere, tu)', loesung: 'potresti' },
+      { art: 'kacheln', de: 'Wir würden gern in Rom wohnen.', it: 'Vorremmo abitare a Roma', extra: ['vogliamo', 'vorremo'] },
+      { art: 'luecke', de: 'Ihr solltet mehr schlafen.', satz: '___ dormire di più. (dovere, voi)', loesung: 'dovreste' },
+      { art: 'luecke', de: 'An deiner Stelle würde ich den Zug nehmen.', satz: 'Al posto tuo ___ il treno. (prendere)', loesung: 'prenderei' },
+      { art: 'kacheln', de: 'Es wäre besser, zu Hause zu bleiben.', it: 'Sarebbe meglio restare a casa', extra: ['sarà', 'è'] },
+      { art: 'luecke', de: 'Hätten Sie einen Tisch für zwei?', satz: '___ un tavolo per due? (avere, Lei)', loesung: 'avrebbe' },
+      { art: 'kacheln', de: 'Meinem Bruder würde diese Musik gefallen.', it: 'A mio fratello piacerebbe questa musica', extra: ['piacerebbero', 'piacerà'] },
     ],
     zusatz: {
       tipp: [
@@ -127,6 +143,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Ich warte gerade auf den Bus.', it: "Sto aspettando l'autobus", extra: ['aspetto', 'stai'] },
       { art: 'luecke', de: 'Er las gerade, als ich anrief.', satz: 'Stava ___ quando ho chiamato. (leggere)', loesung: 'leggendo' },
       { art: 'kacheln', de: 'Was sagst du da gerade?', it: 'Che cosa stai dicendo', extra: ['facendo', 'dici'] },
+      { art: 'luecke', de: 'Ich trinke gerade einen Kaffee.', satz: 'Sto ___ un caffè. (bere)', loesung: 'bevendo' },
+      { art: 'luecke', de: 'Wir warten gerade auf den Zug.', satz: '___ aspettando il treno. (stare, noi)', loesung: 'stiamo' },
+      { art: 'kacheln', de: 'Mein Vater kocht gerade.', it: 'Mio padre sta cucinando', extra: ['cucina', 'stando'] },
+      { art: 'luecke', de: 'Mein Bruder liest gerade ein Buch.', satz: 'Mio fratello sta ___ un libro. (leggere)', loesung: 'leggendo' },
+      { art: 'luecke', de: 'Es regnet gerade.', satz: 'Sta ___. (piovere)', loesung: 'piovendo' },
+      { art: 'kacheln', de: 'Ich schrieb gerade eine Nachricht.', it: 'Stavo scrivendo un messaggio', extra: ['sto', 'scrivo'] },
+      { art: 'luecke', de: 'Die Kinder spielen gerade im Garten.', satz: 'I bambini ___ giocando in giardino. (stare)', loesung: 'stanno' },
+      { art: 'kacheln', de: 'Ich gehe gerade aus dem Haus.', it: 'Sto uscendo di casa', extra: ['esco', 'stai'] },
     ],
     zusatz: {
       tipp: [
@@ -172,6 +196,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Ich sage es dir morgen.', it: 'Te lo dico domani', extra: ['ti', 'glielo'] },
       { art: 'luecke', de: 'Die Schlüssel? Gibst du sie mir?', satz: 'Le chiavi? Me ___ dai?', loesung: 'le' },
       { art: 'kacheln', de: 'Ich sage es ihm sofort.', it: 'Glielo dico subito', extra: ['gli', 'lo'] },
+      { art: 'luecke', de: 'Den Schlüssel? Ich gebe ihn dir sofort.', satz: 'La chiave? ___ la do subito. (dir)', loesung: 'te' },
+      { art: 'luecke', de: 'Das Buch? Marco gibt es mir morgen.', satz: 'Il libro? Marco ___ lo dà domani. (mir)', loesung: 'me' },
+      { art: 'kacheln', de: 'Ich bringe es dir heute Abend.', it: 'Te lo porto stasera', extra: ['ti', 'me'] },
+      { art: 'luecke', de: 'Den Ring? Ich schenke ihn ihr.', satz: "L'anello? ___ regalo. (ihn ihr)", loesung: 'glielo' },
+      { art: 'luecke', de: 'Die Bücher? Wir schicken sie ihm.', satz: 'I libri? ___ mandiamo. (sie ihm)', loesung: 'glieli' },
+      { art: 'kacheln', de: 'Kannst du es uns sagen?', it: 'Ce lo puoi dire', extra: ['ci', 've'] },
+      { art: 'luecke', de: 'Die Rechnung? Ich bringe sie euch sofort.', satz: 'Il conto? ___ lo porto subito. (euch)', loesung: 've' },
+      { art: 'kacheln', de: 'Es gibt zwei davon.', it: 'Ce ne sono due', extra: ['ci', 'lo'] },
     ],
     zusatz: {
       tipp: [
@@ -220,6 +252,14 @@ KAPITEL.push(
       { art: 'luecke', de: 'Warst du schon in Neapel? Ja, ich war schon dort.', satz: 'Sì, ___ sono già stata.', loesung: 'ci' },
       { art: 'luecke', de: 'Wie viel Brühe? Ich nehme einen Liter (davon).', satz: 'Quanto brodo? ___ uso un litro.', loesung: 'ne' },
       { art: 'kacheln', de: 'Ich brauche zwanzig Minuten.', it: 'Ci metto venti minuti', extra: ['ne', 'vuole'] },
+      { art: 'luecke', de: 'Gehst du ins Kino? Nein, ich gehe nicht hin.', satz: 'Vai al cinema? No, non ___ vado.', loesung: 'ci' },
+      { art: 'luecke', de: 'Möchten Sie Brot? Ja, ich nehme ein Kilo davon.', satz: 'Vuole il pane? Sì, ___ prendo un chilo.', loesung: 'ne' },
+      { art: 'kacheln', de: 'Man braucht drei Tomaten.', it: 'Ci vogliono tre pomodori', extra: ['vuole', 'ne'] },
+      { art: 'luecke', de: 'Man braucht viel Zeit.', satz: 'Ci ___ molto tempo. (volere)', loesung: 'vuole' },
+      { art: 'luecke', de: 'Wir sprechen morgen darüber.', satz: '___ parliamo domani.', loesung: 'ne' },
+      { art: 'kacheln', de: 'Wir fahren jedes Jahr hin.', it: 'Ci andiamo ogni anno', extra: ['ne', 'lo'] },
+      { art: 'luecke', de: 'Wie lange brauchst du? Ich brauche eine Stunde.', satz: "Quanto tempo ci metti? ___ metto un'ora.", loesung: 'ci' },
+      { art: 'kacheln', de: 'Ich habe vier davon.', it: 'Ne ho quattro', extra: ['ci', 'li'] },
     ],
     zusatz: {
       tipp: [
@@ -266,6 +306,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Sie (Mehrzahl) waren schon nach Hause zurückgekehrt.', it: 'Erano già tornati a casa', extra: ['sono', 'avevano'] },
       { art: 'luecke', de: 'Hattest du ihn schon kennengelernt?', satz: "L'___ già conosciuto? (avere)", loesung: 'avevi' },
       { art: 'kacheln', de: 'Ich war noch nie in Mailand gewesen.', it: 'Non ero mai stata a Milano', extra: ['avevo', 'sono'] },
+      { art: 'luecke', de: 'Ich war müde, weil ich viel gearbeitet hatte.', satz: 'Ero stanca perché ___ lavorato molto. (avere)', loesung: 'avevo' },
+      { art: 'luecke', de: 'Als wir angekommen sind, hatte der Film schon begonnen.', satz: 'Quando siamo arrivati, il film ___ già iniziato. (essere)', loesung: 'era' },
+      { art: 'kacheln', de: 'Sie hatten schon das Abendessen gemacht.', it: 'Avevano già preparato la cena', extra: ['hanno', 'erano'] },
+      { art: 'luecke', de: 'Anna war noch nie nach Rom gefahren.', satz: 'Anna non era mai ___ a Roma. (andare)', loesung: 'andata' },
+      { art: 'luecke', de: 'Ihr hattet das Haus schon verkauft.', satz: '___ già venduto la casa. (avere, voi)', loesung: 'avevate' },
+      { art: 'kacheln', de: 'Mein Bruder war schon weggegangen.', it: 'Mio fratello era già uscito', extra: ['aveva', 'è'] },
+      { art: 'luecke', de: 'Ich hatte die Schlüssel vergessen.', satz: 'Avevo ___ le chiavi. (dimenticare)', loesung: 'dimenticato' },
+      { art: 'kacheln', de: 'Wir hatten schon bezahlt.', it: 'Avevamo già pagato', extra: ['abbiamo', 'eravamo'] },
     ],
     zusatz: {
       tipp: [
@@ -313,6 +361,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Ich will, dass du bleibst.', it: 'Voglio che tu resti', extra: ['resta', 'restare'] },
       { art: 'luecke', de: 'Ich glaube nicht, dass sie (Mehrzahl) es verstehen.', satz: 'Non credo che lo ___. (capire)', loesung: 'capiscano' },
       { art: 'kacheln', de: 'Es ist nötig, dass wir die Umwelt schützen.', it: "È necessario che proteggiamo l'ambiente", extra: ['proteggere', 'proteggono'] },
+      { art: 'luecke', de: 'Ich glaube, dass Anna Hunger hat.', satz: 'Credo che Anna ___ fame. (avere)', loesung: 'abbia' },
+      { art: 'luecke', de: 'Ich hoffe, dass das Wetter schön ist.', satz: 'Spero che il tempo ___ bello. (essere)', loesung: 'sia' },
+      { art: 'kacheln', de: 'Ich denke, dass Marco in Rom arbeitet.', it: 'Penso che Marco lavori a Roma', extra: ['lavora', 'lavorare'] },
+      { art: 'luecke', de: 'Ich will, dass du mit mir kommst.', satz: 'Voglio che tu ___ con me. (venire)', loesung: 'venga' },
+      { art: 'luecke', de: 'Es scheint, dass sie müde sind.', satz: 'Sembra che ___ stanchi. (essere, loro)', loesung: 'siano' },
+      { art: 'kacheln', de: 'Ich hoffe, dass es dir gut geht.', it: 'Spero che tu stia bene', extra: ['stai', 'sia'] },
+      { art: 'luecke', de: 'Es ist wichtig, dass ihr viel schlaft.', satz: 'È importante che voi ___ molto. (dormire)', loesung: 'dormiate' },
+      { art: 'kacheln', de: 'Ich glaube nicht, dass er alles sagt.', it: 'Non credo che dica tutto', extra: ['dice', 'dire'] },
     ],
     zusatz: {
       tipp: [
@@ -359,6 +415,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Die Straßen wurden geschlossen.', it: 'Le strade sono state chiuse', extra: ['chiusi', 'hanno'] },
       { art: 'luecke', de: 'Der Artikel wurde von vielen Leuten gelesen.', satz: "L'articolo è stato letto ___ molte persone.", loesung: 'da' },
       { art: 'kacheln', de: 'Das Theater wird nächstes Jahr eröffnet.', it: "Il teatro sarà aperto l'anno prossimo", extra: ['è', 'aperta'] },
+      { art: 'luecke', de: 'Der Brief wurde gestern geschrieben.', satz: 'La lettera è stata ___ ieri. (scrivere)', loesung: 'scritta' },
+      { art: 'luecke', de: 'Die Häuser wurden im Jahr 1900 gebaut.', satz: 'Le case ___ state costruite nel 1900. (essere)', loesung: 'sono' },
+      { art: 'kacheln', de: 'Das Museum wurde gestern geschlossen.', it: 'Il museo è stato chiuso ieri', extra: ['ha', 'chiusa'] },
+      { art: 'luecke', de: 'Der Kuchen wurde von meiner Oma gemacht.', satz: 'La torta è stata fatta ___ mia nonna.', loesung: 'da' },
+      { art: 'luecke', de: 'Die Fenster werden jeden Tag geöffnet.', satz: 'Le finestre ___ aperte ogni giorno. (venire)', loesung: 'vengono' },
+      { art: 'kacheln', de: 'Die Bücher wurden verkauft.', it: 'I libri sono stati venduti', extra: ['hanno', 'vendute'] },
+      { art: 'luecke', de: 'Das Auto wird morgen verkauft werden.', satz: 'La macchina ___ venduta domani. (essere)', loesung: 'sarà' },
+      { art: 'kacheln', de: 'Das Bild wurde von einem Maler gemalt.', it: 'Il quadro è stato dipinto da un pittore', extra: ['di', 'ha'] },
     ],
     zusatz: {
       tipp: [
@@ -404,6 +468,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Wenn ein Gewitter kommt, gehen wir zur Hütte.', it: 'Se arriva un temporale, andiamo al rifugio', extra: ['vanno', 'alla'] },
       { art: 'luecke', de: 'Wenn ihr den Weg nehmt, seht ihr den Gipfel.', satz: 'Se prendete il sentiero, ___ la cima. (vedere)', loesung: 'vedete', auch: ['vedrete'] },
       { art: 'kacheln', de: 'Nimm den Regenschirm, wenn es regnet.', it: "Prendi l'ombrello se piove", extra: ['prende', 'piova'] },
+      { art: 'luecke', de: 'Wenn du müde bist, geh ins Bett!', satz: 'Se ___ stanco, vai a letto! (essere)', loesung: 'sei' },
+      { art: 'luecke', de: 'Wenn ich Zeit haben werde, werde ich dir schreiben.', satz: 'Se avrò tempo, ti ___. (scrivere)', loesung: 'scriverò' },
+      { art: 'kacheln', de: 'Wenn du willst, essen wir zusammen.', it: 'Se vuoi, mangiamo insieme', extra: ['vorresti', 'mangerebbe'] },
+      { art: 'luecke', de: 'Wenn der Zug spät kommt, nehmen wir ein Taxi.', satz: 'Se il treno arriva tardi, ___ un taxi. (prendere, noi)', loesung: 'prendiamo' },
+      { art: 'luecke', de: 'Wenn ihr Durst habt, trinkt Wasser!', satz: "Se avete sete, ___ l'acqua! (bere, voi)", loesung: 'bevete' },
+      { art: 'kacheln', de: 'Wenn es schneit, bleibe ich zu Hause.', it: 'Se nevica, resto a casa', extra: ['nevicare', 'restare'] },
+      { art: 'luecke', de: 'Wenn du nicht isst, wirst du Hunger haben.', satz: 'Se non mangi, ___ fame. (avere)', loesung: 'avrai' },
+      { art: 'kacheln', de: 'Wenn du Marco siehst, ruf sofort an!', it: 'Se vedi Marco, chiama subito', extra: ['vede', 'chiami'] },
     ],
     zusatz: {
       tipp: [
@@ -450,6 +522,14 @@ KAPITEL.push(
       { art: 'luecke', de: 'Das Geld? Nimm es!', satz: 'I soldi? ___!', loesung: 'prendili' },
       { art: 'luecke', de: 'Geben Sie mir bitte den Kassenbon!', satz: 'Mi ___ lo scontrino, per favore! (dare)', loesung: 'dia' },
       { art: 'kacheln', de: 'Schick es mir morgen!', it: 'Mandamelo domani', extra: ['mandami', 'lo'] },
+      { art: 'luecke', de: 'Gib mir die Schlüssel! (du)', satz: '___ le chiavi! (dare + mi)', loesung: 'dammi' },
+      { art: 'luecke', de: 'Mach mir einen Kaffee, bitte! (du)', satz: '___ un caffè, per favore! (fare + mi)', loesung: 'fammi' },
+      { art: 'kacheln', de: 'Hören Sie mir zu, bitte!', it: 'Mi ascolti, per favore', extra: ['ascolta', 'ascoltami'] },
+      { art: 'luecke', de: 'Den Brief? Schreib ihn! (du)', satz: 'La lettera? ___! (scrivere + la)', loesung: 'scrivila' },
+      { art: 'luecke', de: 'Entschuldigen Sie, nehmen Sie die erste Straße!', satz: 'Scusi, ___ la prima strada! (prendere, Lei)', loesung: 'prenda' },
+      { art: 'kacheln', de: 'Sag mir alles!', it: 'Dimmi tutto', extra: ['mi', 'dica'] },
+      { art: 'luecke', de: 'Die Tasche? Nimm sie! (du)', satz: 'La borsa? ___! (prendere + la)', loesung: 'prendila' },
+      { art: 'kacheln', de: 'Geben Sie mir den Pass, bitte!', it: 'Mi dia il passaporto, per favore', extra: ['dammi', 'dai'] },
     ],
     zusatz: {
       tipp: [
@@ -500,6 +580,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Was würdest du machen, wenn du eine Million hättest?', it: 'Che cosa faresti se avessi un milione', extra: ['avresti', 'hai'] },
       { art: 'luecke', de: 'Wenn er Italienisch spräche, würde er alles verstehen.', satz: 'Se ___ italiano, capirebbe tutto. (parlare)', loesung: 'parlasse' },
       { art: 'kacheln', de: 'Wenn doch Sommer wäre!', it: 'Magari fosse estate', extra: ['è', 'sarebbe'] },
+      { art: 'luecke', de: 'Wenn ich du wäre, würde ich mehr schlafen.', satz: 'Se ___ in te, dormirei di più. (essere)', loesung: 'fossi' },
+      { art: 'luecke', de: 'Wenn wir ein Auto hätten, würden wir ans Meer fahren.', satz: 'Se ___ una macchina, andremmo al mare. (avere, noi)', loesung: 'avessimo' },
+      { art: 'kacheln', de: 'Wenn ich könnte, würde ich in Italien wohnen.', it: 'Se potessi, abiterei in Italia', extra: ['posso', 'potrei'] },
+      { art: 'luecke', de: 'Wenn du mehr lesen würdest, wüsstest du mehr.', satz: 'Se ___ di più, sapresti di più. (leggere)', loesung: 'leggessi' },
+      { art: 'luecke', de: 'Ich wollte, dass Marco kommt.', satz: 'Volevo che Marco ___. (venire)', loesung: 'venisse' },
+      { art: 'kacheln', de: 'Ich dachte, dass du müde bist.', it: 'Pensavo che tu fossi stanco', extra: ['sei', 'saresti'] },
+      { art: 'luecke', de: 'Wenn sie Zeit hätten, würden sie uns helfen.', satz: 'Se ___ tempo, ci aiuterebbero. (avere, loro)', loesung: 'avessero' },
+      { art: 'kacheln', de: 'Wenn es nicht regnen würde, würde ich rausgehen.', it: 'Se non piovesse, uscirei', extra: ['piove', 'uscirò'] },
     ],
     zusatz: {
       tipp: [
@@ -546,6 +634,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Ich hätte gern eine Pizza gegessen.', it: 'Avrei mangiato volentieri una pizza', extra: ['mangerei', 'ho'] },
       { art: 'luecke', de: 'Der Dieb soll durch das Fenster geflohen sein.', satz: 'Il ladro ___ scappato dalla finestra. (essere)', loesung: 'sarebbe' },
       { art: 'kacheln', de: 'Sie (Mehrzahl) hätten es wissen müssen.', it: 'Avrebbero dovuto saperlo', extra: ['dovrebbero', 'avevano'] },
+      { art: 'luecke', de: 'Ich hätte gern ein Eis gegessen.', satz: 'Avrei ___ volentieri un gelato. (mangiare)', loesung: 'mangiato' },
+      { art: 'luecke', de: 'Wir hätten das Haus kaufen können.', satz: '___ potuto comprare la casa. (avere, noi)', loesung: 'avremmo' },
+      { art: 'kacheln', de: 'Ich wäre gern nach Rom gefahren.', it: 'Sarei andata volentieri a Roma', extra: ['avrei', 'sarò'] },
+      { art: 'luecke', de: 'Du hättest es mir sagen sollen.', satz: 'Avresti ___ dirmelo. (dovere)', loesung: 'dovuto' },
+      { art: 'luecke', de: 'Ihr hättet den Zug nehmen sollen.', satz: '___ dovuto prendere il treno. (avere, voi)', loesung: 'avreste' },
+      { art: 'kacheln', de: 'Anna wäre zu Hause geblieben.', it: 'Anna sarebbe restata a casa', extra: ['avrebbe', 'sarà'] },
+      { art: 'luecke', de: 'Sie sagte, dass sie angerufen hätte.', satz: 'Ha detto che ___ chiamato. (avere)', loesung: 'avrebbe' },
+      { art: 'kacheln', de: 'Ich hätte dieses Bild gekauft.', it: 'Avrei comprato questo quadro', extra: ['ho', 'sarei'] },
     ],
     zusatz: {
       tipp: [
@@ -592,6 +688,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Ich glaube nicht, dass sie es verstanden haben.', it: "Non credo che l'abbiano capito", extra: ['hanno', 'abbia'] },
       { art: 'luecke', de: 'Wir sind froh, dass ihr gekommen seid.', satz: 'Siamo contenti che ___ venuti. (essere)', loesung: 'siate' },
       { art: 'kacheln', de: 'Es scheint, dass der Dieb geflohen ist.', it: 'Sembra che il ladro sia scappato', extra: ['è', 'abbia'] },
+      { art: 'luecke', de: 'Ich glaube, dass Marco alles gegessen hat.', satz: 'Credo che Marco ___ mangiato tutto. (avere)', loesung: 'abbia' },
+      { art: 'luecke', de: 'Ich hoffe, dass die Freunde gut angekommen sind.', satz: 'Spero che gli amici ___ arrivati bene. (essere)', loesung: 'siano' },
+      { art: 'kacheln', de: 'Ich denke, dass Anna nach Hause gegangen ist.', it: 'Penso che Anna sia andata a casa', extra: ['abbia', 'è'] },
+      { art: 'luecke', de: 'Es scheint, dass sie das Haus verkauft haben.', satz: 'Sembra che abbiano ___ la casa. (vendere)', loesung: 'venduto' },
+      { art: 'luecke', de: 'Ich bin froh, dass du gekommen bist.', satz: 'Sono contenta che tu ___ venuto. (essere)', loesung: 'sia' },
+      { art: 'kacheln', de: 'Ich glaube nicht, dass sie den Brief gelesen hat.', it: 'Non credo che abbia letto la lettera', extra: ['ha', 'sia'] },
+      { art: 'luecke', de: 'Es ist möglich, dass ihr den Schlüssel verloren habt.', satz: 'È possibile che ___ perso la chiave. (avere, voi)', loesung: 'abbiate' },
+      { art: 'kacheln', de: 'Ich denke, dass es geregnet hat.', it: 'Penso che abbia piovuto', extra: ['ha', 'piova'] },
     ],
     zusatz: {
       tipp: [
@@ -638,6 +742,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Dante wurde in Florenz geboren.', it: 'Dante nacque a Firenze', extra: ['nato', 'è'] },
       { art: 'luecke', de: 'Sie (Mehrzahl) hatten viel Glück.', satz: '___ molta fortuna. (avere)', loesung: 'ebbero' },
       { art: 'kacheln', de: 'Die Pizza wurde berühmt.', it: 'La pizza diventò famosa', extra: ['diventa', 'è'] },
+      { art: 'luecke', de: 'Der König aß die Pizza.', satz: 'Il re ___ la pizza. (mangiare)', loesung: 'mangiò' },
+      { art: 'luecke', de: 'Die Gäste sangen die ganze Nacht.', satz: 'Gli ospiti ___ tutta la notte. (cantare)', loesung: 'cantarono' },
+      { art: 'kacheln', de: 'Der alte Mann ging nach Rom.', it: 'Il vecchio andò a Roma', extra: ['va', 'andava'] },
+      { art: 'luecke', de: 'Dann schloss sie die Tür und ging.', satz: 'Poi chiuse la porta e ___. (partire)', loesung: 'partì' },
+      { art: 'luecke', de: 'Die Kinder hatten Angst.', satz: 'I bambini ___ paura. (avere)', loesung: 'ebbero' },
+      { art: 'kacheln', de: 'Die Königin sagte nichts.', it: 'La regina non disse niente', extra: ['dice', 'detto'] },
+      { art: 'luecke', de: 'Der Junge machte die Tür auf und sah das Meer.', satz: 'Il ragazzo aprì la porta e ___ il mare. (vedere)', loesung: 'vide' },
+      { art: 'kacheln', de: 'Sie waren glücklich.', it: 'Furono felici', extra: ['sono', 'fu'] },
     ],
     zusatz: {
       tipp: [
@@ -685,6 +797,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Er erklärte, dass er dort arbeite.', it: 'Ha spiegato che lavorava lì', extra: ['qui', 'lavora'] },
       { art: 'luecke', de: '„Wir werden ein Restaurant eröffnen.“ → Sie sagten, sie würden eins eröffnen.', satz: 'Hanno detto che ___ aperto un ristorante. (avere)', loesung: 'avrebbero' },
       { art: 'kacheln', de: 'Sie fragte, ob ich Hunger hätte.', it: 'Ha chiesto se avevo fame', extra: ['ho', 'che'] },
+      { art: 'luecke', de: 'Marco hat gesagt, dass er Hunger hat.', satz: 'Marco ha detto che ___ fame. (avere)', loesung: 'aveva' },
+      { art: 'luecke', de: 'Anna hat gesagt, dass sie in die Stadt gegangen war.', satz: 'Anna ha detto che ___ andata in città. (essere)', loesung: 'era' },
+      { art: 'kacheln', de: 'Er hat gesagt, dass er in Rom wohnt.', it: 'Ha detto che abitava a Roma', extra: ['abita', 'abiterà'] },
+      { art: 'luecke', de: 'Sie hat mich gefragt, wo ich arbeite.', satz: 'Mi ha chiesto dove ___. (lavorare)', loesung: 'lavoravo' },
+      { art: 'luecke', de: 'Der Arzt hat mir gesagt, ich soll im Bett bleiben.', satz: 'Il medico mi ha detto ___ restare a letto.', loesung: 'di' },
+      { art: 'kacheln', de: 'Sie hat gesagt, dass sie an jenem Tag keine Zeit hatte.', it: 'Ha detto che quel giorno non aveva tempo', extra: ['oggi', 'ha avuto'] },
+      { art: 'luecke', de: 'Luca hat gesagt, dass er mir helfen würde.', satz: 'Luca ha detto che mi ___ aiutato. (avere)', loesung: 'avrebbe' },
+      { art: 'kacheln', de: 'Er hat gefragt, ob ich müde bin.', it: 'Ha chiesto se ero stanco', extra: ['che', 'sono'] },
     ],
     zusatz: {
       tipp: [
@@ -729,6 +849,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Hätte ich das nur gewusst!', it: "Se l'avessi saputo", extra: ['avrei', 'sapessi'] },
       { art: 'luecke', de: 'Wenn es geregnet hätte, wären wir zu Hause geblieben.', satz: 'Se fosse ___, saremmo restati a casa. (piovere)', loesung: 'piovuto' },
       { art: 'kacheln', de: 'Was hättest du gemacht?', it: 'Che cosa avresti fatto', extra: ['faresti', 'avessi'] },
+      { art: 'luecke', de: 'Wenn ich Zeit gehabt hätte, hätte ich dich angerufen.', satz: 'Se avessi ___ tempo, ti avrei chiamato. (avere)', loesung: 'avuto' },
+      { art: 'luecke', de: 'Wenn du früher gekommen wärst, hättest du Anna gesehen.', satz: 'Se ___ arrivato prima, avresti visto Anna. (essere)', loesung: 'fossi' },
+      { art: 'kacheln', de: 'Wenn wir den Zug genommen hätten, wären wir schon zu Hause.', it: 'Se avessimo preso il treno, saremmo già a casa', extra: ['avremmo', 'abbiamo'] },
+      { art: 'luecke', de: 'Wenn es nicht geregnet hätte, wären wir ans Meer gefahren.', satz: 'Se non avesse piovuto, ___ andati al mare. (essere, noi)', loesung: 'saremmo' },
+      { art: 'luecke', de: 'Wenn ihr mehr gelernt hättet, hättet ihr alles verstanden.', satz: 'Se aveste studiato di più, ___ capito tutto. (avere, voi)', loesung: 'avreste' },
+      { art: 'kacheln', de: 'Wenn ich dich gesehen hätte, hätte ich dich gegrüßt.', it: 'Se ti avessi visto, ti avrei salutato', extra: ['avrei visto', 'ho'] },
+      { art: 'luecke', de: 'Wenn sie das Haus verkauft hätten, wären sie reich gewesen.', satz: 'Se ___ venduto la casa, sarebbero stati ricchi. (avere, loro)', loesung: 'avessero' },
+      { art: 'kacheln', de: 'Ohne dich hätte ich den Zug verpasst.', it: 'Senza di te avrei perso il treno', extra: ['avessi', 'sarei'] },
     ],
     zusatz: {
       tipp: [
@@ -775,6 +903,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Ich gehe aus, es sei denn, es regnet.', it: 'Esco a meno che non piova', extra: ['piove', 'senza'] },
       { art: 'luecke', de: 'Die Firma erlaubt Arbeit von zu Hause, damit die Angestellten Zeit sparen.', satz: "L'azienda permette il lavoro da casa affinché i dipendenti ___ tempo. (risparmiare)", loesung: 'risparmino' },
       { art: 'kacheln', de: 'Bevor ich hinausgehe, trinke ich einen Kaffee.', it: 'Prima di uscire bevo un caffè', extra: ['che', 'esca'] },
+      { art: 'luecke', de: 'Obwohl er müde ist, arbeitet er noch.', satz: 'Benché ___ stanco, lavora ancora. (essere)', loesung: 'sia' },
+      { art: 'luecke', de: 'Ich rufe dich an, bevor du aus dem Haus gehst.', satz: 'Ti chiamo prima che tu ___ di casa. (uscire)', loesung: 'esca' },
+      { art: 'kacheln', de: 'Ich gebe dir die Schlüssel, damit du die Tür öffnen kannst.', it: 'Ti do le chiavi affinché tu possa aprire la porta', extra: ['puoi', 'prima'] },
+      { art: 'luecke', de: 'Ich gehe ins Bett, ohne zu essen.', satz: 'Vado a letto ___ mangiare.', loesung: 'senza' },
+      { art: 'luecke', de: 'Wir fahren ans Meer, vorausgesetzt, dass das Wetter schön ist.', satz: 'Andiamo al mare purché il tempo ___ bello. (essere)', loesung: 'sia' },
+      { art: 'kacheln', de: 'Bevor du abreist, ruf mich an!', it: 'Prima di partire, chiamami', extra: ['che', 'parti'] },
+      { art: 'luecke', de: 'Obwohl sie wenig Zeit hat, liest sie viel.', satz: 'Benché ___ poco tempo, legge molto. (avere)', loesung: 'abbia' },
+      { art: 'kacheln', de: 'Er geht weg, ohne dass Anna es weiß.', it: 'Esce senza che Anna lo sappia', extra: ['sa', 'di'] },
     ],
     zusatz: {
       tipp: [
@@ -821,6 +957,14 @@ KAPITEL.push(
       { art: 'kacheln', de: 'Genua, dessen Pesto berühmt ist, liegt am Meer.', it: 'Genova, il cui pesto è famoso, è sul mare', extra: ['che', 'quale'] },
       { art: 'luecke', de: 'Die Pinienkerne, von denen wir sprechen, sind teuer.', satz: 'I pinoli dei ___ parliamo sono cari.', loesung: 'quali' },
       { art: 'kacheln', de: 'Wer Pesto liebt, muss nach Ligurien fahren.', it: 'Chi ama il pesto deve andare in Liguria', extra: ['che', 'cui'] },
+      { art: 'luecke', de: 'Wer viel liest, lernt viel.', satz: '___ legge molto, impara molto.', loesung: 'chi' },
+      { art: 'luecke', de: 'Das Mädchen, mit dem ich spreche, ist meine Kusine.', satz: 'La ragazza con la ___ parlo è mia cugina.', loesung: 'quale' },
+      { art: 'kacheln', de: 'Das, was du sagst, ist wahr.', it: 'Ciò che dici è vero', extra: ['chi', 'cui'] },
+      { art: 'luecke', de: 'Die Städte, in denen ich gewohnt habe, sind schön.', satz: 'Le città nelle ___ ho abitato sono belle.', loesung: 'quali' },
+      { art: 'luecke', de: 'Ich verstehe nicht, was er will.', satz: 'Non capisco ___ che vuole.', loesung: 'ciò' },
+      { art: 'kacheln', de: 'Marco, dessen Vater Arzt ist, wohnt in Rom.', it: 'Marco, il cui padre è medico, abita a Roma', extra: ['quale', 'che'] },
+      { art: 'luecke', de: 'Wer Hunger hat, kann schon essen.', satz: '___ ha fame può già mangiare.', loesung: 'chi' },
+      { art: 'kacheln', de: 'Der Freund, dem ich schreibe, wohnt in Mailand.', it: "L'amico al quale scrivo abita a Milano", extra: ['chi', 'che'] },
     ],
     zusatz: {
       tipp: [

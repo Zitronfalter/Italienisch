@@ -10,16 +10,16 @@
 
 ## ▶️ Nächster Schritt
 
-**Beispielsätze für Lektion 55** (ID `l14`): 5 Sätze zu jedem neuen Wort, wie in Lektion 54.
-- **Betrifft:** `saetze-a2.js` (hinten anhängen, Muster: `SAETZE.l13c`), `VERSION` in `sw.js`, dazu der Stand hier, in `CLAUDE.md` („bisher …“) und in `TODO.md` („Neue Sätze ansehen“).
+**Beispielsätze für B1, beginnend mit Lektion 77** (ID `l19`): 5 Sätze zu jedem neuen Wort, wie in A2 (A2 ist seit 23.12.2026 fertig).
+- **Betrifft:** neue Datei `saetze-b1.js` (Muster: `saetze-a2.js`; in `index.html`, `DATEIEN` in `sw.js` und `werkzeuge/test/laden.js` eintragen), `VERSION` in `sw.js`, dazu der Stand hier, in `CLAUDE.md` und in `TODO.md` („Neue Sätze ansehen“).
 - **Fertig, wenn:** `node werkzeuge/saetze-pruefen.js` 0 Fehler meldet und alle Tests grün sind.
-- **Tipps:** Namen am Satzanfang (Luca, Sara …) meldet die Prüfung als unbekannt – „Mio fratello …“ nehmen oder den Namen in die Mitte setzen. Meldet sie ein unbekanntes Wort, den Satz ändern, nicht mit `formen` verstecken.
+- **Tipps:** Namen am Satzanfang (Luca, Sara …) meldet die Prüfung als unbekannt – „Mio fratello …“ nehmen oder den Namen in die Mitte setzen. Meldet sie ein unbekanntes Wort, den Satz ändern. Mit `formen` nur echte Formen gelernter Wörter eintragen.
 
-**Danach:** Lektion 56 und weiter bis 76 (Ende A2), dann der Rest aus dem Plan „Ziel: wirklich B2“ unten.
+**Danach:** der Rest aus dem Plan „Ziel: wirklich B2“ unten.
 
 **Kleine offene Sache:** Der Test „Wortpaare der Lektion“ (`werkzeuge/test/hoeren.test.js`) schlägt in etwa 1 von 100 Läufen zufällig fehl, weil *prego* und *per favore* in Lektion 1 beide „bitte“ heißen. Dann einfach noch einmal laufen lassen; der Test sollte bei Gelegenheit angepasst werden.
 
-**Offen bei Zitronfalter:** Die Sätze ab Lektion 33 ansehen, ob sie natürlich klingen (siehe [TODO.md](TODO.md)). Lektion 46 bis 54 wurden noch nicht im Browser angesehen.
+**Offen bei Zitronfalter:** Die Sätze ab Lektion 33 ansehen, ob sie natürlich klingen (siehe [TODO.md](TODO.md)). Die Sätze ab Lektion 46 wurden im Browser nur in Stichproben angesehen.
 
 ---
 
@@ -124,7 +124,7 @@ Zitronfalters Ziel: am Ende echtes B2 können (ohne Zertifikat). Reihenfolge:
 | Nr. | Was | Warum | Stand |
 |---|---|---|:---:|
 | 1 | **Wörter fertig machen:** Etappe 4–6 für die B2-Lektionen (alle fertig, 6 = Lektion 142–149 am 23.12.), jetzt neue kurze Wort-Lektionen mit Texten | B2 braucht ca. 4 000 Wörter (jetzt 2 819; Etappe 6 fertig) | ⏳ |
-| 2 | **Beispielsätze für A2–B2** (5 Sätze pro neuem Wort, wie in A1) | Wörter sitzen erst im Satz | ⏳ – Lektion 33–54 fertig (23.12.), weiter mit 55 |
+| 2 | **Beispielsätze für A2–B2** (5 Sätze pro neuem Wort, wie in A1) | Wörter sitzen erst im Satz | ⏳ – A2 fertig: Lektion 33–76 (23.12.), weiter mit B1 ab 77 |
 | 3 | **Mehr Grammatik-Übungen** in den späten Kapiteln (Befehlsform, lo/la, congiuntivo …): 8 → 16–20 | Die schweren Kapitel hatten die wenigsten Übungen | ✅ – 23.12.: alle 26 Kapitel ab der Befehlsform haben 16 Übungen |
 | 4 | **Längere, echte Lesetexte B2** (Zeitungsartikel, Meinungstexte, Erzählungen) | B2 = auch lange Texte verstehen | ⬜ |
 | 5 | **Schreiben üben:** kurze freie Aufgaben (Beschwerde, Meinung …) mit Musterlösung und Checkliste zum Selbstprüfen | B2 = eigene Texte schreiben | ⬜ – erst ab B1 nötig |

@@ -11,6 +11,7 @@
 
 - [ ] **„Ähnliche Wörter“ ausprobieren** (App zweimal öffnen, dann Üben → „Ähnliche Wörter“): Welches Wort passt in den Satz? Danach steht da, wann man welches nimmt. In Lektionen kommt bei „Sicher?“ eine solche Aufgabe dazu. Helfen die Erklärungen? Fehlt dir ein Wortpaar, das du oft verwechselst? Dann Claude sagen.
 - [ ] **Neue Grammatik-Übungen ansehen** (ab Lektion 42, wenn du dort bist): Jedes Kapitel ab der Befehlsform hat jetzt 16 statt 8 Übungen. Klingt ein Satz komisch? Dann aufschreiben und Claude sagen.
+- [ ] **Neue Sätze in Lektion 77–88 ansehen** (Zukunft, Uni, Ausland, Traumhaus, Geld, Telefon, Büro – wenn du dort bist): je 5 Sätze zu jedem neuen Wort. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 48–76 ansehen** (Geschäfte, Restaurant, Kindheit, Wetter, Arzt, Backen, Haushalt, Umwelt, Computer – wenn du dort bist): je 5 Sätze zu jedem neuen Wort. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 47 ansehen** („Al mercato“ – wenn du dort bist): je 5 Sätze zu jedem neuen Wort. Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.
 - [ ] **Neue Sätze in Lektion 42–46 ansehen** („Spaghetti aglio e olio“, „Le verdure alla griglia“, „Le spezie“, „Che sapore ha?“, „Il risotto“ – wenn du dort bist): je 5 Sätze zu jedem neuen Wort, viele wie im Rezept (*taglia!*, *aggiungi!*). Klingen sie natürlich? Komische Sätze bitte aufschreiben und Claude sagen.

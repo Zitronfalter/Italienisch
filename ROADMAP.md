@@ -10,8 +10,8 @@
 
 ## ▶️ Nächster Schritt
 
-**Beispielsätze für B1, beginnend mit Lektion 77** (ID `l19`): 5 Sätze zu jedem neuen Wort, wie in A2 (A2 ist seit 23.12.2026 fertig).
-- **Betrifft:** neue Datei `saetze-b1.js` (Muster: `saetze-a2.js`; in `index.html`, `DATEIEN` in `sw.js` und `werkzeuge/test/laden.js` eintragen), `VERSION` in `sw.js`, dazu der Stand hier, in `CLAUDE.md` und in `TODO.md` („Neue Sätze ansehen“).
+**Beispielsätze für Lektion 89** (ID `l22`) **und weiter bis 117** (Ende B1): 5 Sätze zu jedem neuen Wort, wie in Lektion 77–88.
+- **Betrifft:** `saetze-b1.js` (hinten anhängen, Muster: `SAETZE.l21c`), `VERSION` in `sw.js`, dazu der Stand hier, in `CLAUDE.md` („bisher …“) und in `TODO.md` („Neue Sätze ansehen“).
 - **Fertig, wenn:** `node werkzeuge/saetze-pruefen.js` 0 Fehler meldet und alle Tests grün sind.
 - **Tipps:** Namen am Satzanfang (Luca, Sara …) meldet die Prüfung als unbekannt – „Mio fratello …“ nehmen oder den Namen in die Mitte setzen. Meldet sie ein unbekanntes Wort, den Satz ändern. Mit `formen` nur echte Formen gelernter Wörter eintragen.
 
@@ -124,7 +124,7 @@ Zitronfalters Ziel: am Ende echtes B2 können (ohne Zertifikat). Reihenfolge:
 | Nr. | Was | Warum | Stand |
 |---|---|---|:---:|
 | 1 | **Wörter fertig machen:** Etappe 4–6 für die B2-Lektionen (alle fertig, 6 = Lektion 142–149 am 23.12.), jetzt neue kurze Wort-Lektionen mit Texten | B2 braucht ca. 4 000 Wörter (jetzt 2 819; Etappe 6 fertig) | ⏳ |
-| 2 | **Beispielsätze für A2–B2** (5 Sätze pro neuem Wort, wie in A1) | Wörter sitzen erst im Satz | ⏳ – A2 fertig: Lektion 33–76 (23.12.), weiter mit B1 ab 77 |
+| 2 | **Beispielsätze für A2–B2** (5 Sätze pro neuem Wort, wie in A1) | Wörter sitzen erst im Satz | ⏳ – A2 fertig: Lektion 33–76 (23.12.); B1: Lektion 77–88 fertig (23.12.), weiter mit 89 |
 | 3 | **Mehr Grammatik-Übungen** in den späten Kapiteln (Befehlsform, lo/la, congiuntivo …): 8 → 16–20 | Die schweren Kapitel hatten die wenigsten Übungen | ✅ – 23.12.: alle 26 Kapitel ab der Befehlsform haben 16 Übungen |
 | 4 | **Längere, echte Lesetexte B2** (Zeitungsartikel, Meinungstexte, Erzählungen) | B2 = auch lange Texte verstehen | ⬜ |
 | 5 | **Schreiben üben:** kurze freie Aufgaben (Beschwerde, Meinung …) mit Musterlösung und Checkliste zum Selbstprüfen | B2 = eigene Texte schreiben | ⬜ – erst ab B1 nötig |

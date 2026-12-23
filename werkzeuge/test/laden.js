@@ -10,7 +10,7 @@ const WURZEL = path.join(__dirname, '..', '..');
 // Reihenfolge wie in index.html (ohne app.js, das die Oberfläche braucht)
 const STANDARD = [
   'helfer.js', 'speicher.js', 'hintergrund.js', 'wortschatz.js', 'tippfehler.js', 'unterschiede.js', 'vokabeln.js', 'texte.js', 'texte-b.js', 'texte-a1.js', 'texte-a2.js', 'texte-b1.js', 'texte-b2.js', 'lesen.js', 'grammatik.js', 'grammatik-b.js', 'zusatz.js', 'erzeuger.js', 'woerterbuch.js', 'konjugation.js',
-  'lektionen-inhalt.js', 'lektionen-a1.js', 'lektionen-a2.js', 'lektionen-b1.js', 'lektionen-b2.js', 'saetze-a1.js', 'saetze-a2.js', 'saetze.js', 'schon-bekannt.js', 'lektionen.js', 'skizzen-zuordnung.js', 'skizzen.js', 'route.js', 'woerterliste.js', 'kacheln.js', 'silben.js', 'uebungen.js', 'wiederholung.js', 'fehlertagebuch.js', 'formen.js', 'aehnliche.js', 'sprechen.js', 'konjugieren.js',
+  'lektionen-inhalt.js', 'lektionen-a1.js', 'lektionen-a2.js', 'lektionen-b1.js', 'lektionen-b2.js', 'saetze-a1.js', 'saetze-a2.js', 'saetze-b1.js', 'saetze.js', 'schon-bekannt.js', 'lektionen.js', 'skizzen-zuordnung.js', 'skizzen.js', 'route.js', 'woerterliste.js', 'kacheln.js', 'silben.js', 'uebungen.js', 'wiederholung.js', 'fehlertagebuch.js', 'formen.js', 'aehnliche.js', 'sprechen.js', 'konjugieren.js',
 ];
 
 const NAMEN = [

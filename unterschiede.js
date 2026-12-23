@@ -60,6 +60,10 @@ const UNTERSCHIEDE = [
     'dopo': 'heißt nach oder später: dopo cena, a dopo',
     'allora': 'heißt also oder dann – oft als Füllwort am Satzanfang',
   },
+  {
+    'il cioccolato': 'ist die Schokolade zum Essen – auch als Geschmack: gelato al cioccolato',
+    'la cioccolata': 'ist die heiße Schokolade zum Trinken: una cioccolata calda',
+  },
 ];
 
 const Unterschiede = (() => {

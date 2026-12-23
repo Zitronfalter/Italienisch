@@ -80,12 +80,16 @@
         </button>
       </div>
 
-      <button class="karte karte-knopf ueben-karte" id="knopf-woerterbuch" type="button">
-        <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><text x="10.5" y="13.3" font-size="8" text-anchor="middle">a</text></svg></span>
-        <span class="karte-titel">Wörterbuch</span>
-        <span class="karte-text">Wörter suchen und sammeln</span>
-        <span class="pfeil" aria-hidden="true">›</span>
-      </button>
+      <div class="ueben-paar">
+        <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-aehnlich-start" type="button">
+          <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></span>
+          <span class="karte-titel">Ähnliche Wörter</span>
+        </button>
+        <button class="karte karte-knopf ueben-karte ueben-klein" id="knopf-woerterbuch" type="button">
+          <span class="ueben-symbol briefmarke" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/><text x="10.5" y="13.3" font-size="8" text-anchor="middle">a</text></svg></span>
+          <span class="karte-titel">Wörter&shy;buch</span>
+        </button>
+      </div>
     </section>
 
     <!-- Vokabelkasten (unter „Üben“): Fächer, fällige üben, Fach vorziehen -->
@@ -975,6 +979,7 @@
   <script src="wiederholung.js"></script>
   <script src="fehlertagebuch.js"></script>
   <script src="formen.js"></script>
+  <script src="aehnliche.js"></script>
   <script src="sprechen.js"></script>
   <script src="konjugieren.js"></script>
   <script src="app.js"></script>

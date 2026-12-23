@@ -3,7 +3,7 @@
 //
 // WICHTIG: Bei jeder Änderung an den Dateien die Versionsnummer erhöhen.
 // Dann lädt das iPhone beim nächsten Start die neuen Dateien.
-const VERSION = 'v174';
+const VERSION = 'v176';
 const CACHE = 'italienisch-' + VERSION;
 
 const DATEIEN = [
@@ -35,6 +35,7 @@ const DATEIEN = [
   'wiederholung.js',
   'fehlertagebuch.js',
   'formen.js',
+  'aehnliche.js',
   'sprechen.js',
   'konjugieren.js',
   'zusatz.js',

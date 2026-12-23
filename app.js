@@ -749,7 +749,8 @@ function zeigeLektionStart(l, kapitelIds, weiter) {
 // was falsch war, kommt über die Fehler-Liste in den nächsten Tagen wieder.
 function starteSicher(l, gespeichert = null) {
   lekt.offen = l;
-  const liste = gespeichert || Lektionen.sicherAufgaben(l);
+  // am Ende eine Aufgabe „Ähnliche Wörter“ (aehnliche.js)
+  const liste = gespeichert || [...Lektionen.sicherAufgaben(l), ...Aehnliche.runde(1)];
   if (!liste.length) { wegSchrittFertig(); zeigeWegEnde(); return; }
   starteAufgaben(liste, 'Sicher? ' + l.titel, (richtig, von) => {
     wegSchrittFertig();
@@ -4163,6 +4164,22 @@ function aufgabeKacheln(woerter, sprache) {
   el('aufgabe-kacheln').hidden = false;
 }
 
+// Kacheln zum Antippen unter einer Lücke; eine Wahl prüft sofort, danach kommt „Weiter“
+function aufgabeWahlFuellen(optionen) {
+  const box = el('aufgabe-wahl');
+  box.innerHTML = '';
+  for (const option of mischen(optionen)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'antwort';
+    b.textContent = option;
+    b.addEventListener('click', () => { if (!aufg.geprueft) aufgabePruefen(b); });
+    box.appendChild(b);
+  }
+  box.hidden = false;
+  el('knopf-aufgabe').hidden = true;
+}
+
 function zeigeAufgabe() {
   stelleMerken('aufgaben');
   const a = aufg.liste[aufg.nr];
@@ -4197,6 +4214,15 @@ function zeigeAufgabe() {
     el('aufgabe-text').lang = 'it';
     el('aufgabe-hoer').hidden = !Lesen.kannSprechen;
     aufgabeKacheln(Vokabeln.deutschKacheln(w).kacheln, 'de');
+  } else if (a.art === 'aehnlich') {
+    // Ähnliche Wörter (aehnliche.js): Lücke mit den verwechselten Wörtern als Kacheln
+    const u = Aehnliche.aufgabe(a);
+    el('aufgabe-art').textContent = 'Welches Wort passt hier?';
+    el('aufgabe-text').textContent = u.de;
+    el('aufgabe-luecke-satz').textContent = u.satz;
+    el('aufgabe-luecke-form').hidden = true;
+    aufgabeWahlFuellen(u.optionen);
+    el('aufgabe-luecke').hidden = false;
   } else if (a.art === 'grammatik') {
     const u = a.uebung || Grammatik.kapitel(a.kapitel).uebungen[a.nr];
     el('aufgabe-text').textContent = u.de;
@@ -4207,20 +4233,10 @@ function zeigeAufgabe() {
       const falsch = Grammatik.lueckeSchreiben(a.kapitel) ? [] : Grammatik.ablenker(u, a.kapitel);
       aufg.kachelWahl = falsch.length ? [u.loesung, ...falsch] : null;
       el('aufgabe-luecke-form').hidden = Boolean(aufg.kachelWahl);
-      const box = el('aufgabe-wahl');
-      box.innerHTML = '';
-      box.hidden = !aufg.kachelWahl;
+      el('aufgabe-wahl').hidden = true;
       if (aufg.kachelWahl) {
         el('aufgabe-art').textContent = 'Welche Form passt in die Lücke?';
-        for (const option of mischen(aufg.kachelWahl)) {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'antwort';
-          b.textContent = option;
-          b.addEventListener('click', () => { if (!aufg.geprueft) aufgabePruefen(b); });
-          box.appendChild(b);
-        }
-        el('knopf-aufgabe').hidden = true;     // erst nach der Wahl „Weiter“
+        aufgabeWahlFuellen(aufg.kachelWahl);
       } else {
         el('aufgabe-art').textContent = 'Setze das fehlende Wort ein.';
         const feld = el('aufgabe-eingabe');
@@ -4261,6 +4277,16 @@ function aufgabePruefen(wahlKnopf) {
     gut = Vokabeln.pruefeDeutsch(gelegt, w);
     loesung = Vokabeln.deutschZiel(w.de).join(' ');
     richtig = loesung;
+  } else if (a.art === 'aehnlich') {
+    if (!wahlKnopf) return;
+    const u = Aehnliche.aufgabe(a);
+    getippt = wahlKnopf.textContent;
+    richtig = u.optionen[0];
+    gut = getippt === richtig;
+    el('aufgabe-wahl').querySelectorAll('.antwort').forEach((b) => { if (b.textContent === richtig) b.classList.add('richtig'); });
+    if (!gut) wahlKnopf.classList.add('falsch');
+    loesung = u.satz.replace('___', richtig);
+    Aehnliche.merken(a, gut);
   } else if (a.art === 'grammatik') {
     const u = a.uebung || Grammatik.kapitel(a.kapitel).uebungen[a.nr];
     if (u.art === 'luecke') {
@@ -4290,7 +4316,7 @@ function aufgabePruefen(wahlKnopf) {
     loesung = a.satz.it;                                    // nur die Antwort, die Aufgabe steht oben
     richtig = loesung;
   }
-  if (!aufg.geprueft) Fehlertagebuch.antwort(tagebuchSache(a), gut, { getippt, richtig });
+  if (!aufg.geprueft) Fehlertagebuch.antwort(tagebuchSache(a), gut, { getippt, richtig, verwechslung: a.art === 'aehnlich' });
   aufgabeErgebnis(a, gut, loesung);
 }
 
@@ -4298,6 +4324,7 @@ function aufgabePruefen(wahlKnopf) {
 function tagebuchSache(a) {
   if (a.art === 'deutsch') return { art: 'wort', id: a.id };
   if (a.art === 'grammatik' || a.art === 'formen') return { art: 'kapitel', id: a.kapitel };
+  if (a.art === 'aehnlich') return Aehnliche.sache(a);
   return null;
 }
 
@@ -4320,6 +4347,11 @@ function aufgabeErgebnis(a, gut, loesung) {
     : gut
       ? (a.art === 'hoeren' && a.satz.de && Lesen.kannSprechen ? a.satz.de : '')
       : 'Richtig ist: ' + loesung;
+  // Ähnliche Wörter: immer zeigen, wann man welches nimmt (deshalb geht es nicht von selbst weiter)
+  if (a.art === 'aehnlich') {
+    el('aufgabe-rueck-text').innerHTML = (gut ? '' : `Richtig ist: ${loesung}<br>`)
+      + unterschiedHtml(Aehnliche.erklaerung(Aehnliche.gruppe(a.gruppe)));
+  }
   el('aufgabe-rueck-text').hidden = !el('aufgabe-rueck-text').textContent;
   el('aufgabe-rueck').hidden = false;
   el('knopf-aufgabe').textContent = 'Weiter';
@@ -4415,7 +4447,7 @@ function starteRipasso(l, gespeichert = null) {
   Lektionen.beginnen(l.id);
   // Übungen, die früher falsch waren, kommen hier mit dran
   const fehler = gespeichert ? [] : Wiederholung.faelligeFehler(3);
-  const liste = gespeichert || mischen([...fehler, ...Lektionen.aufgabenFuer(l, 10 - fehler.length)]);
+  const liste = gespeichert || mischen([...fehler, ...Lektionen.aufgabenFuer(l, 10 - fehler.length), ...Aehnliche.runde(2, 1)]);
   starteAufgaben(liste, l.titel, (richtig, von) => {
     Lektionen.ripassoSpeichern(l.id, richtig, von);
     lektionenPruefen();
@@ -4428,11 +4460,24 @@ function starteRipasso(l, gespeichert = null) {
     return {
       gut,
       titel: gut ? 'Gut wiederholt ✓' : 'Schon einiges sitzt',
-      text: gut ? '' : 'Ab 8 von 10 sind die Übungen geschafft. Versuch es gern noch einmal.',
+      text: gut ? '' : `Ab ${Math.ceil(von * 0.8)} von ${von} sind die Übungen geschafft. Versuch es gern noch einmal.`,
       weiter: () => oeffneLektion(Lektionen.finde(l.id)),
     };
   }, () => oeffneLektion(Lektionen.finde(l.id)), { typ: 'ripasso', lektion: l.id });
 }
+
+// „Ähnliche Wörter“ (Üben, aehnliche.js): 8 Aufgaben, welches Wort passt?
+function starteAehnlich(gespeichert = null) {
+  if (!gespeichert) wegAktiv = null;
+  const liste = gespeichert || Aehnliche.runde();
+  starteAufgaben(liste, 'Ähnliche Wörter', (richtig, von) => ({
+    gut: richtig >= von - 1,
+    titel: richtig >= von - 1 ? 'Gut unterschieden ✓' : 'Schon einiges sitzt',
+    text: richtig === von ? '' : 'Was noch nicht sitzt, kommt bald wieder.',
+    weiter: () => oeffneReiter('ueben'),
+  }), () => oeffneReiter('ueben'), { typ: 'aehnlich' });
+}
+el('knopf-aehnlich-start').addEventListener('click', () => starteAehnlich());
 
 // Grammatik-Wiederholung (Karteikasten für Kapitel, siehe wiederholung.js):
 // je fälligem Kapitel 3 Aufgaben, gemischt. Danach geht es mit dem nächsten Schritt weiter.
@@ -4553,6 +4598,7 @@ function weitermachen() {
     else if (typ === 'kannich' && l) starteKannIch(l, d.liste);
     else if (typ === 'abschluss' && l) starteAbschluss(l, d.liste);
     else if (typ === 'sicher' && l) starteSicher(l, d.liste);
+    else if (typ === 'aehnlich') starteAehnlich(d.liste);
     else starteGrammatikWiederholung(d.liste);
     Object.assign(aufg, { nr: d.nr, richtig: d.richtig, fehler: d.fehler || {} });
     zeigeAufgabe();

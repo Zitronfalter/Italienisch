@@ -10,16 +10,16 @@
 
 ## ▶️ Nächster Schritt
 
-**Beispielsätze für Lektion 48** („I negozi del quartiere“, ID `l12a`): 5 Sätze zu jedem neuen Wort, wie in Lektion 47.
-- **Betrifft:** `saetze-a2.js` (hinten anhängen, Muster: `SAETZE.l12`), `VERSION` in `sw.js`, dazu der Stand hier, in `CLAUDE.md` („bisher …“) und in `TODO.md` („Neue Sätze ansehen“).
+**Beispielsätze für Lektion 55** (ID `l14`): 5 Sätze zu jedem neuen Wort, wie in Lektion 54.
+- **Betrifft:** `saetze-a2.js` (hinten anhängen, Muster: `SAETZE.l13c`), `VERSION` in `sw.js`, dazu der Stand hier, in `CLAUDE.md` („bisher …“) und in `TODO.md` („Neue Sätze ansehen“).
 - **Fertig, wenn:** `node werkzeuge/saetze-pruefen.js` 0 Fehler meldet und alle Tests grün sind.
 - **Tipps:** Namen am Satzanfang (Luca, Sara …) meldet die Prüfung als unbekannt – „Mio fratello …“ nehmen oder den Namen in die Mitte setzen. Meldet sie ein unbekanntes Wort, den Satz ändern, nicht mit `formen` verstecken.
 
-**Danach:** Lektion 49 und weiter bis 76 (Ende A2), dann der Rest aus dem Plan „Ziel: wirklich B2“ unten.
+**Danach:** Lektion 56 und weiter bis 76 (Ende A2), dann der Rest aus dem Plan „Ziel: wirklich B2“ unten.
 
 **Kleine offene Sache:** Der Test „Wortpaare der Lektion“ (`werkzeuge/test/hoeren.test.js`) schlägt in etwa 1 von 100 Läufen zufällig fehl, weil *prego* und *per favore* in Lektion 1 beide „bitte“ heißen. Dann einfach noch einmal laufen lassen; der Test sollte bei Gelegenheit angepasst werden.
 
-**Offen bei Zitronfalter:** Die Sätze ab Lektion 33 ansehen, ob sie natürlich klingen (siehe [TODO.md](TODO.md)). Lektion 46 und 47 wurden noch nicht im Browser angesehen.
+**Offen bei Zitronfalter:** Die Sätze ab Lektion 33 ansehen, ob sie natürlich klingen (siehe [TODO.md](TODO.md)). Lektion 46 bis 54 wurden noch nicht im Browser angesehen.
 
 ---
 
@@ -109,7 +109,7 @@
 | **Kleinigkeiten (13./14.12.)** | Diktat: Knopf „Kacheln“, wenn die Stimme schwer zu verstehen ist. Wortpaare: gefundene Paare in hellem Ton der Knopf-Farbe. Keine Lücken mit Befehlsform vor Lektion 42. Sätze für Lektion 31 und 32 – ganz A1 hat Beispielsätze | ✅ |
 | **Sprechen (14.12.)** | Üben → „Sprechen“ (nur dort, nie in den Lektionen): Sätze nachsprechen oder einen deutschen Satz auf Italienisch sagen. Safari schreibt mit (Spracherkennung, Stimme geht dafür an Apple), die App zeigt, welche Wörter verstanden wurden. Ohne Erkennung: Mikrofon der Tastatur. Ohne Wertung | ✅ – wartet auf deinen Blick |
 | **Ähnliche Wörter (23.12.)** | Eigene Übung unter „Üben“: 30 Gruppen leicht verwechselter Wörter (*come va? / come stai?*, *cioccolato / cioccolata*, *andare / venire* …) – welches passt in den Satz? Nach jeder Antwort steht da, wann man welches nimmt. In Lektionen eine Aufgabe bei „Sicher?“ und zwei in Wiederholungen, nur mit Wörtern, die du schon kennst | ✅ – wartet auf deinen Blick |
-| **Mehr Wörter für B1/B2** | Ziel ca. 4 000 Wörter: neue kurze Wort-Lektionen und mehr Wörter in den vorhandenen B1/B2-Lektionen. Etappe 1 (14.12.): 81 Wörter in Lektion 77–88, Etappe 2: 70 Wörter in Lektion 89–101, Etappe 3: 78 Wörter in Lektion 102–117 – B1-Lektionen damit alle erweitert; Etappe 4: 84 Wörter in Lektion 118–129 (B2), Etappe 5 (18.12.): 77 Wörter in Lektion 130–141 – jetzt 2 750 Wörter | ⏳ |
+| **Mehr Wörter für B1/B2** | Ziel ca. 4 000 Wörter: neue kurze Wort-Lektionen und mehr Wörter in den vorhandenen B1/B2-Lektionen. Etappe 1 (14.12.): 81 Wörter in Lektion 77–88, Etappe 2: 70 Wörter in Lektion 89–101, Etappe 3: 78 Wörter in Lektion 102–117 – B1-Lektionen damit alle erweitert; Etappe 4: 84 Wörter in Lektion 118–129 (B2), Etappe 5 (18.12.): 77 Wörter in Lektion 130–141, Etappe 6 (23.12.): 69 Wörter in Lektion 142–149 – jetzt 2 819 Wörter, alle B1/B2-Lektionen erweitert | ⏳ |
 
 Konzept: [docs/superpowers/specs/2026-11-14-lektionen-design.md](docs/superpowers/specs/2026-11-14-lektionen-design.md)
 
@@ -123,8 +123,8 @@ Zitronfalters Ziel: am Ende echtes B2 können (ohne Zertifikat). Reihenfolge:
 
 | Nr. | Was | Warum | Stand |
 |---|---|---|:---:|
-| 1 | **Wörter fertig machen:** Etappe 4–6 für die B2-Lektionen (4 und 5 fertig, 6 = Lektion 142–149), dann neue kurze Wort-Lektionen mit Texten | B2 braucht ca. 4 000 Wörter (jetzt 2 750; Etappe 5 fertig) | ⏳ |
-| 2 | **Beispielsätze für A2–B2** (5 Sätze pro neuem Wort, wie in A1) | Wörter sitzen erst im Satz | ⏳ – Lektion 33–47 fertig (22.12.), weiter mit 48 |
+| 1 | **Wörter fertig machen:** Etappe 4–6 für die B2-Lektionen (alle fertig, 6 = Lektion 142–149 am 23.12.), jetzt neue kurze Wort-Lektionen mit Texten | B2 braucht ca. 4 000 Wörter (jetzt 2 819; Etappe 6 fertig) | ⏳ |
+| 2 | **Beispielsätze für A2–B2** (5 Sätze pro neuem Wort, wie in A1) | Wörter sitzen erst im Satz | ⏳ – Lektion 33–54 fertig (23.12.), weiter mit 55 |
 | 3 | **Mehr Grammatik-Übungen** in den späten Kapiteln (Befehlsform, lo/la, congiuntivo …): 8 → 16–20 | Die schweren Kapitel hatten die wenigsten Übungen | ✅ – 23.12.: alle 26 Kapitel ab der Befehlsform haben 16 Übungen |
 | 4 | **Längere, echte Lesetexte B2** (Zeitungsartikel, Meinungstexte, Erzählungen) | B2 = auch lange Texte verstehen | ⬜ |
 | 5 | **Schreiben üben:** kurze freie Aufgaben (Beschwerde, Meinung …) mit Musterlösung und Checkliste zum Selbstprüfen | B2 = eigene Texte schreiben | ⬜ – erst ab B1 nötig |

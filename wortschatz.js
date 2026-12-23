@@ -3436,6 +3436,99 @@ const WORTSCHATZ_THEMEN = [
     ['la complicità', 'das Einvernehmen'],
     ['mollare', 'sitzen lassen (umgangssprachlich)'],
   ]},
+  { thema: 'Mehr Wörter: Arbeitswelt', stufe: 'B2', woerter: [
+    ['il lavoratore autonomo', 'der Selbstständige'],
+    ['il coworking', 'der Gemeinschaftsarbeitsplatz'],
+    ["l'orario flessibile", 'die Gleitzeit'],
+    ['il beneficio', 'der Nutzen; der Vorteil (für jemanden)'],
+    ['a tempo parziale', 'in Teilzeit'],
+    ['lo stipendio fisso', 'das feste Gehalt'],
+  ]},
+
+  { thema: 'Mehr Wörter: Homeoffice', stufe: 'B2', woerter: [
+    ['condividere lo schermo', 'den Bildschirm teilen'],
+    ['disconnettersi', 'sich ausloggen; abschalten'],
+    ['il sovraccarico', 'die Überlastung'],
+    ['concentrarsi', 'sich konzentrieren'],
+    ['la distrazione', 'die Ablenkung'],
+    ['rendere', 'leisten; einbringen'],
+    ['aggiornarsi', 'sich auf dem Laufenden halten'],
+    ['il fuso orario', 'die Zeitzone'],
+    ['la riunione online', 'die Online-Besprechung'],
+  ]},
+
+  { thema: 'Mehr Wörter: Bindewörter', stufe: 'B2', woerter: [
+    ['eppure', 'und doch'],
+    ['pur di', 'nur um (etwas zu erreichen)'],
+    ['dal momento che', 'da ja; angesichts dessen, dass'],
+    ['a patto che', 'unter der Bedingung, dass'],
+    ['di conseguenza', 'folglich'],
+    ['in altre parole', 'mit anderen Worten'],
+    ['da un lato', 'einerseits'],
+    ["dall'altro", 'andererseits'],
+    ['nel frattempo', 'in der Zwischenzeit'],
+    ['a prescindere da', 'unabhängig von'],
+  ]},
+
+  { thema: 'Mehr Wörter: Stadt und Land', stufe: 'B2', woerter: [
+    ['il pendolarismo', 'das Pendeln'],
+    ["l'affollamento", 'das Gedränge'],
+    ['il verde pubblico', 'die öffentlichen Grünflächen'],
+    ['ripopolare', 'wieder besiedeln'],
+    ['il vicinato', 'die Nachbarschaft'],
+    ['disabitato', 'unbewohnt'],
+    ['il casolare', 'das einsame Bauernhaus'],
+  ]},
+
+  { thema: 'Mehr Wörter: Pesto', stufe: 'B2', woerter: [
+    ['macinare', 'mahlen'],
+    ["lo spicchio d'aglio", 'die Knoblauchzehe'],
+    ['il sale grosso', 'das grobe Salz'],
+    ['cremoso', 'cremig'],
+    ["l'aroma", 'das Aroma'],
+    ['ossidarsi', 'oxidieren; dunkel anlaufen'],
+    ['profumato', 'duftend'],
+  ]},
+
+  { thema: 'Mehr Wörter: Regionale Produkte', stufe: 'B2', woerter: [
+    ['il consorzio', 'das Konsortium; der Erzeugerverband'],
+    ['la filiera corta', 'die kurze Lieferkette'],
+    ['il chilometro zero', 'regional erzeugt (Null Kilometer)'],
+    ['la contraffazione', 'die Fälschung'],
+    ['la stagionatura', 'die Reifung (Käse, Schinken)'],
+    ['stagionato', 'gereift (Käse, Schinken)'],
+    ['il raccolto', 'die Ernte'],
+    ["l'uliveto", 'der Olivenhain'],
+    ['il vigneto', 'der Weinberg'],
+    ['il buongustaio', 'der Feinschmecker'],
+  ]},
+
+  { thema: 'Mehr Wörter: Charakter und Eindruck', stufe: 'B2', woerter: [
+    ['lunatico', 'launisch'],
+    ['spontaneo', 'spontan'],
+    ["l'impressione", 'der Eindruck'],
+    ['a prima vista', 'auf den ersten Blick'],
+    ['avere in comune', 'gemeinsam haben'],
+    ['vanitoso', 'eitel'],
+    ['altruista', 'selbstlos'],
+    ['pignolo', 'pedantisch'],
+    ['schietto', 'offenherzig'],
+  ]},
+
+  { thema: 'Mehr Wörter: Sprache lernen', stufe: 'B2', woerter: [
+    ['cavarsela', 'zurechtkommen'],
+    ['il modo di dire', 'die Redensart'],
+    ['la sfumatura', 'die Nuance'],
+    ['il malinteso', 'das Missverständnis'],
+    ['scorrevole', 'flüssig (Sprache, Verkehr)'],
+    ['balbettare', 'stottern; stammeln'],
+    ['a memoria', 'auswendig'],
+    ['correggere', 'korrigieren'],
+    ['il falso amico', 'der falsche Freund (ähnliches Wort, andere Bedeutung)'],
+    ['fare progressi', 'Fortschritte machen'],
+    ['mettersi alla prova', 'sich auf die Probe stellen'],
+  ]},
+
 
 ];
 

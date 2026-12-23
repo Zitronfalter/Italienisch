@@ -41,6 +41,8 @@ const Konjugation = (() => {
       pres: ['dico', 'dici', 'dice', 'diciamo', 'dite', 'dicono'], part: 'detto', fut: 'dir',
       imp: 'dice', rem: 'diss', tu: "di'", ger: 'dicendo',
     },
+    connettere: { part: 'connesso', rem: 'conness' },
+    disconnettere: { part: 'disconnesso', rem: 'disconness' },
     dare: {
       pres: ['do', 'dai', 'dà', 'diamo', 'date', 'danno'], fut: 'dar',
       remAlle: ['diedi', 'desti', 'diede', 'demmo', 'deste', 'diedero'], cong: 'dia', congImp: 'de', tu: "da'",

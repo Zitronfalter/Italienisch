@@ -411,7 +411,7 @@ var LEKTIONEN = [
     woerter: [
       'il dipendente', 'il datore di lavoro', 'risparmiare', 'il pendolare', 'la sede', 'il vantaggio', 'lo svantaggio',
       'la solitudine', 'benché', 'affinché', 'purché', 'prima che', 'la ricerca', 'permettere', 'la tecnologia',
-      'la volta', 'mancare', 'migliore',
+      'la volta', 'mancare', 'migliore', 'il lavoratore autonomo', 'il coworking', "l'orario flessibile", 'il beneficio', 'a tempo parziale', 'lo stipendio fisso',
     ],
     kapitel: ['congiunzioni'],
     texte: ['lavoro-casa'],
@@ -420,7 +420,7 @@ var LEKTIONEN = [
     id: 'l36', nr: 36, titel: 'Il pesto genovese', situation: 'Ein anspruchsvolles Rezept', stufe: 'B2', art: 'lektion',
     woerter: [
       'il pesto', 'il mortaio', 'i pinoli', 'il pecorino', 'il parmigiano', 'la foglia', 'schiacciare', 'la regione',
-      'tipico', "l'origine", 'conservare', 'il marmo', 'il legno', 'delicato', 'quale',
+      'tipico', "l'origine", 'conservare', 'il marmo', 'il legno', 'delicato', 'quale', 'macinare', "lo spicchio d'aglio", 'il sale grosso', 'cremoso', "l'aroma", 'ossidarsi', 'profumato',
     ],
     kapitel: ['relativi'],
     texte: ['pesto'],
